@@ -75,6 +75,7 @@ In questa pagina sono elencati tutti gli articoli riguardo a **GNU Linux Debian*
       - [LibreTranslate](#LibreTranslate)
       - [Llama e Ollama](#Llama-e-Ollama)
       - [GitHub copilot](#github-copilot)
+      - [Assistenti AI da terminale](#Assistenti-AI-da-terminale)
 - [I comandi della shell](#I-comandi-della-shell)
   - [Configurazione del Path e alias](#Configurazione-del-Path-e-alias)
   - [Operazioni su files](#Operazioni-su-files)
@@ -97,14 +98,14 @@ Questo documento nasce dalla personale esigenza di avere un registro delle attiv
 
 Il documento è pensato come un vero e proprio “taccuino di bordo”: raccoglie procedure, trucchi, comandi e soluzioni ai problemi più comuni, frutto di esperienze personali e di una continua attività di aggiornamento. Non troverai slogan o confronti inutili con altri sistemi operativi, ma solo ciò che serve davvero per installare, configurare e mantenere Debian efficiente, sicuro e adatto alle tue esigenze, sia in ambito desktop che server.
 
-Il documento viene aggiornato dal 2006, anno di scrittura della prima versione della *mitica* Debian 3.1 Sarge e ogni due anni riceve una revisione completa in corrispondenza dell'uscita della nuova versione del sistema operativo Debian. Questa revisione del documento fa riferimento alla versione 13 di Debian, le precedenti versioni erano in formato PDF disponibili nel sito web [alnao.it](https://www.alnao.it/). In maniera molto ambiziosa l'ho chiamato manuale, persino Handbook nelle vecchie versioni in lingua inglese. Le varie versioni sono sempre state pubblicate su blog o su documenti pubblici, seguendo lo spirito base del mondo Open-source e GNU Linux. Rispetto alle precedenti versioni, questa versione è scritta senza sotto-sezioni e con articoli che parlano di singolo argomento in maniera completa. 
+Il documento viene aggiornato dal 2006, anno di scrittura della prima versione della *mitica* Debian 3.1 Sarge e ogni due anni riceve una revisione completa in corrispondenza dell'uscita della nuova versione del sistema operativo Debian. Questa revisione del documento fa riferimento alla versione 13 di Debian, le precedenti versioni erano in formato PDF disponibili nel sito web [alnao.it](https://www.alnao.it/). In maniera molto ambiziosa l'ho chiamato manuale, persino Handbook nelle vecchie versioni in lingua inglese. Le varie versioni sono sempre state pubblicate su blog o su documenti pubblici, seguendo lo spirito base del mondo Open-source e GNU Linux. Rispetto alle precedenti versioni, questa versione è scritta in formato MD. 
 
 La redazione di questo documento è stata condotta nei ritagli di tempo libero, talvolta con il supporto di strumenti automatici e/o di intelligenze artificiali, sempre senza alcun fine di lucro. Nonostante l'impegno costante nel correggere errori di grammatica e battitura, nonché nel perseguire chiarezza espositiva e coerenza, è possibile che siano ancora presenti imprecisioni, refusi e/o ripetizioni. Si sottolinea il carattere amatoriale di questo manuale, che non ambisce a fornire una trattazione esaustiva o definitiva, ma piuttosto una guida pratica e orientativa. Le procedure e le informazioni riportate sono state verificate nella maggior parte dei casi, tuttavia possono esistere guide o documentazioni più dettagliate e specialistiche. Non si intende, pertanto, offrire una descrizione universalmente valida del metodo migliore per installare e configurare un sistema perfettamente funzionante, ma condividere un percorso di apprendimento e ottimizzazione maturato nel tempo.
 
 Questo documento è stato concepito principalmente come guida di riferimento per attività di programmazione e sviluppo su sistemi GNU/Linux e Debian ma i contenuti sono strutturati in modo da risultare accessibili e utili anche a chi non possiede competenze specifiche di programmazione. Le procedure, i consigli e le spiegazioni tecniche sono *pensati* per accompagnare sia il professionista sia l’utente alle prime armi.
 
 ## Cosa, dove, come e perché
-*Cosa*: La differenza tra ciò che è un sistema operativo e ciò che è un applicativo assume contorni talvolta chiari e meno chiari e sfumati: nei sistemi tradizionali, come Microsoft Windows o Apple macOS, si tende a tracciare una linea netta tra il cuore del sistema e i programmi accessori, nel mondo GNU Linux questa separazione si dissolve spesso con componenti che collaborano. Il *Kernel Linux*, può essere identificato come il sistema operativo ma molti componenti possono essere identificati come parti del sistema operativo nonostante siano pacchetti separati con nomi specifici. Grazie alla filosofia dei repository e dei mirror ufficiali, è possibile arricchire i sistemi con decine di migliaia di nuovi componenti senza mai dover ricorrere a fonti esterne di dubbia provenienza. In questo scenario, Debian si distingue per la ricchezza e la varietà del suo repertorio offrendo oltre 50.000 pacchetti e circa 10.000 programmi differenti.
+*Cosa*: La differenza tra ciò che è un sistema operativo e ciò che è un applicativo assume contorni talvolta chiari e meno chiari e sfumati: nei sistemi tradizionali, come Microsoft Windows o Apple macOS, si tende a tracciare una linea netta tra il cuore del sistema e i programmi accessori, nel mondo GNU Linux questa separazione si dissolve spesso con componenti che collaborano. Il *Kernel Linux*, può essere identificato come il sistema operativo ma molti componenti possono essere identificati come parti del sistema operativo nonostante siano pacchetti separati con nomi specifici. Grazie alla filosofia dei repository e dei mirror ufficiali, è possibile arricchire i sistemi con decine di migliaia di nuovi componenti senza mai dover ricorrere a fonti esterne di dubbia provenienza. In questo scenario, Debian si distingue per la ricchezza e la varietà del suo repertorio offrendo oltre 69.000 pacchetti e circa 10.000 programmi differenti.
 
 *Dove*: L’installazione di GNU/Linux, e in particolare di Debian, non conosce confini rigidi: che si tratti di un personal computer di ultima generazione, di un notebook ormai prossimo alla pensione o di una workstation dedicata, la flessibilità del sistema consente di convivere pacificamente con altri sistemi operativi già presenti. Alcune distribuzioni permettono di condividere la stessa partizione tra più sistemi operativi installati. Le comunità e le aziende che curano le distribuzioni GNU/Linux mettono a disposizione supporti di installazione come DVD, immagini ISO e mirror web, consentendo di accedere rapidamente al sistema desiderato. Ogni distribuzione possiede le proprie peculiarità, ma il cuore pulsante, il Kernel Linux, rimane invariato, garantendo una base solida e affidabile su cui costruire qualsiasi esperienza d’uso. In questo manuale si è scelto di concentrare l’attenzione su Debian, ma molte delle indicazioni e dei suggerimenti qui raccolti possono essere utilmente applicati anche a distribuzioni derivate, come Ubuntu, mentre per altre distribuzioni le procedure potrebbero richiedere adattamenti consistenti.
 
@@ -116,7 +117,7 @@ Per garantire chiarezza espositiva, in questo documento vengono adottate convenz
 - Lo stile `macchina di scrivere` viene riservato a tutto ciò che il sistema mostra a video, ai caratteri digitati dall’utente e ai nomi di file e directory, con particolare attenzione alla distinzione tra lettere maiuscole e minuscole.
 - Il **grassetto** viene impiegato per evidenziare, al loro primo apparire, nomi di programmi o pacchetti di rilievo.
 - Il *corsivo* sottolinea commenti personali, note di contesto o osservazioni non ufficiali.
-- $\textcolor{orange}{\textsf{Testo in rosso}}$ o riquadri segnalano informazioni di particolare importanza o criticità che necessitano molta attenzione.
+- $\textcolor{orange}{\textsf{Testo in rosso/arancio}}$ o riquadri segnalano informazioni di particolare importanza o criticità che necessitano molta attenzione.
 
 Si presuppone che il lettore disponga di una connessione Internet sufficientemente veloce per scaricare immagini ISO, aggiornamenti e pacchetti aggiuntivi, nonché di un supporto di memorizzazione adeguato (DVD o chiavetta USB) per la creazione dei supporti di installazione. L’adozione di questi standard, sebbene possa inizialmente apparire poco familiare, si rivelerà ben presto un prezioso alleato nella comprensione delle procedure e nell’interpretazione dei messaggi restituiti dal sistema.
 
@@ -180,13 +181,15 @@ Tutte le fasi e i dettagli del programma di installazione sono ben documentati n
 
 La gestione di un sistema GNU Linux, in particolare di una distribuzione solida come Debian 13, richiede un equilibrio tra la manutenzione dei pacchetti e la comprensione dell'infrastruttura sottostante. Amministrare Debian significa padroneggiare strumenti come apt per gli aggiornamenti software, ma anche saper monitorare le risorse e configurare i servizi in modo che siano sicuri e performanti. In questa versione, Debian continua a privilegiare la stabilità, offrendo però un ambiente moderno che permette all'utente di avere il pieno controllo su ogni singolo file di configurazione, rendendo il sistema perfetto sia per l'uso desktop che per i server critici.
 
+⚠️🔶 $\textcolor{orange}{\textsf{Nota importante}}$: alcune regole base di sicurezza valgono per tutto il documento: evitare di assegnare i permessi `777` (o `666`) a file e cartelle, perché permettono a qualsiasi utente e programma di modificarli; non scrivere mai password in chiaro dentro comandi e script, perché restano visibili nella cronologia della shell e nei file; aprire le porte del firewall solo alla propria rete locale o agli indirizzi IP necessari e mai a tutta la rete internet; eseguire come root solo i comandi che lo richiedono davvero. 🔶⚠️
+
 Il **Kernel Linux** è il cuore pulsante di ogni sistema GNU Linux: non è un'applicazione, ma il software di base che funge da ponte tra l'hardware del computer e i programmi in esecuzione. Spesso viene paragonato ad un direttore d'orchestra che assegna il tempo della CPU ai processi, gestisce la memoria RAM per evitare conflitti e permette alle periferiche (mouse, dischi, schede video) di comunicare con il sistema operativo. Senza il kernel, il tuo software non avrebbe modo di *toccare* l'hardware; la sua efficienza determina direttamente la velocità e la stabilità dell'intera macchina.
 
 La versione 6.12 è stata una pietra miliare per il mondo GNU Linux, essendo stata classificata come versione **LTS (Long Term Support)**. È il kernel con cui Debian 13 ha iniziato il suo ciclo di vita, garantendo un supporto esteso per anni. Questa versione ha introdotto miglioramenti fondamentali nello scheduler dei processi e nel supporto per i file system moderni, offrendo un ambiente estremamente collaudato. Per molti utenti Debian, restare sulla versione 6.12 significa scegliere la massima affidabilità possibile, con la certezza che ogni bug critico verrà corretto senza stravolgere il comportamento del sistema.
 
 Tuttavia, aggiornare alla versione 6.18 (anch'essa una release stabile e moderna del 2025) è una scelta strategica per chi possiede hardware recente o cerca prestazioni pure. La nuova versione introduce ottimizzazioni significative nella gestione della rete e una nuova gestione della memoria chiamata "Sheaves", che riduce i colli di bottiglia sui processori con molti core. Se utilizzi CPU di ultima generazione (come Intel Lunar Lake o AMD Zen 5) o se hai bisogno di una gestione energetica più raffinata per i laptop, il passaggio alla 6.18 offre una marcia in più che la 6.12 non può garantire.
 
-Per aggiornare il kernel su Debian, puoi utilizzare i repository backports o installare manualmente il pacchetto aggiornato tramite il pacchetto speficico `linux-image-6.18.5+deb13-amd64`. La bellezza di Linux è che puoi mantenere entrambe le versioni installate contemporaneamente: al termine dell'installazione di una nuova versione del Kernel Linux, il sistema aggiornerà automaticamente il menu di GRUB (la schermata che appare all'accensione), permettendoti di scegliere quale versione avviare quando il sistema viene avviato entrando nella sezione "Advanced options for Debian" e scegliendo manualmente la versione del kernel desiderata; in caso di problemi con il nuovo kernel, questa procedura permette di tornare istantaneamente a un sistema precedentemente funzionante.
+Per aggiornare il kernel su Debian, puoi utilizzare i repository backports o installare manualmente il pacchetto aggiornato tramite il pacchetto specifico `linux-image-6.18.5+deb13-amd64`. La bellezza di Linux è che puoi mantenere entrambe le versioni installate contemporaneamente: al termine dell'installazione di una nuova versione del Kernel Linux, il sistema aggiornerà automaticamente il menu di GRUB (la schermata che appare all'accensione), permettendoti di scegliere quale versione avviare quando il sistema viene avviato entrando nella sezione "Advanced options for Debian" e scegliendo manualmente la versione del kernel desiderata; in caso di problemi con il nuovo kernel, questa procedura permette di tornare istantaneamente a un sistema precedentemente funzionante.
 
 ## Come gestire i file e le partizioni
 
@@ -198,7 +201,7 @@ Una nozione fondamentale che un utente di GNU Linux deve avere sempre presente �
 
 A differenza di altri FileSystem, in GNU Linux le estensioni non sono rilevanti, spesso capiterà di trovare file con estensioni “strane” ad un utente non abituato a tale libertà: un esempio classico è il file `sources.list` che conterrà una lista di sorgenti come dice il nome e l'estensione: spesso infatti viene usata l’estensione per evidenziare se il file ha un contenuto specifico come liste o configurazioni. Esistono anche file senza estensione come il file `fstab`, per i sistemi basati su Unix e GNU Linux l’estensione di un file è solo una parte del nome. I file il cui nome inizia per `.` (punto) sono files nascosti, cioè i file manager nascondere questi tipi a meno di comandi specifici, questi nomi vengono usati dai programmi per creare cartelle e file di configurazioni ma di non dare la possibilità all'utente di modificarli *per errore*.
 
-Lo standard per il file system usato in tutti i sistemi GNU Linux si chiama **FHS**, che impone delle direttive per l'organizzazione dell'albero delle directory nei sistemi: viene usato per la facilità del porting del software per GNU Linux e l'amministrare dei sistemi, dato che tutto si trova nel posto designato per qualsiasi distribuzione che usa questo stardard. Per essere precisi, non c'è nessuna autorità che impone di uniformarsi a questo schema, ma è molto raro trovare distribuzioni di GNU Linux che non la rispettano. L'albero delle directory completo è concepito in modo che possa essere diviso in parti più piccole, ciascuna sulla sua partizione o nel suo disco se necessario, per ottimizzare i dischi e ridurre le dimensioni delle partizioni. L'albero delle directory è stato strutturato in modo che funzioni bene in una rete di sistemi condivisi su dispositivi a sola lettura come DVD o in rete NFS. La struttura del filesystem si basa su una radice che viene chiamata **cartella root** e viene sempre indicata con il carattere
+Lo standard per il file system usato in tutti i sistemi GNU Linux si chiama **FHS**, che impone delle direttive per l'organizzazione dell'albero delle directory nei sistemi: viene usato per la facilità del porting del software per GNU Linux e l'amministrare dei sistemi, dato che tutto si trova nel posto designato per qualsiasi distribuzione che usa questo standard. Per essere precisi, non c'è nessuna autorità che impone di uniformarsi a questo schema, ma è molto raro trovare distribuzioni di GNU Linux che non la rispettano. L'albero delle directory completo è concepito in modo che possa essere diviso in parti più piccole, ciascuna sulla sua partizione o nel suo disco se necessario, per ottimizzare i dischi e ridurre le dimensioni delle partizioni. L'albero delle directory è stato strutturato in modo che funzioni bene in una rete di sistemi condivisi su dispositivi a sola lettura come DVD o in rete NFS. La struttura del filesystem si basa su una radice che viene chiamata **cartella root** e viene sempre indicata con il carattere
 ```
 /
 ```
@@ -215,15 +218,15 @@ questa cartella è specifica per ciascun sistema e rappresenta l'intero sistema:
 - ```/proc``` Contiene i riferimenti ai programmi in esecuzione (i processi in esecuzione vengono trattati come file)
 - ```/root``` La home directory dell'utente root
 - ```/sbin``` Contiene i programmi di sistema (system binaries) utilizzati dall'amministratore
-- ```/srv``` Contiene alcuni file di configurazione dei servizi specifici avanzati
+- ```/srv``` Contiene alcuni file di servizio del sistema
 - ```/sys``` Contiene dei file di sistema
-- ```/tmp``` Cartella dei file temporanei (ogni volta che si spegne il pc questa cartella potrebbe essere svuotata)
+- ```/tmp``` Memoria effimera (RAM) con files temporanei e si svuota ogni riavvio
 - ```/usr``` Contiene le applicazioni (non di sistema) installate nel sistema
 - ```/var``` Contiene vari files di sistema come i log e le cartelle di posta e altri contenitori applicativi
 
 ### Gestione dei permessi
 
-Nei sistemi Unix e GNU Linux esistono tre tipi di diritti su un file: scrittura, lettura ed esecuzione rispettivamente identificati con la lettera r, w e x. Ogni file, quindi ogni cosa nel sistema, appartiene all'utente che ha creato quel file che ha sempre i tutti i diritti su quel file. Per ottenere i diritti su un file basta eseguire il comando sulla shell:
+Nei sistemi Unix e GNU Linux esistono tre tipi di diritti su un file: lettura,scrittura ed esecuzione rispettivamente identificati con le lettere `r`, `w` e `x`. Ogni file, quindi ogni cosa nel sistema, appartiene all'utente che ha creato quel file che ha sempre i tutti i diritti su quel file. Per visualizzare i diritti di un file o di una lista di files basta eseguire il comando nella shell:
 ```bash
 $ ls -la
 ```
@@ -236,32 +239,44 @@ drwxr-xr-x 2 alnao alnao 4096 2 feb 14:09 DIR1
 ```
 la prima riga descrive una directory, la si può riconoscere dal fatto che la prima lettera è una `d`, i successivi tre caratteri sono indicati i diritti sull'utente che ha creato quel file, il secondo gruppo di tre si riferisce agli utenti dello stesso gruppo dell'utente creatore del file, mentre l'ultima tripletta descrive i diritti di tutti gli altri utenti. Se è presente la lettera significa che il diritto è attivo mentre se c'è il trattino vuol dire che il diritto che dovrebbe essere presente non è attivo. Da notare che l'**utente root** ha sempre tutte le autorizzazioni quindi riuscirà sempre a leggere e a scrivere su tutti i file e su tutte le cartelle. Per cambiare i diritti su un file si può usare il comando chmod. Da notare che il diritto `x` sostituisce l'estensione su altri sistemi: le estensioni non hanno significato e per capire se un file è eseguibile o meno bisogna osservare questo diritto in ogni singolo file.
 
-Alcune delle configurazioni base devono essere eseguite da riga di comando che in informatica viene comunemente chiamata **shell** e, più in particolare, nei sistemi GNU Linux è disponibile il tipo chiamato **bash**, non bisogna fare confusione: con shell si intende una riga di comando *generica* mentre bash è l’interprete dei comandi, in questo manuale faremo sempre riferimento a bash e non verranno introdotte altre tipi di shell anche se in altri manuali potete trovare guide più complete di bash e di altri tipi di shell per GNU Linux. Tipicamente nelle architetture basate sul Kernel Linux con la bash sono disponibili 8 “canali” detti anche tty (abbreviazione di TeleTYpewriter), nei sistemi basati su GNU Linux il primo canale è usato dal Kernel Linux e in questo canale compaiono i messaggi del sistema mentre il server grafico tipicamente si trova nel settimo canale, dalla versione 10 di Debian il server grafico viene caricato sempre dal secondo canale mentre nel primo c'è una seconda versione del server grafico se si vuole utilizzare la funzionalità multiutente; è possibile passare da un canale ad un altro con la sequenza di tasti `ALT + CTRL + F1` dove l’F1 è il numero del canale (ovviamente per il settimo canale si può usare F7). E' possibile verificare questo lanciando il comando
+Alcune delle configurazioni base devono essere eseguite da riga di comando che in informatica viene comunemente chiamata **shell** e, più in particolare, nei sistemi GNU Linux è disponibile il tipo chiamato **bash**, non bisogna fare confusione: con shell si intende una riga di comando *generica* mentre bash è l’interprete dei comandi, in questo manuale faremo sempre riferimento a bash e non verranno introdotte altre tipi di shell anche se in altri manuali potete trovare guide più complete di bash e di altri tipi di shell per GNU Linux. Tipicamente nei sistemi basati sul Kernel Linux sono disponibili più “canali”, cioè console virtuali, detti anche tty (abbreviazione di TeleTYpewriter): nelle vecchie versioni il server grafico si trovava nel settimo canale mentre i primi sei erano console testuali; nelle versioni recenti di Debian con il desktop GNOME il primo canale (tty1) è usato dalla schermata di login grafica (GDM), la sessione grafica dell'utente viene avviata nel secondo canale (tty2) mentre i canali dal terzo al sesto (da tty3 a tty6) sono console testuali dove è possibile effettuare la login da riga di comando, molto utili per intervenire sul sistema se il desktop non risponde. È possibile passare da un canale ad un altro con la sequenza di tasti `ALT + CTRL + F1` dove l’F1 è il numero del canale (ovviamente per il terzo canale si può usare F3). E' possibile verificare questo lanciando il comando
 ```
-# who -a
+$ who -a
 ```
 questo comando infatti visualizza la lista degli utenti collegati e varie informazioni tra cui il canale tty utilizzato.
 
 ### Il mounting
 
-Una delle esigenze primarie di ogni utente è quello di poter accedere ai propri dati che sono salvati nei vari dischi, gli utenti di altri sistemi operativi sono abituati a identificare le memorie fisiche con delle lettere come C, D, E, ecc... mentre nei sistemi GNU Linux la gestione delle partizioni e delle periferiche di memoria è completamente diversa: la gestione viene chiamata *mounting* (in Italiano spesso viene tradotto con *montaggio*), nome che deriva dal comando **mount** che viene utilizzato per eseguire le configurazioni, infatti le memorie vengono viste dal Kernel Linux come un normale file dentro alla cartella /dev/ e, attraverso il comando mount, si possono collegare ad una cartella per permettere l’accesso al contenuto della memoria. I file che si trovano dentro alla cartella dev non rappresentano tutta la memoria fisica ma rappresentano una partizione: se in una memoria ci sono più partizioni significa che sono presenti più file che devono essere montati separatamente. Tipicamente questi file hanno il nome del tipo hda1, sda1, sda2, sdb1 dove la prima lettera del nome rappresenta il tipo (per esempio h=Eide, s=Sata), la seconda lettera è sempre d che significa DISK mentre la terza lettera è un incrementale se ci sono più dispositivi dello stesso tipo (se ci sono due hard disk il primo sarà “a” mentre il secondo sarà “b”), il numero finale rappresenta il numero della partizione all'interno della stessa memoria fisica.
+Una delle esigenze primarie di ogni utente è quello di poter accedere ai propri dati che sono salvati nei vari dischi, gli utenti di altri sistemi operativi sono abituati a identificare le memorie fisiche con delle lettere come C, D, E, ecc... mentre nei sistemi GNU Linux la gestione delle partizioni e delle periferiche di memoria è completamente diversa: la gestione viene chiamata *mounting* (in Italiano spesso viene tradotto con *montaggio*), nome che deriva dal comando **mount** che viene utilizzato per eseguire le configurazioni, infatti le memorie vengono viste dal Kernel Linux come un normale file dentro alla cartella /dev/ e, attraverso il comando mount, si possono collegare ad una cartella per permettere l’accesso al contenuto della memoria. I file che si trovano dentro alla cartella dev non rappresentano tutta la memoria fisica ma rappresentano una partizione: se in una memoria ci sono più partizioni significa che sono presenti più file che devono essere montati separatamente. Tipicamente questi file hanno il nome del tipo sda1, sda2, sdb1 dove la prima lettera del nome rappresenta il tipo (s=Sata o SCSI, nei vecchi sistemi si usava h per i dischi IDE come hda1), la seconda lettera è sempre d che significa DISK mentre la terza lettera è un incrementale se ci sono più dispositivi dello stesso tipo (se ci sono due hard disk il primo sarà “a” mentre il secondo sarà “b”), il numero finale rappresenta il numero della partizione all'interno della stessa memoria fisica. Nei computer recenti sono molto diffusi i dischi **NVMe** (le memorie SSD collegate direttamente alla scheda madre) che seguono una nomenclatura diversa: per esempio `nvme0n1p1` indica la prima partizione (`p1`) del primo disco (`n1`) collegato al primo controller NVMe (`nvme0`), mentre le schede di memoria SD vengono indicate con nomi del tipo `mmcblk0p1`.
 
 
-Per poter recuperare l'elenco delle partizioni e la struttura delle memorie si può usare il programma gparted dal desktop da installare oppure con il comando
+Per poter recuperare l'elenco delle partizioni e la struttura delle memorie si può usare il programma gparted dal desktop da installare oppure con i comandi
 ```
 # fdisk -l
+$ lsblk -f
 ```
+il comando `lsblk -f` mostra l'albero dei dischi e delle partizioni con il tipo di filesystem, l'etichetta, l'UUID e la cartella dove sono montate.
 Questi programmi presentano l’elenco di tutte le partizioni e, se possibile, anche il tipo, con gparted è anche possibile modificare le partizione e formattarle. Nei desktop recenti, il mount risulta automatico, per esempio con un programma come Dolphin, l'elenco dei dispositivi sono elencati nelle finestre divisi per memorie fissi e i dispositivi mobili come le chiavette USB. Per poter eseguire il mount manualmente, bisogna disporre di una cartella vuota che sarà la destinazione dell’operazione di montaggio, come default viene usata una sotto-cartella di `/mnt`. Per esempio si può creare una cartella da un file manager oppure da riga di comando con le istruzioni:
 
 ```
 # mkdir /mnt/Dati
-# chmod 666 /mnt/Dati
 ```
-da notare il comando chmod assegna a tutti gli utenti la possibilità di accedere a tale cartella, questo è indispensabile altrimenti solo l’utente root potrebbe accedere alla memoria montata. Il comando mount da riga di comandi prevede la sintassi:
+da notare che, se non vengono assegnati i permessi, solo l’utente root potrebbe scrivere nella memoria montata. Ci sono due possibilità:
+- versione consigliata: assegnare la cartella al proprio utente; per le partizioni GNU Linux (come ext4) il comando va eseguito dopo il primo mount, perché una volta montata la partizione valgono i permessi della partizione stessa e non quelli della cartella vuota:
+  ```
+  # chown nomeutente:nomeutente /mnt/Dati
+  ```
+  mentre per le partizioni Windows (FAT32, exFAT, NTFS), che non gestiscono i permessi, si usano le opzioni `uid`, `gid` oppure `umask` nel file `fstab` come mostrato più avanti
+- versione rapida: assegnare tutti i permessi a tutti gli utenti del sistema, comodo su un PC personale usato da una sola persona ma sconsigliato sui sistemi con più utenti o sui server, perché qualsiasi utente e programma può modificare e cancellare i file:
+  ```
+  # chmod 777 /mnt/Dati
+  ```
+
+Il comando mount da riga di comandi prevede la sintassi:
 ```
 # mount -t auto /dev/sda2 /mnt/Dati
 ```
-con questa istruzione viene montata la partizione hda2 sulla cartella Dati, come parametro mount ha bisogno anche di sapere il tipo di Filesystem della partizione (Fat32, Ext3, NTFS, ecc..) ma esiste anche il parametro "auto" che ci semplifica la vita lasciando al sistema il compito di selezionare quello corretto. Il problema del comando mount è che, allo spegnimento o riavvio del sistema, il montaggio NON verrà rieseguito automaticamente, il sistema mette a disposizione un file di configurazione per rendere definitive le operazioni di mount che vengono eseguite al primo accesso:
+con questa istruzione viene montata la partizione `sda2` sulla cartella Dati, come parametro mount ha bisogno anche di sapere il tipo di Filesystem della partizione (Fat32, Ext3, NTFS, ecc..) ma esiste anche il parametro "auto" che ci semplifica la vita lasciando al sistema il compito di selezionare quello corretto. Il problema del comando mount è che, allo spegnimento o riavvio del sistema, il montaggio NON verrà rieseguito automaticamente, il sistema mette a disposizione un file di configurazione per rendere definitive le operazioni di mount che vengono eseguite al primo accesso:
 ```
 /etc/fstab
 ```
@@ -273,13 +288,13 @@ e si può vedere il contenuto del file che all'apparenza complicato ma basta sap
 ```
 /dev/sdb3 /mnt/Dati ext4 user,suid,dev,rw,exec 0 0
 ```
-dove nella riga sono elencati in ordine: il punto di mount (sorgente e destinazione), il tipo di partizione anche se è sconsigliato l'uso del comando auto e i vari parametri della partizione, nel nostro esempio `umask=000` oppure `rw` indicano che la partizione è in scrittura e lettura. Per le partizioni di formato GNU Linux come ext non serve indicare l’umask.
+dove nella riga sono elencati in ordine: la partizione sorgente, la cartella di destinazione (il punto di mount), il tipo di filesystem (è sconsigliato l'uso del valore auto), le opzioni di mount separate da virgola (nel nostro esempio `rw` indica che la partizione è in lettura e scrittura) e infine due numeri che indicano se eseguire il dump e l'ordine del controllo del filesystem all'avvio. Per le partizioni che non gestiscono i permessi (FAT32, exFAT, NTFS) si può aggiungere l'opzione `umask=000` per dare accesso a tutti gli utenti, per le partizioni di formato GNU Linux come ext4 non serve indicare l’umask. Per i dischi che potrebbero non essere collegati all'avvio (come i dischi esterni) è importante aggiungere l'opzione `nofail`: senza questa opzione, se il disco non è presente, il sistema si blocca all'avvio in modalità di emergenza.
 
 Per le chiavette USB o memorie rimovibili si configura la riga:
 ```
 /dev/sdd1 /mnt/Usb auto user,suid,dev,exec,umask=000,rw,noauto 0 0
 ```
-Il parametro `noauto` indica che l'operazione di mount non deve essere eseguito automaticamente all'avvio del sistema ma deve essere eseguita manualmente quando la memoria esterna viene inserita. Per rendere effettive le modifiche del file di configurazione bisogna riavviare il sistema. Per definire le partizione nel file di configurazione è possibile mappare il riferimento dentro la cartella dev oppure è possibile usare il riferimento UUID, cioè il riferimento assoluto ID che il sistema assegna ad ogni partizione, per visualizzare i riferimenti nel proprio sistema si può usare il comando:
+Il parametro `noauto` indica che l'operazione di mount non deve essere eseguito automaticamente all'avvio del sistema ma deve essere eseguita manualmente quando la memoria esterna viene inserita. Per rendere effettive le modifiche del file di configurazione non è necessario riavviare il sistema, basta eseguire i comandi `systemctl daemon-reload` e `mount -a` che montano tutte le partizioni elencate nel file: in questo modo un eventuale errore nel file viene segnalato subito e non al successivo riavvio. Per definire le partizione nel file di configurazione è possibile mappare il riferimento dentro la cartella dev oppure è possibile usare il riferimento UUID, cioè il riferimento assoluto ID che il sistema assegna ad ogni partizione, per visualizzare i riferimenti nel proprio sistema si può usare il comando:
 ```
 # blkid
 ```
@@ -292,7 +307,7 @@ questo metodo è consigliato rispetto all'uso del DEV in quanto alcuni sistemi p
 Modificare lo schema delle partizioni è una operazione complessa ad *alto* rischio di perdita di dati; la mia esperienza mi ha portato a non modificare mai le partizioni dei dischi se su questo è installato il sistema operativo o se ci sono dati importanti, quando si deve modificare una qualsiasi partizione contenente dati, conviene sempre eseguire una copia di backup di tutte le partizioni comprese quelle non modificate. Le cose si complicano ancora di più quando nello stesso disco ci sono più partizioni di tipo diverso come quelle di Windows (con filesystem di tipo NTFS o FAT32) e partizioni GNU Linux (con filesystem di tipo le Ext3 o Ext4), questo perché i programmi di partizionamento di un sistema operativo difficilmente trattano al meglio le partizioni degli altri sistemi con l'ovvio rischio di perdere partizioni che un programma non riconosce, per evitare questi contrasti fra sistemi operativi si possono usare programmi specializzati che cercano di gestire al meglio le partizioni di tutti i tipi, su Debian è disponibile il programma GParted per permette di gestire e modificare la struttura delle partizioni dei dischi.
 
 
-Per la gestione delle partizioni di tipo **swap**, è possibile configurare le partizioni fisiche le file `fstab` come le normali partizioni, per esempio la riga:
+Per la gestione delle partizioni di tipo **swap**, è possibile configurare le partizioni fisiche nel file `fstab` come le normali partizioni, per esempio la riga:
 ```
 /dev/sda2 none swap sw 0 0
 ```
@@ -302,31 +317,32 @@ $ free -h
 $ df -h
 # swapon --show
 ```
-Le ultime versione del Kernel Linux permettono di creare e montare dei file come fossero delle partizioni swap, per creare e montare il file si possono essere eseguire i comandi:
+Le ultime versione del Kernel Linux permettono di creare e montare dei file come fossero delle partizioni swap, per creare e montare il file si possono eseguire i comandi:
 ```
-# fallocate -l 1G swapfile
-# ls -lh swapfile
-# chmod 600 swapfile
-# mkswap swapfile
-# swapon swapfile
+# fallocate -l 1G /swapfile
+# ls -lh /swapfile
+# chmod 600 /swapfile
+# mkswap /swapfile
+# swapon /swapfile
 ```
 infine è possibile inserire la configurazione nel file `fstab` impostando il path assoluto del file swapfile creato, per esempio con il comando
 ```
-# echo '/path/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
+# echo '/swapfile none swap sw 0 0' >> /etc/fstab
 ```
 
-Il parametro di configurazione `swappiness` indica al sistema operativo quanto spesso eseguire l'operazione di trasferimento dalla memoria RAM verso lo spazio swap, è una percentuale da zero a cento e di default è impostata a sesanta, può essere verificata e modificata con i comandi:
+Il parametro di configurazione `swappiness` indica al sistema operativo quanto spesso eseguire l'operazione di trasferimento dalla memoria RAM verso lo spazio swap, è una percentuale da zero a cento e di default è impostata a sessanta, può essere verificata e modificata con i comandi:
 ```
 $ cat /proc/sys/vm/swappiness
 # sysctl vm.swappiness=10
-# nano /etc/sysctl.conf
+# echo 'vm.swappiness=10' > /etc/sysctl.d/99-swappiness.conf
 ```
+il comando `sysctl` modifica il valore solo fino al successivo riavvio, per renderlo permanente bisogna salvarlo in un file della cartella `/etc/sysctl.d/` come nell'ultimo comando: in Debian 13 il vecchio file `/etc/sysctl.conf` non viene più letto.
 
 
 
 ## Come gestire i pacchetti
 
-Per utilizzare al meglio i sistemi Debian è indispensabile padroneggiare la gestione dei pacchetti. Questi sono insiemi di file organizzati e compressi in directory, progettati per essere installati nel sistema rapidamente e con un ordine rigoroso. Debian adotta uno standard specifico per la creazione e distribuzione del software, facilmente riconoscibile dall'estensione `.deb`, distinguendosi così da altre distribuzioni che utilizzano formati differenti come `rpm`. Uno dei motivi del successo di Debian è proprio l'eccellenza in questo campo: nonostante gli oltre 25.000 pacchetti nei repository ufficiali, il sistema gestisce le dipendenze in modo semplice e ordinato. Ogni pacchetto include metadati sulla propria versione e una lista di relazioni, specificando quali altri pacchetti siano necessari per il funzionamento o con quali entri in conflitto.
+Per utilizzare al meglio i sistemi Debian è indispensabile padroneggiare la gestione dei pacchetti. Questi sono insiemi di file organizzati e compressi in directory, progettati per essere installati nel sistema rapidamente e con un ordine rigoroso. Debian adotta uno standard specifico per la creazione e distribuzione del software, facilmente riconoscibile dall'estensione `.deb`, distinguendosi così da altre distribuzioni che utilizzano formati differenti come `rpm`. Uno dei motivi del successo di Debian è proprio l'eccellenza in questo campo: nonostante gli oltre 69.000 pacchetti nei repository ufficiali, il sistema gestisce le dipendenze in modo semplice e ordinato. Ogni pacchetto include metadati sulla propria versione e una lista di relazioni, specificando quali altri pacchetti siano necessari per il funzionamento o con quali entri in conflitto.
 
 Per fare un esempio pratico: se un pacchetto a dipende dal pacchetto b ed entra in conflitto con il pacchetto c, il sistema ne terrà conto basandosi anche sulle versioni. Se nel sistema è installata la versione 2.2.8-3 del pacchetto a, ciò indica che il software è alla versione 2.2.8, ma si tratta della terza compilazione (revisione) specifica per Debian. Fortunatamente, gli strumenti di gestione automatizzano queste operazioni con estrema precisione, sollevando l'utente dall'onere di risolvere manualmente i conflitti tra i pacchetti.
 
@@ -334,13 +350,13 @@ Il cuore della gestione dei pacchetti è **DPKG** (abbreviazione di **Debian Pac
 
 
 - ```# apt-get update``` aggiornare la lista dei pacchetti dopo la configurazione di un nuovo mirror
-- ```# apt-get install nomepacchetto``` installare il pacchetto nel sistema, scegliendo l'ultima versione disponibile ed risolvendo le dipendenze in maniera automatica (installando i pacchetti necessari e evitando i pacchetti in conflitto)
+- ```# apt-get install nomepacchetto``` installare il pacchetto nel sistema, scegliendo l'ultima versione disponibile e risolvendo le dipendenze in maniera automatica (installando i pacchetti necessari e evitando i pacchetti in conflitto)
 - ```# apt-get remove nomepacchetto``` rimuovere il pacchetto e tutti i pacchetti che dipendono da esso
 - ```# apt-get --purge remove nomepacchetto``` rimuovere il pacchetto e tutti i pacchetti che dipendono da esso compresi anche tutti i file di configurazione eventualmente presenti
 - ```# apt-get upgrade``` aggiornare tutti i pacchetti se sono disponibili aggiornamenti e verifica tutte le dipendenze delle nuove versioni
-- ```# apt-get clean``` cancellare tuti i file temporanei di apt-get cioè i file deb scaricati e già installati
+- ```# apt-get clean``` cancellare tutti i file temporanei di apt-get cioè i file deb scaricati e già installati
 - ```# apt-get install -f``` verificare che tutti i pacchetti siano installati e configurati correttamente, in caso di errori sistema automaticamente le dipendenze
-- ```# dpkg --configure -a``` come il precedente ma funziona anche in casi estremi e risolve tutti i problemi di conflitto tra i pacchetti
+- ```# dpkg --configure -a``` completare la configurazione dei pacchetti rimasti a metà, per esempio dopo un'installazione o un aggiornamento interrotto
 - ```# dpkg-reconfigure pacchetto``` riconfigurare un pacchetto già installato
 - ```# dpkg -i pacchetto.deb``` installare un pacchetto da un file deb
 - ```# dpkg -r pacchetto``` rimuovere un pacchetto
@@ -348,23 +364,56 @@ Il cuore della gestione dei pacchetti è **DPKG** (abbreviazione di **Debian Pac
 - ```# dpkg --set-selections < nomefile.txt``` impostare i pacchetti presenti sul file
 - ```# apt-get moo``` un simpatico messaggio all'utente
 
-Le sorgenti del software sono elencate nel file principale 
-```/etc/apt/sources.list```
-e nei file con estensione `.list` contenuti nella cartella 
-```/etc/apt/sources.list.d/```
+Oltre ad `apt-get` è disponibile il comando **apt**, pensato per l'uso interattivo con un output più leggibile e una barra di avanzamento, i principali comandi sono:
+- ```# apt update``` aggiornare la lista dei pacchetti
+- ```# apt upgrade``` aggiornare i pacchetti installati senza rimuovere nulla
+- ```# apt full-upgrade``` aggiornare i pacchetti installati anche quando è necessario installare nuovi pacchetti o rimuoverne altri (usato anche per il passaggio ad una nuova versione di Debian)
+- ```# apt autoremove``` rimuovere i pacchetti installati come dipendenze e non più necessari
+- ```$ apt search parola``` cercare un pacchetto per nome o descrizione
+- ```$ apt show nomepacchetto``` visualizzare le informazioni di un pacchetto
+- ```$ apt list --upgradable``` visualizzare l'elenco dei pacchetti aggiornabili
 
-Ogni riga rappresenta una sorgente e segue questa sintassi:
+Le sorgenti del software sono elencate nei file contenuti nella cartella 
+```/etc/apt/sources.list.d/```
+e, nelle versioni precedenti, nel file principale 
+```/etc/apt/sources.list```
+Dalla versione 13 di Debian il formato consigliato è il formato **deb822**, nel quale ogni sorgente è descritta da un blocco di righe del tipo chiave-valore in un file con estensione `.sources`, per esempio il file `/etc/apt/sources.list.d/debian.sources` creato dal programma di installazione:
+```
+Types: deb
+URIs: http://deb.debian.org/debian
+Suites: trixie trixie-updates trixie-backports
+Components: main contrib non-free non-free-firmware
+Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
+
+Types: deb
+URIs: http://security.debian.org/debian-security
+Suites: trixie-security
+Components: main contrib non-free non-free-firmware
+Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
+```
+dove:
+- `Types`: indica se l'archivio contiene pacchetti binari (`deb`) o codici sorgente (`deb-src`).
+- `URIs`: la posizione del mirror.
+- `Suites`: il ramo di sviluppo (es. stable, testing, unstable) o il nome in codice della versione (es. trixie per Debian 13, forky per la futura Debian 14, sid per unstable o *la mitica* sarge); oltre al ramo principale sono presenti:
+  - `trixie-updates` aggiornamenti importanti rilasciati prima della successiva versione minore
+  - `trixie-security` aggiornamenti di sicurezza, disponibili nel mirror dedicato `security.debian.org`
+  - `trixie-backports` versioni più recenti di alcuni pacchetti ricompilate per la versione stabile, che vengono installate solo se richieste esplicitamente con il comando `apt install -t trixie-backports nomepacchetto`
+- `Components`: le sezioni che definiscono la natura del software:
+  - `main` contiene software libero
+  - `contrib` software libero che dipende da componenti non liberi
+  - `non-free` software con licenze restrittive
+  - `non-free-firmware` firmware non liberi necessari per il funzionamento di molti dispositivi (come schede wifi e schede video), introdotta con Debian 12
+- `Signed-By`: la chiave usata per verificare l'autenticità dei pacchetti.
+
+Il vecchio formato, ancora supportato, prevede invece una riga per ogni sorgente con la sintassi:
 ```
 deb http://host/debian distribuzione sezione1 sezione2 sezione3
-deb-src http://host/debian distribuzione sezione1 sezione2 sezione3ù
+deb-src http://host/debian distribuzione sezione1 sezione2 sezione3
 ```
-- `deb` oppure `deb-src`: indica se l'archivio contiene pacchetti binari o codici sorgente.
-- l'indirizzo: la posizione del mirror.
-- la distribuzione: indica il ramo di sviluppo (es. stable, testing, unstable) o il nome in codice della versione (es. etch, sid o *la mitica* sarge).
-- le sezioni: definiscono la natura del software:
-  - `main` contiene software libero
-  - `non-free` software con licenze restrittive
-  - `contrib` software libero che dipende da componenti non liberi
+e, se nel sistema sono presenti file nel vecchio formato, è possibile convertirli automaticamente nel nuovo formato con il comando
+```
+# apt modernize-sources
+```
 
 Dopo ogni modifica a questi file, è fondamentale eseguire il comando di aggiornamento 
 ```
@@ -447,39 +496,41 @@ $ snap install nomeprogramma
 ```
 l'elenco di tutte le migliaia di programmi disponibili si trova nel sito ufficiale snapcraft.io, un esempio di applicazione consigliata su questo sistema è Spotify. Il sistema potrebbe riempirsi di immagini vecchie e deprecate, per liberare spazio è possibile lanciare il comando di pulizia
 ```bash
-# snap list --all | grep disabled | awk '!/Name|----/ {print $1 " --revision " $3}' | xargs -n1 sudo snap remove
+# snap list --all | grep disabled | awk '!/Name|----/ {print $1 " --revision " $3}' | xargs -n1 snap remove
 ```
 
-Sulla nuova versione di Debian gli aggiornamenti vengono eseguiti in automatico, questo per facilitare la vita a chi utilizza il sistema e non conosce bene la gestione dei pacchetti, si può vedere la configurazione degli aggiornamenti automatici con i comandi:
+Sulla nuova versione di Debian sono presenti due timer di sistema che si occupano degli aggiornamenti: `apt-daily.timer` scarica periodicamente la lista e i pacchetti aggiornati, mentre `apt-daily-upgrade.timer` li installa, ma solo se è installato e configurato il pacchetto **unattended-upgrades** (di default installa solo gli aggiornamenti di sicurezza); nei desktop come GNOME gli aggiornamenti vengono invece proposti all'utente dall'applicazione Software. Si può vedere lo stato degli aggiornamenti automatici con i comandi:
 ```
 # systemctl status apt-daily.timer
-# systemctl status apt-daily.service
 # systemctl status apt-daily-upgrade.timer
-# systemctl status apt-daily-upgrade.service
 ```
-Sempre con il gestore del sistema è possibile disattivare/attivare gli aggiornamento automatici con i comandi:
+mentre per attivare l'installazione automatica degli aggiornamenti di sicurezza bisogna installare e configurare il pacchetto dedicato:
 ```
-# systemctl disable apt-daily.timer
-# systemctl disable apt-daily.service
-# systemctl disable apt-daily-upgrade.timer
-# systemctl disable apt-daily-upgrade.service
+# apt install unattended-upgrades
+# dpkg-reconfigure -plow unattended-upgrades
+```
+Sempre con il gestore del sistema è possibile disattivare/attivare gli aggiornamenti automatici agendo solo sui timer (i servizi `.service` vengono avviati dai timer e non serve disattivarli):
+```
+# systemctl disable --now apt-daily.timer
+# systemctl disable --now apt-daily-upgrade.timer
 # systemctl status apt-daily.timer
 ```
-Inoltre è possibile, anche se sconsigliato, modificare il file di configurazione
+Per modificare gli orari di esecuzione non bisogna modificare i file presenti nella cartella `/lib/systemd/system/`, che vengono sovrascritti ad ogni aggiornamento, ma creare una configurazione aggiuntiva con il comando
 ```
-more /lib/systemd/system/apt-daily.timer 
+# systemctl edit apt-daily.timer
 ```
+il contenuto originale del timer si può visualizzare con il comando `systemctl cat apt-daily.timer`.
 
 ## Editor di testo
 
-Gli utenti di GNU Linux devono aver confidenza con i file di testo per modificare alcuni vari file di configurazione, anche se può sembrare antiquato agli utenti meno esperti, in realtà è molto più semplice e veloce di quanto possa sembrare. Sui sistemi basati su Debian è possibile trovare facilmente alcuni editor di testo più o meno complicati a seconda delle esigenze: per la shell da riga di comando esistono i famosi (e storici) programmi vim e emacs (troppo complicati per utenti poco esperti), i programmi più semplici da usare da riga di comando sono **pico** e **nano** che risulta molto semplice da usare visto che con la pressione del tasto CTRL è possibile cambiare dalla modalità editor a menù e viceversa. Negli ambienti grafici desktop sono disponibili molti programmi, tipicamente ogni desktop ha il proprio programma di default ma nessuno vieta di usare altri programmi anche di altri desktop, per esempio il programma di default di KDE è **kEdit** ma è possibile usare anche i programmi di GNOME come **gEdit** oppure **mousepad**. Tuttavia il programma più completo è **Kate** che, oltre ad essere un semplice editor di testo, può essere usato per programmare grazie al suo plugin di riconoscimento dei linguaggi di programmazione oppure può essere usato per la scrittura di documenti. Come già visto più volte, i file possono avere nomi ed estensioni *strane* e molti file di testo non hanno estensione il classico txt che di solito si trova su altri sistemi operativi, dobbiamo sempre tenere a mente che sui sistemi basati su GNU Linux le estensioni non hanno molto valore se non per pura naming-convention o estetica: molti file hanno estensione conf e tipicamente si trovano nella cartella /etc o una sottodirectory ma alcuni file hanno nomi non parlanti o possono essere senza estensione come il file `fstab`. Da snapd è possibile scaricare il famoso Notepad++ oppure nei repository ufficiali è possibile selezionare **jEdit**, questi due programmi sono i più famosi e potenti programmi per la modifica di file di testo.
+Gli utenti di GNU Linux devono aver confidenza con i file di testo per modificare alcuni vari file di configurazione, anche se può sembrare antiquato agli utenti meno esperti, in realtà è molto più semplice e veloce di quanto possa sembrare. Sui sistemi basati su Debian è possibile trovare facilmente alcuni editor di testo più o meno complicati a seconda delle esigenze: per la shell da riga di comando esistono i famosi (e storici) programmi vim e emacs (troppo complicati per utenti poco esperti), il programma più semplice da usare da riga di comando è **nano** (richiamabile anche con il vecchio nome **pico**), che risulta molto semplice da usare visto che i comandi principali sono elencati in basso nella schermata e si richiamano con il tasto CTRL (per esempio CTRL+O per salvare e CTRL+X per uscire). Negli ambienti grafici desktop sono disponibili molti programmi, tipicamente ogni desktop ha il proprio programma di default ma nessuno vieta di usare altri programmi anche di altri desktop, per esempio il programma di default di GNOME è **GNOME Text Editor** (chiamato semplicemente "Editor di testo" nei menù, che ha sostituito lo storico **gEdit**), quello di KDE è **KWrite** mentre quello di XFCE è **mousepad**. Tuttavia il programma più completo è **Kate** che, oltre ad essere un semplice editor di testo, può essere usato per programmare grazie al suo plugin di riconoscimento dei linguaggi di programmazione oppure può essere usato per la scrittura di documenti. Come già visto più volte, i file possono avere nomi ed estensioni *strane* e molti file di testo non hanno estensione il classico txt che di solito si trova su altri sistemi operativi, dobbiamo sempre tenere a mente che sui sistemi basati su GNU Linux le estensioni non hanno molto valore se non per pura naming-convention o estetica: molti file hanno estensione conf e tipicamente si trovano nella cartella /etc o una sottodirectory ma alcuni file hanno nomi non parlanti o possono essere senza estensione come il file `fstab`. Da snapd è possibile scaricare il famoso Notepad++ oppure nei repository ufficiali è possibile selezionare **jEdit**, questi due programmi sono i più famosi e potenti programmi per la modifica di file di testo.
 
-Per esplorare e navigare tra le varie cartelle del sistema, oltre che alla riga di comando, è possibile utilizzare i tanti programmi file manager, tipicamente ogni Desktop ha il proprio file manager di default e spesso in un desktop è possibile trovarne anche più di uno, il programma predefinito sul Desktop KDE è lo *storico* **Konqueror** e può essere usato anche in altri desktop, nonostante sia vecchio è ancora usatissimo come file explorer ed è stato migliorato molto tanto da diventare uno dei migliori programmi per muoversi tra le varie cartelle del sistema. La potenzialità maggiore è quella di poter visualizzare l’albero delle cartelle, inoltre nelle versioni più recenti sono stati integrati anche un visualizzatore di immagini, un piccolo editor di testo e il sistema veloce per gestire i file archivi (come zip e tar). Altra applicazione da provare è **Dolphin** che presenta una interfaccia molto semplice e veloce, pur non disponendo di plugin, rimane il più intuitivo programma per navigare tra le cartelle, anche in questo programma sono disponibili i plugin per visualizzare l'albero delle cartelle, ovviamente questo è compatibile con tutti i Desktop e permette anche di avere una shell in basso alla finestra che segue l'utente nella navigazione dell'utente nelle cartelle. Ovviamente un utente può benissimo usare un qualsiasi altro programma disponibile sui Desktop oppure basta aprire Synaptic per installarne decine, lo storico commander può essere trovato con il nome di Midnight Commander oppure **GNOME Commander**. Per le traduzioni di testi è possibile usare il semplicissimo ma utilizzomo programma **Dialect** che permette di eseguire tradurre testi e file di testo con pochi click usando i servizi remoti.
+Per esplorare e navigare tra le varie cartelle del sistema, oltre che alla riga di comando, è possibile utilizzare i tanti programmi file manager, tipicamente ogni Desktop ha il proprio file manager di default e spesso in un desktop è possibile trovarne anche più di uno: il programma predefinito del desktop GNOME è **Nautilus** (chiamato "File" nei menù), semplice e integrato con il desktop, che permette di gestire anche le cartelle di rete e i dispositivi esterni. Il programma predefinito del Desktop KDE è **Dolphin** che presenta una interfaccia molto semplice e veloce, rimane il più intuitivo programma per navigare tra le cartelle, sono disponibili i plugin per visualizzare l'albero delle cartelle, ovviamente questo è compatibile con tutti i Desktop e permette anche di avere una shell in basso alla finestra che segue l'utente nella navigazione nelle cartelle. Nel desktop KDE è disponibile anche lo *storico* **Konqueror**, che in passato era il file manager predefinito e oggi è usato principalmente come browser web, può essere usato anche in altri desktop e permette di visualizzare l’albero delle cartelle, inoltre sono integrati anche un visualizzatore di immagini, un piccolo editor di testo e il sistema veloce per gestire i file archivi (come zip e tar). Ovviamente un utente può benissimo usare un qualsiasi altro programma disponibile sui Desktop oppure basta aprire Synaptic per installarne decine, lo storico commander può essere trovato con il nome di Midnight Commander oppure **GNOME Commander**. Per le traduzioni di testi è possibile usare il semplicissimo ma utilissimo programma **Dialect** che permette di tradurre testi e file di testo con pochi click usando i servizi remoti.
 
 
 ## Compressione ZIP e simili
 
-Gli standard di compressione del mondo GNU Linux si chiamano `tar`, `gz` e `bz`, ma possono essere usati anche altri formati come i più famosi `zip` e `rar`, per riconoscere in quale formato è compresso un file basta guardare l’estensione del file, da notare che le estensioni possono essere composte: per esempio un file può avere estensione `nomefile.tar.gz` oppure il semplice `nomefile.zip`. Visto che il formato rar è un algoritmo proprietario e non free, per poterlo usare è necessario installare i pacchetti rar, rar-2.80, unar e unace-nonfree che potete trovare nei repository "non free" nel mirror.
+Gli standard di compressione del mondo GNU Linux si chiamano `tar` (che raggruppa più file in uno solo senza comprimerli), `gz`, `bz2`, `xz` e il più recente `zst` (zstd, molto veloce), ma possono essere usati anche altri formati come i più famosi `zip`, `7z` e `rar`, per riconoscere in quale formato è compresso un file basta guardare l’estensione del file, da notare che le estensioni possono essere composte: per esempio un file può avere estensione `nomefile.tar.gz` oppure il semplice `nomefile.zip`. Per i file `7z` è disponibile il pacchetto `7zip`, mentre visto che il formato rar è un algoritmo proprietario e non free, per poterlo usare è necessario installare il pacchetto `unrar` dal repository "non free" del mirror oppure il pacchetto libero `unar`, che permette di estrarre i file rar e molti altri formati.
 
 Per usare lo standard TAR da riga di comando, i principali comandi sono:
 ```bash
@@ -487,58 +538,64 @@ $ tar -cf namefiletar.tar file1 file2 ... per creare un file non compresso nel f
 $ tar -xf namefiletar.tar per estrarre un file non compresso nel formato tar
 $ tar -czf namefiletar.tar.gz file1 file2 ... per creare un file compresso nel formato tar e gzip
 $ tar -xzf namefiletar.tar.gz per estrarre un file compresso nel formato tar e gzip
+$ tar -tf namefiletar.tar.gz per vedere la lista dei file contenuti nell'archivio
+$ tar -cJf namefiletar.tar.xz file1 file2 ... per creare un file compresso nel formato tar e xz
+$ tar --zstd -cf namefiletar.tar.zst file1 file2 ... per creare un file compresso nel formato tar e zstd
 ```
 I principali parametri del comando tar sono:
 - c per creare
 - x per estrarre
-- v per vedere la lista dei file contenuti in un TAR
+- t per vedere la lista dei file contenuti in un TAR
+- v (verbose) per visualizzare i nomi dei file mentre vengono elaborati
+- f per indicare il nome del file archivio
 - z per creare/estrarre un file compresso con gzip
 - j per creare/estrarre un file compresso con bzip2
-- Z per creare/estrarre un file compresso con compress
+- J per creare/estrarre un file compresso con xz
+- --zstd per creare/estrarre un file compresso con zstd
+
+in fase di estrazione non è necessario indicare il tipo di compressione, perché le versioni recenti di tar lo riconoscono automaticamente.
 
 Per chi usa invece un desktop ci sono varie possibilità, il migliore programma che avete a disposizione è un programma chiamato *Gestore di archivi* che potete trovare sul menù Accessori di tutti i desktop, con questo semplice programma potete creare, comprimere e decomprimere file compressi in tutti i formati. Se invece usate Konqueror o Dolphin, potete usare il sistema integrato per la gestione dei sistemi di compressione chiamato **ark** che deve essere installato dal gestore dei pacchetti Synaptic e vi permetterà di gestire tutti i formati con pochi click: basta cliccare con il tasto destro del mouse su file o directory per avere la funzionalità "Comprimi" o su un singolo file compresso per avere la funzionalità di decompressione.
 
 ## Browser e mail
 
-Nel mondo GNU Linux e Debian potete trovare moltissimi programmi per la navigazione internet e la gestione delle mail, il browser più famoso in assoluto per GNU Linux è **Firefox** che è installato di default su tutte le distribuzioni Debian recenti. Nei sistemi GNU Linux potete usare anche altri programmi come Amaya, Konqueror ed Epiphany.
+Nel mondo GNU Linux e Debian potete trovare moltissimi programmi per la navigazione internet e la gestione delle mail, il browser più famoso in assoluto per GNU Linux è **Firefox** che è installato di default su tutte le distribuzioni Debian recenti nella versione ESR (Extended Support Release, pacchetto `firefox-esr`), cioè la versione con supporto esteso che riceve gli aggiornamenti di sicurezza ma cambia funzionalità meno spesso. Nei sistemi GNU Linux potete usare anche altri programmi come Konqueror ed Epiphany (chiamato **GNOME Web** nei menù).
 
 Per installare il browser **Opera** è necessario aggiungere il repository proprietario e poi installare il pacchetto con i comandi:
 ```
-# wget -qO- https://deb.opera.com/archive.key | sudo gpg --dearmor -o /usr/share/keyrings/opera-archive-keyring.gpg
+# wget -qO- https://deb.opera.com/archive.key | gpg --dearmor -o /usr/share/keyrings/opera-archive-keyring.gpg
 # add-apt-repository "deb [arch=i386,amd64 signed-by=/usr/share/keyrings/opera-archive-keyring.gpg] https://deb.opera.com/opera-stable/ stable non-free"
 # apt install opera-stable
 ```
 Per installare il browser **Google Chrome** è consigliato scaricare e installare la versione dal repository proprietario di google:
 ```
-# wget -qO - https://dl.google.com/linux/linux_signing_key.pub | sudo gpg --dearmor -o /usr/share/keyrings/googlechrome-linux-keyring.gpg
-# echo "deb [arch=amd64 signed-by=/usr/share/keyrings/googlechrome-linux-keyring.gpg] http://dl.google.com/linux/chrome/deb/ stable main" | sudo tee /etc/apt/sources.list.d/google-chrome.list
-# sudo apt update
-# sudo apt install -y google-chrome-stable
+# wget -qO - https://dl.google.com/linux/linux_signing_key.pub | gpg --dearmor -o /usr/share/keyrings/googlechrome-linux-keyring.gpg
+# echo "deb [arch=amd64 signed-by=/usr/share/keyrings/googlechrome-linux-keyring.gpg] https://dl.google.com/linux/chrome/deb/ stable main" | tee /etc/apt/sources.list.d/google-chrome.list
+# apt update
+# apt install -y google-chrome-stable
 ```
-da notare che questa installazione va automaticamente ad aggiungere il repository per i successivi aggiornamenti. Nei repository ufficiali di Debian è disponibile anche **Chromium**: un web browser open source da cui deriva Google Chrome, inizialmente l'idea di Google era quella di mantenere un solo progetto ma alla fine si sono creati due progetti paralleli che hanno sviluppi simili ma non uguali tanto che i browser hanno comportamenti differenti a volte. Per quanto riguarda i programmi per gestire le mail c'è molta scelta, il mio preferito è **Thunderbird Mail** (ex progetto **IceDove** derivante da *Firefox*), però potete usare anche altri programmi nativi come Evolution, Balsa, Gnus e Pine. 
+da notare che questa installazione va automaticamente ad aggiungere il repository per i successivi aggiornamenti. Nei repository ufficiali di Debian è disponibile anche **Chromium**: un web browser open source da cui deriva Google Chrome, inizialmente l'idea di Google era quella di mantenere un solo progetto ma alla fine si sono creati due progetti paralleli che hanno sviluppi simili ma non uguali tanto che i browser hanno comportamenti differenti a volte. Per quanto riguarda i programmi per gestire le mail c'è molta scelta, il mio preferito è **Thunderbird Mail** (ex progetto **IceDove** derivante da *Firefox*), però potete usare anche altri programmi nativi come Evolution, Balsa, Gnus e Alpine (evoluzione dello storico Pine). 
 
 
-Per quanto riguarda il browser **Microsoft Edge** esiste, ad oggi, una versione di prova, definita *developer version*, scaricabile dal sito ufficiale di microsoft
+Per quanto riguarda il browser **Microsoft Edge** è disponibile la versione stabile, oltre alle versioni di prova *beta* e *dev*, scaricabile come pacchetto deb dal sito ufficiale di microsoft
 ```
-https://www.microsoft.com/en-us/edge/download/insider?cc=1&platform=linux&cs=3182488620
+https://www.microsoft.com/edge/download
 ```
 oppure è possibile procedere con l'installazione tramite il gestore dei pacchetti, configurando la sorgente corretta con i comandi:
 ```
-## Setup
-curl https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor > microsoft.gpg
-sudo install -o root -g root -m 644 microsoft.gpg /usr/share/keyrings/
-sudo sh -c 'echo "deb [arch=amd64 signed-by=/usr/share/keyrings/microsoft.gpg] https://packages.microsoft.com/repos/edge stable main" > /etc/apt/sources.list.d/microsoft-edge-beta.list'
-sudo rm microsoft.gpg
-## Install
-sudo apt update
-sudo apt install microsoft-edge-beta
+# curl https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor > microsoft.gpg
+# install -o root -g root -m 644 microsoft.gpg /usr/share/keyrings/
+# echo "deb [arch=amd64 signed-by=/usr/share/keyrings/microsoft.gpg] https://packages.microsoft.com/repos/edge stable main" > /etc/apt/sources.list.d/microsoft-edge.list
+# rm microsoft.gpg
+# apt update
+# apt install microsoft-edge-stable
 ```
 Si rimanda alla pagina ufficiale per tutte le informazioni e i dettagli tecnici.
 
 Per installare l'applicazione **Discord** basta scaricare il pacchetto dal sito ufficiale, con i comandi:
 ```
-# wget "https://discordapp.com/api/download?platform=linux\&format=deb" -O discord.deb
-# dpkg -i discord.deb
+# wget "https://discord.com/api/download?platform=linux&format=deb" -O discord.deb
+# apt install ./discord.deb
 ```
 
 Nelle precedenti versioni di questo documento era presente una guida per installare **skype** ma purtroppo il servizio non è più disponibile quindi è il pacchetto è stato rimosso dai repository.
@@ -548,19 +605,23 @@ Nelle precedenti versioni di questo documento era presente una guida per install
 Anche per quanto riguarda la multimedialità nei sistemi GNU Linux sono presenti moltissimi programmi, non solo per la visualizzazione dei video ma anche per l'editing video e sono disponibili plugin per tutti i formati; inoltre in tutte le distribuzioni sono presenti i programmi e i driver per vedere la TV con il computer, ovviamente questo è possibile se nel pc è presente un dispositivo di acquisizione TV come le chiavette USB. 
 Nelle precedenti versioni di Debian era necessario installare le librerie multimediali manualmente ma ora l'installazione è automatica, la lista dei pacchetti è libavcodec61, libavdevice61, libavformat61, libdvdnav4, libdvdread8t64,libxvidcore4.
 
-La base del sistema audio è il sottosistema **ALSA**, responsabile di tutti i suoni prodotti dal sistema, ad oggi non ci sono più problemi per la compatibilità con le varie schede audio delle tante marche di computer quindi automaticamente il sistema installerà ALSA e vi installerà anche una serie di pacchetti per l'uso della stessa scheda, compreso il programma per gestire i volumi e la riproduzione dei suoni base, è possibile trovare la lista dei programmi nella categoria Multimedia. Per la visualizzazione dei video c'è l'imbarazzo della scelta: il più famoso è **Totem** anche se nelle recenti versioni è disponibile con fantastico nome **Videos**, lettore molto semplice e comodo, in tutti i desktop è il programma di default. La lista dei player di file multimediali è lunghissima ed eviterò di annoiare il lettore (come sempre ho cercato di fare in questo documento), sono elencati solo i programmi degni di nota:
+La base del sistema audio è il sottosistema **ALSA**, cioè la parte del Kernel Linux che comunica con le schede audio, ad oggi non ci sono più problemi per la compatibilità con le varie schede audio delle tante marche di computer quindi automaticamente il sistema installerà ALSA e vi installerà anche una serie di pacchetti per l'uso della stessa scheda, compreso il programma per gestire i volumi e la riproduzione dei suoni base, è possibile trovare la lista dei programmi nella categoria Multimedia. Sopra ad ALSA, dalla versione 12 di Debian, il server audio predefinito è **PipeWire**, che ha sostituito il precedente PulseAudio: gestisce il mix dei suoni di tutte le applicazioni, i dispositivi Bluetooth, il passaggio tra cuffie e altoparlanti e anche i flussi video, come la condivisione dello schermo nelle sessioni Wayland. Lo stato del server audio si può verificare con i comandi `wpctl status` e `systemctl --user status pipewire`, mentre le applicazioni pensate per PulseAudio continuano a funzionare grazie al livello di compatibilità `pipewire-pulse`. Per la visualizzazione dei video c'è l'imbarazzo della scelta: il più famoso è **Totem** anche se nelle recenti versioni è disponibile con fantastico nome **Videos**, lettore molto semplice e comodo, in tutti i desktop è il programma di default. La lista dei player di file multimediali è lunghissima ed eviterò di annoiare il lettore (come sempre ho cercato di fare in questo documento), sono elencati solo i programmi degni di nota:
 
 - **VLC** famoso player gratuito disponibile anche su altre piattaforme
-- Codeine programma molto semplice e con le scalette di produzione
-- KPlayer simile a Totem anche se incompleto in alcuni punti
-- Amarok programma per ascoltare musica avendo la possibilità di creare una playlist
-- Kaffeine buon programma per ascoltare musica
-- MPlayer player di video
+- **mpv** player video leggerissimo e velocissimo, controllabile da tastiera e da riga di comando
+- **Celluloid** interfaccia grafica semplice e moderna per mpv, ben integrata con il desktop GNOME
+- **Rhythmbox** programma per ascoltare e organizzare la musica, predefinito in GNOME
+- **Elisa** programma per ascoltare e organizzare la musica, predefinito in KDE
+- Amarok programma per ascoltare musica avendo la possibilità di creare una playlist, storico programma di KDE oggi poco aggiornato
+- Kaffeine programma per guardare video e TV digitale
+- MPlayer player di video da riga di comando, *deprecato* e sostituito da mpv
+- Codeine programma molto semplice e con le scalette di produzione, *deprecato* e non più disponibile
+- KPlayer simile a Totem anche se incompleto in alcuni punti, *deprecato* e non più disponibile
 - RealPlayer programma ormai in disuso e *finalmente rimosso*
 
-Chi dispone di una scheda di acquisizione TV di tipo DDT (digitale terrestre) può tranquillamente vedere i canali: Debian contiene dei programmi per guardare la tv e registrare i propri programmi preferiti, una lista parziale dei programmi a disposizione come XawTV, Kplayer e MythTV. Per GNU Linux esistono anche una lunga lista di programmi per la manipolazione e l'editing audio e video che si basano tutti sui comandi da riga di comando convert, i quattro programmi principali sono Kwave, Audacity e **Avidemux**, i primi due sono utili per modificare file audio come mp3, il quarto è un semplice programma che serve per modificare, concatenare i file video, anche se è conveniente usare programmi da riga di comando come **FFmpeg**.
+Chi dispone di una scheda di acquisizione TV di tipo DVB-T (digitale terrestre) può tranquillamente vedere i canali: Debian contiene dei programmi per guardare la tv e registrare i propri programmi preferiti, una lista parziale dei programmi a disposizione come Kaffeine, MythTV e XawTV (quest'ultimo *deprecato* perché pensato per le vecchie schede analogiche). Per GNU Linux esistono anche una lunga lista di programmi per la manipolazione e l'editing audio e video, i tre programmi storici sono Kwave, **Audacity** e **Avidemux**, i primi due sono utili per modificare file audio come mp3, il terzo è un semplice programma che serve per modificare, concatenare i file video, anche se è conveniente usare programmi da riga di comando come **FFmpeg**. Per il montaggio video vero e proprio sono disponibili programmi più recenti e completi come **Kdenlive** e **Shotcut**, che permettono di lavorare su più tracce con transizioni, titoli ed effetti.
 
-Per Debian è disponibile anche il famoso programma **OBS**, questo permette di eseguire registrazioni video e di eseguire streaming su alcune piattaforme come Twitch. Il programma è disponibile nel repository ufficiale di Debian con il nome di **obs-studio**. Per chi volesse creare il proprio DVD può provare ad usare il programma mandvd, questo programma permette di aggiungere i tuoi video al progetto del DVD, assegnare un immagine per creare il tasto di selezione di ciascun video, creare dei video slideshow delle tue foto (con o senza musica di sottofondo); alla fine del progetto, si converte il tutto nella classica struttura DVD, e si sceglie se masterizzare il progetto con K3B oppure creare un immagine ISO, scelta utile in caso ci sia la necessita di fare più copie. Per chi volesse invece rippare un DVD può usare dvdriv, un piccolo programma di utilità che permette la copia di DVD su Linux.
+Per Debian è disponibile anche il famoso programma **OBS**, questo permette di eseguire registrazioni video e di eseguire streaming su alcune piattaforme come Twitch. Il programma è disponibile nel repository ufficiale di Debian con il nome di **obs-studio**. Per chi volesse creare il proprio DVD può provare ad usare il programma mandvd (*deprecato* e non più disponibile nei repository, l'alternativa attuale è **DVDStyler**), questo programma permette di aggiungere i tuoi video al progetto del DVD, assegnare un immagine per creare il tasto di selezione di ciascun video, creare dei video slideshow delle tue foto (con o senza musica di sottofondo); alla fine del progetto, si converte il tutto nella classica struttura DVD, e si sceglie se masterizzare il progetto con K3B oppure creare un immagine ISO, scelta utile in caso ci sia la necessita di fare più copie. Per chi volesse invece copiare un DVD sul disco può usare **HandBrake**, programma che permette di convertire i DVD e i file video in formati moderni come mp4 e mkv.
 
 Per **Spotify** è consigliato l'uso del gestore snapd
 ```bash
@@ -568,9 +629,9 @@ $ snap install spotify
 ```
 Su Synaptic potete trovare un elenco completo di tutte le applicazioni disponibili su Debian per la visualizzazione e l'editing di immagini e foto, dovete tenere presente anche che ogni desktop manager ha il proprio programma di visualizzazione delle immagini, è consigliato provare tutti i programmi già disponibili prima di scegliere un uno specifico. Per prima cosa dovete sapere che lo standard di GNU Linux per le immagini è il png anche se potete trovare e usare tranquillamente i formati jpg o gif. Tra i programmi per la modifica delle immagini è disponibile il famoso programma **GIMP (GNU Image Manipulation Program)**, che è il più famoso programma di GNU Linux per la modifica delle immagini e uno dei più usati al mondo visto che è disponibile su tutte le piattaforme ed è completamente gratuito, le ultime versioni sono veramente all'altezza dei rivali. Per la grafica 3D è disponibile il famoso **Blender** anche se, in questo caso, conviene usare la versione su Snapd in quanto è una versione più recente; mentre è possibile usare Dia che permette di creare diagrammi di flusso, circuiti elettrici, grafici UML, diagrammi di rete, diagrammi E-R ed altri ancora.
 
-All'interno dei desktop manager principali è possibile trovare installati automaticamente dei PDF reader però si possono installare programmi evoluti come kPDF e pdfedit, questo secondo permette di modificare file in formato PDF.
+All'interno dei desktop manager principali è possibile trovare installati automaticamente dei PDF reader, come **Evince** (chiamato "Visualizzatore di documenti", sostituito dal nuovo **Papers** nelle versioni più recenti di GNOME) e **Okular** in KDE, però si possono installare anche altri programmi: kPDF e pdfedit (entrambi *deprecati* e non più disponibili) sono stati sostituiti da **PDF Arranger**, che permette di unire, dividere, ruotare e riordinare le pagine dei file PDF, e da **Xournal++**, che permette di scrivere, evidenziare e firmare i documenti PDF.
 
-Senza alcun dubbio **K3B** è la migliore applicazione per GNU Linux per la masterizzazione di CD-ROM e DVD, sorprende sempre la velocità e la semplicità d'uso di questa applicazione anche se per masterizzare è possibile scegliere anche altri programmi come GnomeBaker, Nero for GNU Linux, oppure i comandi da riga di comando cdrecord e growisofs mentre per creare dischi-video potete provare VCDImager.
+Senza alcun dubbio **K3B** è la migliore applicazione per GNU Linux per la masterizzazione di CD-ROM e DVD, sorprende sempre la velocità e la semplicità d'uso di questa applicazione anche se per masterizzare è possibile scegliere anche altri programmi come **Brasero** nel desktop GNOME, GnomeBaker e Nero for GNU Linux (entrambi *deprecati* e non più disponibili), oppure i comandi da riga di comando cdrecord e growisofs mentre per creare dischi-video potete provare VCDImager.
 
 ## Dropbox
 
@@ -581,7 +642,7 @@ cd ~ && wget -O - "https://www.dropbox.com/download?plat=lnx.x86_64" | tar xzf -
 ```
 Da aggiungere due annotazioni: la prima è che l'icona del sistema compare nei desktop GNOME solo se è installata la estensione "Appindicator", la seconda è che l'icona non funziona molto bene, bisogna infatti bloccare il computer e poi ri-eseguire la login. Alla prima esecuzione il programma vi aprirà la schermata di autenticazione in un browser. 
 
-Per avviare il demone Dropbox all'avvio del sistema bisogna eseguire una configruazione manuale creando il file
+Per avviare il demone Dropbox all'avvio del sistema bisogna eseguire una configurazione manuale creando il file
 ```
 nano ~/.config/autostart/dropbox.desktop
 ```
@@ -591,7 +652,7 @@ con il contenuto:
 Name=Dropbox
 GenericName=File Synchronizer
 Comment=Sync your files across computers and to the web
-Exec=/home/albertonao/.dropbox-dist/dropboxd
+Exec=/home/nomeutente/.dropbox-dist/dropboxd
 Terminal=false
 Type=Application
 Icon=dropbox
@@ -610,7 +671,12 @@ A differenza di quello che si pensa, GNU Linux ha una grandissima varietà di gi
 
 Il gioco **Minecraft** è disponibile per GNU LINUX: dal sito ufficiale è possibile scaricare che risulta molto veloce, una volta scaricata la versione basta lanciare il pacchetto-jar auto-installante per avere il gioco disponibile nel proprio sistema. Il pacchetto di Minecraft è disponibile per l'installazione anche da Snapd.
 
-Cedega è stato un progetto per far funzionare giochi e programmi compilati per Microsoft Windows sui sistemi GNU Linux, il progetto era a pagamento acquistabile direttamente dal sito ufficiale, purtroppo da qualche anno il progetto è stato abbandonato e non è più consigliato usare tale programma.
+Cedega è stato un progetto per far funzionare giochi e programmi compilati per Microsoft Windows sui sistemi GNU Linux, il progetto era a pagamento acquistabile direttamente dal sito ufficiale, purtroppo da qualche anno il progetto è stato abbandonato e non è più consigliato usare tale programma. Oggi per eseguire giochi e programmi Windows sono disponibili diversi progetti gratuiti:
+- **Wine** è il livello di compatibilità storico che permette di eseguire i programmi Windows su GNU Linux senza bisogno di una macchina virtuale, è disponibile nei repository ufficiali di Debian e sta alla base di quasi tutti gli altri progetti.
+- **Proton** è la versione di Wine sviluppata da Valve e integrata in Steam, permette di avviare direttamente dal launcher migliaia di giochi pensati per Windows attivando l'opzione "Steam Play" nelle impostazioni.
+- **Lutris** è una piattaforma che raccoglie in un'unica interfaccia giochi nativi, emulatori e giochi Windows, con script di installazione già pronti preparati dalla comunità.
+- **Heroic Games Launcher** è un launcher alternativo per i giochi acquistati sugli store di Epic Games, GOG e Amazon Prime Gaming, che usa Wine e Proton in automatico senza configurazioni manuali.
+- **Bottles** permette di creare e gestire ambienti Wine separati (detti *bottiglie*) per ogni programma o gioco, in modo che le configurazioni di uno non interferiscano con gli altri.
 
 Per i sistemi GNU Linux e Debian è disponibile l'installer del launcher **Steam** scaricabile da snap con il solito comando
 ```bash
@@ -628,7 +694,7 @@ Esistono altri di tipi di launcher e/o piattaforme di gaming, per esempio il rec
   ```
 - avviare il download di flatpak con il comando
   ```
-  # flatpak --user install ~/Downloads/hytale-launcher-latest.flatpak
+  $ flatpak --user install ~/Downloads/hytale-launcher-latest.flatpak
   ```
   - nota: prestare attenzione perché questo comando scarica e installa diversi Gb di pacchetti
 - avviare il gioco con il comando
@@ -651,19 +717,19 @@ Esistono altri di tipi di launcher e/o piattaforme di gaming, per esempio il rec
 
 # Come gestire i demoni di Debian
 
-In informatica non esiste uno standard che definisca esattamente cosa è un server e cosa è un servizio, la differenza spesso non è così evidente e i termini vengono spesso confusi anche a causa di traduzioni non precisissime, in questo documento non sono presenti definizioni o trattati tecnici a riguardo e verrà usato il termine **demoni**, traduzione dal termina inglese `deamon`, termine usato quasi sempre nel mondo GNU LINUX per identificare sia i server sia i servizi. Con le dovute cautele prendiamo per vera la definizione più usata cioè che un demone è un processo in esecuzione in background sempre attivo, senza il bisogno di un gestione diretta dell'utente e che risponde quando viene invocato, un esempio classico è il demone CUPS che gestisce le stampanti: questo rimane attivo in background e resta in ascolto finché qualcuno non lo invoca lanciando un processo di stampa.
+In informatica non esiste uno standard che definisca esattamente cosa è un server e cosa è un servizio, la differenza spesso non è così evidente e i termini vengono spesso confusi anche a causa di traduzioni non precisissime, in questo documento non sono presenti definizioni o trattati tecnici a riguardo e verrà usato il termine **demoni**, traduzione dal termine inglese `daemon`, termine usato quasi sempre nel mondo GNU LINUX per identificare sia i server sia i servizi. Con le dovute cautele prendiamo per vera la definizione più usata cioè che un demone è un processo in esecuzione in background sempre attivo, senza il bisogno di un gestione diretta dell'utente e che risponde quando viene invocato, un esempio classico è il demone CUPS che gestisce le stampanti: questo rimane attivo in background e resta in ascolto finché qualcuno non lo invoca lanciando un processo di stampa.
 
-GNU Linux e Debian forniscono una numerosa proposta di demoni e anche di programmi per l'iterazione con i quelli attivi sul sistema, per esempio il programma netstat permette di monitorare l'interfaccia di rete e di elencare tutte le informazioni utili (socket aperti, routing tables, processi, ecc...) visto la maggior parte dei demoni è disponibile via rete con i protocolli TCP/IP, per ottenere l'elenco completo di tutti i processi attivi in un sistema basta lanciare il comando:
+GNU Linux e Debian forniscono una numerosa proposta di demoni e anche di programmi per l'iterazione con i quelli attivi sul sistema, per esempio il programma **ss** (che ha sostituito il vecchio netstat, non più installato di default) permette di monitorare le connessioni di rete e di elencare tutte le informazioni utili (socket aperti, porte in ascolto, processi associati, ecc...) visto la maggior parte dei demoni è disponibile via rete con i protocolli TCP/IP, per ottenere l'elenco di tutte le porte in ascolto con il nome del processo (cioè del demone) che le ha aperte basta lanciare il comando:
 ```
-# netstat -l | grep tcp
+# ss -tulpn
 ```
-L'elenco completo di tutti i possibili demoni è disponibile nel file:
+dove le opzioni indicano rispettivamente le connessioni TCP (`t`) e UDP (`u`), solo le porte in ascolto (`l`), il processo associato (`p`) e gli indirizzi in formato numerico (`n`). L'elenco dei nomi standard associati alle porte di rete è disponibile nel file:
 ```
 /etc/services
 ```
-dove sono indicate tutte le porte numeriche ad una descrizione del demone associato.
+dove ad ogni porta numerica è associato il nome del servizio che la usa tipicamente (per esempio la porta 22 al servizio ssh e la porta 80 al servizio http), da notare che questo file non indica quali demoni sono installati o attivi nel sistema.
 
-Una caratteristica base di tutti i sistemi operativi derivati da Unix (tra i quali appunto GNU Linux e Debian) è che qualsiasi elemento del sistema viene visto come se fosse un file, anche i demoni sono dei file anche se un bel po' speciali e si possono osservare in maniera dettagliata: lo strumento principe per questo scopo è lsof (LS Open Files), per esempio se con netstat abbiamo visto che netbios è arrivo sul nostro sistema, basta lanciare il comando:
+Una caratteristica base di tutti i sistemi operativi derivati da Unix (tra i quali appunto GNU Linux e Debian) è che qualsiasi elemento del sistema viene visto come se fosse un file, anche i demoni sono dei file anche se un bel po' speciali e si possono osservare in maniera dettagliata: lo strumento principe per questo scopo è lsof (LiSt Open Files), per esempio se con ss abbiamo visto che una porta è in ascolto sul nostro sistema, basta lanciare il comando:
 ```
 # lsof -i
 ```
@@ -677,22 +743,22 @@ E' anche possibile lanciare il comando:
 ```
 per vedere se il demone Apache è attivo nel sistema.
 
-In realtà, in GNU Linux quasi tutto è un demone, il sistema di stampa e la condivisione di file in rete sono gli esempi più semplici e in questo capitolo vedremo come installare i più semplici e utili demoni disponibili nella nostra distribuzione, notare che quando abbiamo installato il sistema base, abbiamo già installato alcuni demoni tra qui il demone grafico X (con i desktop) e il sistema della shell che usiamo per lanciare i comandi. Per quanto riguarda i demoni specifici di web-server e database vengono presentati nella sezione dedicata alla programmazione, in questa sezione sono presentati solo i demoni utili per l'utilizzo generico in modo da permettere ad un lettore di poter saltare il capitolo della programmazione se non interessato all'argomento.
+In realtà, in GNU Linux quasi tutto è un demone, il sistema di stampa e la condivisione di file in rete sono gli esempi più semplici e in questo capitolo vedremo come installare i più semplici e utili demoni disponibili nella nostra distribuzione, notare che quando abbiamo installato il sistema base, abbiamo già installato alcuni demoni tra cui il gestore della schermata di login grafica (GDM con il desktop GNOME) e il demone systemd che gestisce l'avvio di tutti gli altri. Per quanto riguarda i demoni specifici di web-server e database vengono presentati nella sezione dedicata alla programmazione, in questa sezione sono presentati solo i demoni utili per l'utilizzo generico in modo da permettere ad un lettore di poter saltare il capitolo della programmazione se non interessato all'argomento.
 
 ## Sistema di stampa CUPS
 
-In GNU Linux la gestione dei servizi per stampare e la gestione delle stampanti come periferiche viene gestito dal progetto **CUPS** che mette a disposizione un insieme di demoni e programmi per stampare, il problema principale è che non tutte le case produttrici di stampanti sviluppano driver per i sistemi GNU Linux, la situazione è molto migliorata nell'ultimo decennio e ormai tutte le stampanti di ultima generazione hanno driver disponibili automaticamente su Debian oppure è possibile usare un driver generico che funziona su tutti i modelli di una generazione. Il demone CUPS (acronimo di Common UNIX Printing System) è semplice come installare tutte le applicazioni che abbiamo già visto: con Synaptic bisogna installare i pacchetti `cups`, `apsfilters` e `foomatic-db` senza il pacchetto lpr (una vecchia alternativa a CUPS ormai in disuso).
+In GNU Linux la gestione dei servizi per stampare e la gestione delle stampanti come periferiche viene gestito dal progetto **CUPS** che mette a disposizione un insieme di demoni e programmi per stampare, il problema principale è che non tutte le case produttrici di stampanti sviluppano driver per i sistemi GNU Linux, la situazione è molto migliorata nell'ultimo decennio e ormai quasi tutte le stampanti di rete e USB di ultima generazione sono **driverless**, cioè supportano lo standard IPP Everywhere (o AirPrint) e vengono riconosciute e configurate automaticamente senza installare alcun driver; per i modelli più vecchi sono disponibili i pacchetti dei driver delle varie marche, con nomi del tipo `printer-driver-*` (per esempio `printer-driver-hpcups` per le stampanti HP) oppure è possibile usare un driver generico che funziona su tutti i modelli di una generazione. Il demone CUPS (acronimo di Common UNIX Printing System) è semplice come installare tutte le applicazioni che abbiamo già visto: con Synaptic bisogna installare i pacchetti `cups`, `cups-browsed` (che rileva automaticamente le stampanti di rete) e `foomatic-db` senza il pacchetto lpr (una vecchia alternativa a CUPS ormai in disuso), inoltre per poter gestire le stampanti senza essere root bisogna aggiungere il proprio utente al gruppo `lpadmin` con il comando `usermod -aG lpadmin nomeutente`.
 
 Una volta installati i pacchetti necessari il tutto, basta aprire un browser e andare all'indirizzo:
 ```
 http://localhost:631/
 ```
-per accedere al programma web di gestione del server di stampa. Da questa comoda interfaccia si possono gestire le stampanti (installarle, cancellarle, fermarle) e si possono anche gestire i processi di stampa. Oltre all'interfaccia web di CUPS, i vari Desktop manager mettono a disposizione vari programmi per la configurazione le stampanti oppure è possibile usare il pannello di controllo WebMin. Per condividere una stampante locale in una rete locale è necessario aver installato anche il demone SAMBA e dal condivisione potrà essere configurata direttamente dal pannello di amministrazione.
+per accedere al programma web di gestione del server di stampa. Da questa comoda interfaccia si possono gestire le stampanti (installarle, cancellarle, fermarle) e si possono anche gestire i processi di stampa. Oltre all'interfaccia web di CUPS, i vari Desktop manager mettono a disposizione vari programmi per la configurazione le stampanti oppure è possibile usare il pannello di controllo WebMin. Per condividere una stampante collegata al computer con gli altri computer della rete locale basta attivare l'opzione di condivisione nella pagina di amministrazione di CUPS: la stampante viene pubblicata in rete con il protocollo IPP ed è utilizzabile sia dagli altri sistemi GNU Linux sia da Windows e macOS, senza bisogno di installare il demone Samba.
 
 
 ## Condivisioni di rete con Samba
 
-Se nella rete sono presenti nodi con altri sistemi operativi è possibile usare il servizio di rete **Samba** che permette di condividere file e stampanti tra i vari sistemi operativi, per attivarlo vi basta installare il pacchetto Samba: il demone della condivisione con il protocollo NetBios usato dal sistema operativo Windows e anche dai sistemi operativi di Apple. Nelle vecchie versioni di Debian era presente anche un software web per la configurazione di Samba ma `swat` è stato tolto dai repository quindi vi sconsiglio di installarlo perché non più aggiornato. La configurazione del demone può essere fatta in due modi:
+Se nella rete sono presenti nodi con altri sistemi operativi è possibile usare il servizio di rete **Samba** che permette di condividere file e stampanti tra i vari sistemi operativi, per attivarlo vi basta installare il pacchetto Samba: il demone della condivisione con il protocollo SMB (chiamato anche CIFS), il protocollo usato dal sistema operativo Windows per condividere cartelle e stampanti e supportato anche dai sistemi operativi di Apple; il vecchio protocollo NetBIOS, usato in passato per trovare i computer nella rete, è ormai superato. Nelle vecchie versioni di Debian era presente anche un software web per la configurazione di Samba ma `swat` è stato tolto dai repository quindi vi sconsiglio di installarlo perché non più aggiornato. La configurazione del demone può essere fatta in due modi:
 - modificando il file di configurazione 
   ```
   /etc/samba/smb.conf
@@ -700,37 +766,52 @@ Se nella rete sono presenti nodi con altri sistemi operativi è possibile usare 
   aggiungendo a mano le configurazioni
   ```
   [global]
-    # line 25 : add (set charset)
+    # set di caratteri usato per i nomi dei file
     unix charset = UTF-8
-    # line 37 : uncomment and change the interface to bind
+    # interfacce di rete su cui il demone resta in ascolto (il nome della scheda di rete si legge con il comando ip addr)
     interfaces = 127.0.0.0/8 enp1s0
-    # line 97 : confirm (no authentication)
+    bind interfaces only = yes
+    # gli accessi con un utente sconosciuto vengono trattati come ospite (guest)
     map to guest = bad user
 
-  # add to last line
-  # any Share name you like
+  # nome della condivisione, a scelta
   [Share]
-    # specify shared directory with chmod 777 configuration
+    # cartella condivisa
     path = /mnt/Dati/share
-    # allow writing
+    # permette la scrittura
     writable = yes
-    # allow guest user (nobody)
+    # permette l'accesso senza password come utente ospite (nobody)
     guest ok = yes
-    # looks all as guest user
+    # tutti gli accessi vengono eseguiti come utente ospite
     guest only = yes
-    # set permission [777] when file created
+    # permessi assegnati ai file creati
     force create mode = 777
-    # set permission [777] when folder created
-    force directory mode = 777   
+    # permessi assegnati alle cartelle create
+    force directory mode = 777
   ```
   e poi riavviare il demone con il comando
   ```
-  systemctl restart smbd
+  # systemctl restart smbd
   ```
-  - ⚠️🔶 $\textcolor{orange}{\textsf{Nota importante}}$: questa configurazione è molto base e potrebbe non essere adatta ad una situazione di server reale o di rete aziendale, si rimanda alla documentazione per tutte le configurazioni
+  - ⚠️🔶 $\textcolor{orange}{\textsf{Nota importante}}$: questa configurazione è molto base e permette a chiunque sia collegato alla rete di leggere, modificare e cancellare i file della condivisione senza password, quindi va usata solo in una rete domestica fidata e non è adatta ad un server reale o ad una rete aziendale, si rimanda alla documentazione per tutte le configurazioni 🔶⚠️
+  - le versioni recenti di Windows 11 (dalla 24H2) bloccano di default l'accesso come ospite alle condivisioni di rete, quindi è consigliata la variante con utente autenticato, che sostituisce la sezione `[Share]` precedente:
+    ```
+    [Share]
+      path = /mnt/Dati/share
+      writable = yes
+      # solo gli utenti indicati possono accedere, con la password impostata con il comando smbpasswd (vedi sotto)
+      valid users = nomeutente
+      # permessi assegnati ai file e alle cartelle create
+      create mask = 0664
+      directory mask = 0775
+    ```
 - usare WebMin nella sezione "Samba Windows File Sharing" e aggiungendo le configurazioni di autenticazione e file-share options.
 
-Tipicamente il firewall di GNU Linux è configurato di default per bloccare tutte le connessioni "sconosciute", comprese le connessioni generate dalla rete nella LAN, quindi una volta configurate le condivisioni SAMBA è consigliato di controllare il firewall: per abilitare la rete basta verificare che i nodi della rete (gli indirizzi IP) non vengano bloccati, in tal caso dovete abilitare gli indirizzi IP ad accedere al vostro sistema, potete usare il programma e inserire l'IP del vostro sistema nella sezione Trust per abilitare le condivisioni. L'alternativa è permettere a tutti di accedere al servizio Samba, aprendo il firewall a tutte le connessioni con i comandi:
+In un'installazione standard di Debian non è attivo nessun firewall, tuttavia se nel sistema è stato installato e abilitato un firewall come **ufw** (lo stato si verifica con il comando `ufw status`) questo blocca di default tutte le connessioni in ingresso "sconosciute", comprese le connessioni generate dalla rete nella LAN, quindi una volta configurate le condivisioni SAMBA è consigliato di controllare il firewall e autorizzare i computer della propria rete locale. È consigliato aprire il servizio solo alla propria rete locale e non a tutti, indicando l'indirizzo della propria rete nel comando:
+```
+# ufw allow from 192.168.1.0/24 to any app Samba
+```
+L'alternativa, sconsigliata, è permettere a chiunque di accedere al servizio Samba aprendo il firewall a tutte le connessioni con i comandi:
 ```
 # ufw allow 139
 # ufw allow 445
@@ -747,47 +828,40 @@ net use L: \\myserver\myshare /u:myuser mypassword
 
 ## I RunLevel
 
-Un runlevel è uno stato logico del sistema in cui è possibile eseguire un insieme di operazioni, nei sistemi basati su Debian si usa lo standard SysV ed esistono 7 livelli, tutti i livelli sono basati su script eseguiti come link e contenuti in una cartella predefinita:
-```
-/etc/init.d
-```
-questi script vengono usati anche per controllare i demoni: avviare un demone all'avvio del sistema e poi spegnere il demone prima dello spegnimento del sistema, nel dettaglio per esaminare come è composta questa sezione basta osservare il contenuto della cartella
-```
-# ls -la /etc/init.d/
-```
-questi script devono prevedere almeno uno dei tre parametri: start, stop e restart, eventualmente possono avere anche reload, stats e status; per esempio per avviare il demone apache basta lanciare lo script corrispondente con il parametro "start". Tutti questi script sono collegato con un link in alcune directory dedicare al singolo demone, questo per differenziare i vari comandi e permettere le esecuzioni degli script in maniera automatica al momento giusto. I livelli dei demoni sono :
+Un runlevel è uno stato logico del sistema in cui è possibile eseguire un insieme di operazioni (per esempio lo spegnimento, la modalità di manutenzione o la modalità normale con o senza desktop grafico). Nelle versioni di Debian precedenti alla 8 questi stati erano gestiti dal sistema SysV, mentre oggi sono gestiti da **systemd** con il concetto di **target**.
 
-- 0 : Quando il sistema si trova in questo in questo stato, vengono arrestati tutti i demoni, smontate le periferiche e viene preparato per lo spegnimento.
-- 1 : In questo stato, è consentito l'accesso ad un utente solo, e gran parte dei servizi non vengono avviati; è usato prevalentemente per la manutenzione straordinaria del sistema.
-- da 2 a 5 : Modalità Normali: In Debian non esistono distinzioni tra gli stati 2, 3, 4 e 5 e viene lasciata all'utente la possibilità di modificarli. Di default viene utilizzato il 2.
-- 6 : Quando il sistema si trova questo stato, viene preparato per un riavvio; avvengono tutte le cose indicate per il runlevel zero, ma viene inviato un segnale di reboot invece che di shutdown.
-- S : Runlevel speciale, che viene eseguito sempre al boot della macchina, prima di passare al runlevel di default.
-Nelle precedenti versioni di Debian i runlevel erano configurabili tramite un sistema chiamato inittab e le configurazioni del sistema erano indicate nel file
-```
-/etc/inittab
-```
-dove venivano definiti i comportamenti principali del sistema e per ogni riga del file:
-```
-id:runlevel:azione:comando
-```
-venivano definire le informazioni:
-- id = identificativo di rappresenta di una voce specifica dell'inittab
-- runlevel = quali runlevel deve essere analizzata l'istruzione, con uno o più runlevel
-- azione = l'azione da compiere (per es. "wait" per attende il termine dell'esecuzione del comando, "respawn" per eseguire ciclicamente il comando ogni volta che esso termina, "boot" il comando viene eseguito durante il boot del sistema e il contenuto di runlevel viene ignorato). 
+- ⚠️🔶 $\textcolor{orange}{\textsf{Nota storica}}$: nel vecchio sistema SysV esistevano 7 livelli: 0 per lo spegnimento, 1 per la modalità di manutenzione con un solo utente, da 2 a 5 per le modalità normali (in Debian senza distinzioni tra loro, di default veniva utilizzato il 2), 6 per il riavvio e S eseguito sempre all'avvio della macchina. I livelli erano configurati nel file `/etc/inittab` e basati sugli script della cartella `/etc/init.d/`, che dovevano prevedere almeno i parametri start, stop e restart e venivano collegati con dei link nelle cartelle `/etc/rcX.d/` (dove X è il numero del livello) con nomi che iniziano per "S" (start) o "K" (kill) seguiti da un numero che ne indicava l'ordine di esecuzione. Nelle recenti versioni di Debian il sistema `inittab` è stato rimosso, alcuni script sono ancora presenti nella cartella `/etc/init.d/` solo per compatibilità e vengono gestiti anch'essi da systemd, queste note rimangono in questo documento per storia 🔶⚠️
 
-Nelle precedenti versioni di inittab erano presenti gli script /etc/init.d/rcS con la funzione di invocare tutti gli script "S*" (cioè file che iniziano per S maiuscola) contenuti nella cartella ```/etc/rcS.d/``` in ordine numerico/alfabetico; lo script ```/etc/init.d/rc``` si occupa di lanciare, in ordine numerico/alfabetico, gli script presenti in /etc/rcX.d/ partendo per quelli "K*" per passare a quelli "S*" e accetta come parametro il numero del runlevel.
+Il nuovo sistema di gestione si chiama **Systemd** e ha sostituito completamente inittab, al posto dei runlevel definisce dei **target**, cioè gruppi di servizi da avviare insieme; i principali target con il corrispondente vecchio runlevel sono:
+- `poweroff.target` (runlevel 0): spegnimento del sistema
+- `rescue.target` (runlevel 1): modalità di manutenzione, con un solo utente e quasi nessun servizio attivo
+- `multi-user.target` (runlevel 2, 3 e 4): modalità normale con tutti i servizi ma senza desktop grafico, tipica dei server
+- `graphical.target` (runlevel 5): modalità normale con il desktop grafico, tipica dei computer desktop
+- `reboot.target` (runlevel 6): riavvio del sistema
 
-- ⚠️🔶 $\textcolor{orange}{\textsf{Nota importante}}$: nelle recenti versioni di Debian, il sistema `inittab` è stato rimosso quindi non più utilizzabile, sostituito da systemctl, queste note rimangono in questo documento per storia 🔶⚠️
+I target si gestiscono con i comandi:
+```
+$ systemctl get-default
+# systemctl set-default multi-user.target
+# systemctl isolate rescue.target
+```
+il primo comando visualizza il target usato all'avvio, il secondo imposta l'avvio senza desktop grafico (con `graphical.target` si ripristina l'avvio con il desktop) mentre il terzo passa immediatamente alla modalità di manutenzione.
 
-Il nuovo sistema di gestione introdotto con le ultime versioni si chiama **Systemd** e ha sostituito completamente inittab, questo nuovo demone per la gestione centralizzata del sistema definisce alcuni comandi molto utili:
-- ```$ systemctl``` la lista di tutti i demoni disponibili
+Il demone systemd per la gestione centralizzata del sistema definisce alcuni comandi molto utili:
+- ```$ systemctl``` la lista di tutti i demoni e le unità caricate
 - ```$ systemctl status``` mostra lo stato del sistema generale
-- ```$ systemctl status``` apache2 mostra lo stato di un particolare demone
-- ```# systemctl start``` apache2 lancia l'avvio di un demone
-- ```# systemctl stop``` apache2 ferma immediatamente un demone in esecuzione
-- ```# systemctl restart``` apache2 ferma e poi avvia un demone in esecuzione
+- ```$ systemctl status apache2``` mostra lo stato di un particolare demone
+- ```# systemctl start apache2``` lancia l'avvio di un demone
+- ```# systemctl stop apache2``` ferma immediatamente un demone in esecuzione
+- ```# systemctl restart apache2``` ferma e poi avvia un demone in esecuzione
+- ```# systemctl enable --now apache2``` abilita l'avvio automatico del demone all'accensione del sistema e lo avvia subito
+- ```# systemctl disable --now apache2``` disabilita l'avvio automatico del demone e lo ferma
+- ```$ systemctl is-enabled apache2``` verifica se un demone viene avviato automaticamente all'accensione
+- ```$ systemctl --failed``` elenca i demoni che non sono riusciti ad avviarsi
+- ```# systemctl daemon-reload``` ricarica la configurazione dopo la modifica o la creazione di un file di servizio
+- ```$ journalctl -u apache2``` visualizza i log di un particolare demone
 
-per maggiori informazioni su questo sistema di gestione dei demoni è disponibile la pagina ufficiale.
+per maggiori informazioni su questo sistema di gestione dei demoni è disponibile la [pagina ufficiale](https://systemd.io/).
 
 In Debian 13 così come nelle versioni recenti precedenti, `/etc/rc.local` è deprecato perché il sistema di init predefinito è systemd, che gestisce l'avvio dei servizi in modo parallelo e basato su unità. Sebbene systemd offra una compatibilità limitata tramite systemd-rc-local-generator, la pratica raccomandata è creare un'apposita systemd service unit per eseguire script o comandi all'avvio, questo verrà mostrato in una sezione dedicata.
 
@@ -802,7 +876,12 @@ per le voci di sistema (chiamate entry) e i file contenuti nelle cartelle:
 /etc/cron.d/
 /var/spool/cron/crontabs
 ```
-in questa ultima cartella si trova un file per ogni utente dove sono contenute le schedulazioni personalizzate dall'utente visto che di default tutti gli utenti su Debian possono eseguire il comando crontab e possono schedulare script o programmi a meno che non siano censiti nel file `/etc/cron.deny`, tutti i job di ciascun file sono caricati in memoria e rimangono finché non il demone crontab non viene spento o riavviato.
+in questa ultima cartella si trova un file per ogni utente dove sono contenute le schedulazioni personalizzate dall'utente visto che di default tutti gli utenti su Debian possono eseguire il comando crontab e possono schedulare script o programmi a meno che non siano censiti nel file `/etc/cron.deny`; il demone controlla ogni minuto se i file sono stati modificati, quindi le modifiche diventano attive senza bisogno di riavviarlo. I file della cartella `/var/spool/cron/crontabs` non vanno modificati a mano ma sempre tramite il comando **crontab**:
+```
+$ crontab -e
+$ crontab -l
+```
+il primo comando apre con l'editor di testo le schedulazioni dell'utente (alla prima esecuzione viene chiesto quale editor usare) e al salvataggio ne verifica la correttezza, il secondo visualizza le schedulazioni configurate; da root è possibile gestire le schedulazioni di un altro utente aggiungendo il parametro `-u nomeutente`.
 
 Ci sono alcune cartelle di Cron molto importanti:
 
@@ -811,9 +890,15 @@ Ci sono alcune cartelle di Cron molto importanti:
 - ```/etc/cron.weekly```: in questa directory sono contenuti gli script da eseguire ogni settimana
 - ```/etc/cron.monthly```: in questa directory sono contenuti gli script da eseguire ogni mese
 
-In questi file ogni riga corrisponde ad un comando da eseguire e devono seguire il seguente schema:
+queste cartelle non contengono righe di schedulazione ma script eseguibili completi, che vengono lanciati tutti insieme dal programma `run-parts` alla frequenza indicata dal nome della cartella: da notare che `run-parts` ignora i file il cui nome contiene un punto, quindi uno script chiamato `backup.sh` non verrebbe mai eseguito e va rinominato in `backup`.
+
+Nei file di schedulazione degli utenti (quelli modificati con `crontab -e`) ogni riga corrisponde ad un comando da eseguire e deve seguire il seguente schema:
 ```
 * * * * * comando
+```
+mentre nel file `/etc/crontab` e nei file della cartella `/etc/cron.d/` è presente una colonna in più, prima del comando, che indica l'utente con cui eseguire il comando, per esempio:
+```
+* * * * * root comando
 ```
 dove in questo schema ogni carattere * corrisponde ad una "colonna" di schedulazione:
 
@@ -833,7 +918,7 @@ esegue il comando tutti i giorni, a tutte le ore al minuto 12, un altro esempio 
 ```
 esegue il comando il settimo giorno del mese a qualsiasi ora ma al minuto 30.
 
-Si possono anche mettere combinazioni di numeri, per esempio un range indicando "1-10" si indica tutti i minuti da 1 al 10; un elenco per esempio "1,12,31" avvia ai minuti 1,21 e 31; indicare la frequenza per esempio "*/2" indica da eseguire ogni due minuti, un esempio pratico è:
+Si possono anche mettere combinazioni di numeri, per esempio un range indicando "1-10" si indica tutti i minuti da 1 al 10; un elenco per esempio "1,21,31" avvia ai minuti 1,21 e 31; indicare la frequenza per esempio "*/2" indica da eseguire ogni due minuti, un esempio pratico è:
 ```
 6-12 */2 1,3,6,10 * * /comando/da/eseguire
 ```
@@ -845,14 +930,16 @@ il comando verrà eseguito nei giorni feriali (da lunedì a venerdì) di tutti i
 
 - ⚠️🔶 $\textcolor{orange}{\textsf{Nota importante}}$: spesso è complicato districarsi tra le varie schedulazioni configurate in un sistema, è consigliato l'uso di WebMin che permette di eseguire le configurazioni graficamente nella sezione "Scheduled Cron Jobs"  🔶⚠️
 
+In alternativa a cron, nei sistemi Debian recenti è possibile usare i **timer** di systemd: ogni schedulazione è composta da un file `.service` con il comando da eseguire e da un file `.timer` con l'orario (per esempio `OnCalendar=*-*-* 23:00:00` per tutti i giorni alle 23), i vantaggi rispetto a cron sono che i log di ogni esecuzione vengono salvati nel journal, che un'esecuzione saltata perché il computer era spento può essere recuperata alla successiva accensione (opzione `Persistent=true`) e che l'elenco di tutte le schedulazioni con la data della prossima esecuzione si ottiene con il comando `systemctl list-timers`. Un esempio completo di timer è descritto nella sezione dedicata a Notify e Zenity.
+
 
 ## LAMP 
 
 Quando si pensa ai sistemi GNU Linux si pensa anche al *matrimonio del secolo* chiamato **LAMP**: l'unione perfetta tra GNU Linux, **Apache**, **MySQL** & **PHP**. Questi quattro compongono uno stack tecnologico gratuito e open source utilizzabile per creare un server web completo, uno dei più usati nella storia dell'informatica. Possono essere installati separatamente selezionando i vari pacchetti ma è consigliato eseguire l'installazione in un unico comando *cioè non separare ciò che Dio ha unito*, i pacchetti da installare sono:
 ```
-# apt-get install apache2 mariadb-client mariadb-server php8.4 php8.4-mysql libapache2-mod-php8.4
+# apt-get install apache2 mariadb-client mariadb-server php php-mysql libapache2-mod-php
 ```
-In questo articolo viene usata la versione 8.4 di PHP ma si possono usare anche versioni precedenti o successive se presenti nel repository ufficiale, è sconsigliato usare versioni di pacchetti non ufficiali.
+I pacchetti `php`, `php-mysql` e `libapache2-mod-php` installano automaticamente la versione di PHP presente nel repository ufficiale, in Debian 13 la versione 8.4 (corrispondente ai pacchetti `php8.4`, `php8.4-mysql` e `libapache2-mod-php8.4`), in questo modo all'aggiornamento di Debian verrà installata automaticamente la nuova versione di PHP; è sconsigliato usare versioni di pacchetti non ufficiali.
 
 Una volta installati i pacchetti questi vengono auto-configurati tanto che il server web viene attivato automaticamente e risulta disponibile all'indirizzo:
 ```
@@ -861,42 +948,52 @@ http://localhost/
 
 ### Apache 
 
-La configurazione di **Apache** è possibile tramite i vari file di configurazione del server: per attivare una nuova applicazione web è necessario modificare il file di configurazione di Apache
-```
-/etc/apache2/apache2.conf
-```
-controllando che nel file siano presenti le seguenti righe:
+La configurazione di **Apache** in Debian è suddivisa in più file: il file principale `/etc/apache2/apache2.conf`, che normalmente non va modificato, e alcune cartelle che contengono le configurazioni specifiche:
+- `/etc/apache2/sites-available/` i siti (virtual host), che si attivano e disattivano con i comandi `a2ensite` e `a2dissite`
+- `/etc/apache2/conf-available/` le configurazioni aggiuntive, che si attivano e disattivano con i comandi `a2enconf` e `a2disconf`
+- `/etc/apache2/mods-available/` i moduli del server, che si attivano e disattivano con i comandi `a2enmod` e `a2dismod`
+
+i comandi di attivazione creano dei link nelle corrispondenti cartelle `sites-enabled`, `conf-enabled` e `mods-enabled`, che sono quelle effettivamente lette dal server. Il pacchetto `libapache2-mod-php` configura automaticamente l'esecuzione dei file `.php` e la pagina `index.php`, quindi non è necessario aggiungere altre configurazioni per PHP. Per impostare il nome del server, ed evitare il messaggio di avviso all'avvio di Apache, si può creare il file `/etc/apache2/conf-available/servername.conf` con la riga
 ```
 ServerName localhost
-DirectoryIndex index.html index.cgi index.pl index.php index.xhtml
-AddType application/x-httpd-php .php
-AddType application/x-httpd-php-source .phps
 ```
-e, se si vuole configurare la cartella home per ogni utente bisogna aggiungere una sezione
+e attivarlo con il comando
+```
+# a2enconf servername
+```
+Se si vuole configurare una cartella web nella home per ogni utente basta attivare il modulo dedicato con il comando
+```
+# a2enmod userdir
+```
+il modulo contiene già la configurazione necessaria nel file `/etc/apache2/mods-available/userdir.conf`:
 ```
 UserDir public_html
-<Directory /home/*/pubblic_html>
+<Directory /home/*/public_html>
   Options Indexes SymLinksIfOwnerMatch IncludesNoExec
 </Directory>
 ```
-da notare che alcune righe potrebbero essere già presenti ma precedute dal simbolo # che è il simbolo per commentare una riga, in questo caso basta cancellare il carattere cancelletto. Con l'ultimo blocco è stato configurato una cartella web per ogni utente configurato nel sistema, cioè basterà andare sulla home di un utente, creare una cartella con il nome public_html e questo sarà accessibile dal web all'indirizzo:
+con questa configurazione è stata attivata una cartella web per ogni utente configurato nel sistema, cioè basterà andare sulla home di un utente, creare una cartella con il nome public_html e questo sarà accessibile dal web all'indirizzo:
 ```
 http://localhost/~nomeutente/
 ```
-Dopo aver modificato il file di configurazione, per rendere effettive le modifiche, è necessario riavviare il server con il comando:
+da notare che per sicurezza in Debian l'esecuzione dei file PHP nelle cartelle `public_html` degli utenti è disabilitata di default, si può abilitare commentando le righe indicate nel file `/etc/apache2/mods-available/php8.4.conf`. Dopo aver modificato la configurazione, per rendere effettive le modifiche, è consigliato verificare la correttezza dei file e poi riavviare il server con i comandi:
 ```
+# apachectl configtest
 # systemctl restart apache2
 ```
-La cartella web virtuale di default è la cartella `/var/www/`, questa è consigliata in fase di sviluppo ma è possibile configurare altre cartelle specifiche: per creare/aggiungere un path specifico esposto dal webserver, basta modificare il file di configurazione aggiungendo un blocco di codice specifico indicando i path e il nome:
+La cartella web virtuale di default è la cartella `/var/www/html/`, questa è consigliata in fase di sviluppo ma è possibile configurare altre cartelle specifiche: per creare/aggiungere un path specifico esposto dal webserver, basta creare un file di configurazione, per esempio `/etc/apache2/conf-available/php-dati.conf`, con un blocco di codice specifico indicando i path e il nome:
 ```
 Alias "/Php/" "/mnt/Dati/Php/"
 <Directory "/mnt/Dati/Php/">
   Options Indexes FollowSymLinks Includes
   AllowOverride All
-  Order deny,allow
-  Allow from all
   Require all granted
 </Directory>
+```
+e attivarlo con i comandi
+```
+# a2enconf php-dati
+# systemctl reload apache2
 ```
 *Bisogna sempre ricordarsi di prestare la massima attenzione alla differenza maiuscole/minuscole sia per i nomi delle cartelle sia per i parametri di configurazione, i browser non sono case-sensitive ma il webserver e i protocolli di rete lo sono!*.
 
@@ -922,21 +1019,22 @@ $ mysql
 > INSERT INTO prova (Nome,Sito) VALUES ('Alberto Nao','www.alnao.it');
 > SELECT * FROM prova;
 ```
-Con questi comandi è stata creata una piccola tabella nel database test, inserita una riga sulla tabella e l'ultima query visualizza la riga appena inserita, in questo modo sono state eseguite tutte le istruzioni base del demone MySQL. Per quanto riguarda l'applicazione-sito phpMyAdmin, dalla versione 10 di Debian, non è più disponibile nei repository ufficiali e deve essere scaricato manualmente dal sito ufficiale e posizionato in una cartella per poi lanciare i comandi di configurazione (per la configurazione dei permessi e del apache.conf). In alternativa all'ormai obsoleto phpMyAdmin è consigliabile usare programmi più evoluti per la gestione del database come **MySQL Workbench**, per installarlo basta usare il repository snap e lanciare il comando:
+Con questi comandi è stata creata una piccola tabella nel database test, inserita una riga sulla tabella e l'ultima query visualizza la riga appena inserita, in questo modo sono state eseguite tutte le istruzioni base del demone MySQL. Per quanto riguarda l'applicazione-sito phpMyAdmin, potrebbe essere disponibile nei repository ufficiali con il pacchetto `phpmyadmin` (la disponibilità si verifica con il comando `apt policy phpmyadmin`) oppure può essere scaricato manualmente dal sito ufficiale e posizionato in una cartella per poi lanciare i comandi di configurazione (per la configurazione dei permessi e del apache.conf), tuttavia il suo uso è sconsigliato perché espone via web l'accesso completo al database ed è spesso bersaglio di attacchi. In alternativa all'ormai obsoleto phpMyAdmin è consigliabile usare programmi più evoluti per la gestione del database come **MySQL Workbench**, per installarlo basta usare il repository snap e lanciare il comando:
 ```bash
 $ snap install mysql-workbench-community
 ```
-Il demone MySQL prevede anche alcuni comandi speciali per la gestione da riga di comando del demone, per esempio per effettuare il backup di un database non si può usare il comando:
+Il demone MySQL prevede anche alcuni comandi speciali per la gestione da riga di comando del demone, per esempio per effettuare il backup di un database si può usare il comando:
 ```bash
-$ mysqldump -u user -p password nomeDatabaseSorgente > file.sql
+$ mysqldump -u user -p nomeDatabaseSorgente > file.sql
 ```
 il backup viene salvato in un file con estensione `.sql`, per eseguire il restore (dallo stesso file `.sql`) basta eseguire il comando mysql base:
 ```bash
-$ mysql -u user -p password nomeDatabaseDestinazione < file.sql
+$ mysql -u user -p nomeDatabaseDestinazione < file.sql
 ```
+l'opzione `-p` senza valore fa chiedere la password all'avvio del comando: se si vuole indicarla direttamente va scritta attaccata all'opzione (`-pPassword`), con lo spazio invece la password verrebbe interpretata come nome del database; da notare che una password scritta nel comando resta visibile nella cronologia della shell.
 Da notare che il comando `mysqldump` permette di collegare due server MySQL per trasferire dati tra i due server, per questo e tutti gli altri comandi si rimanda alla documentazione ufficiale di MySQL.
 
-Per quanto riguarda la programmazione web con i linguaggi di scripting PHP o gli altri linguaggi, ci sono moltissimi programmi grafici che permettono lo sviluppo, alcuni esempi sono: screem, BlueFish, QuantaPlus ma sono disponibili ambienti di sviluppo evoluti come **Ecl ipse** e **Visual Studio Code**.
+Per quanto riguarda la programmazione web con i linguaggi di scripting PHP o gli altri linguaggi, ci sono moltissimi programmi grafici che permettono lo sviluppo, alcuni esempi sono: screem, BlueFish, QuantaPlus ma sono disponibili ambienti di sviluppo evoluti come **Eclipse** e **Visual Studio Code**.
 
 Il più semplice esempio di file PHP è il classico file con le informazioni base:
 ```bash
@@ -1025,13 +1123,13 @@ con i comandi di attivazione di questa configurazione:
 ```
 
 ## Database
-Debian 13 consolida la sua reputazione di piattaforma server eccellente offrendo pacchetti aggiornati e stabili per MySQL 8, MariaDB 11, PostgreSQL 17 e Redis ottimizzati e pronti all'uso anche senza tante conoscenze tecniche. 
+Debian 13 consolida la sua reputazione di piattaforma server eccellente offrendo pacchetti aggiornati e stabili per MariaDB 11, PostgreSQL 17 e Redis ottimizzati e pronti all'uso anche senza tante conoscenze tecniche. 
 
 
-**DBeaver** è un potente strumento di gestione database universale, gratuito e open source, progettato per semplificare la vita a sviluppatori e analisti di dati. Grazie alla sua interfaccia grafica intuitiva, permette di esplorare, modificare e amministrare decine di sistemi diversi (come PostgreSQL, MySQL o SQLite) attraverso un'unica applicazione. È la soluzione ideale per chi cerca un ambiente di lavoro professionale, fluido e versatile, capace di sostituire i numerosi client specifici per ogni singolo database. L'installazione su Debian 13 prevede l'uso del repository snap oppure i repository dei pacchetti debian, i comandi per configurare il repository e l'installazione della *comunity edition* è:
+**DBeaver** è un potente strumento di gestione database universale, gratuito e open source, progettato per semplificare la vita a sviluppatori e analisti di dati. Grazie alla sua interfaccia grafica intuitiva, permette di esplorare, modificare e amministrare decine di sistemi diversi (come PostgreSQL, MySQL o SQLite) attraverso un'unica applicazione. È la soluzione ideale per chi cerca un ambiente di lavoro professionale, fluido e versatile, capace di sostituire i numerosi client specifici per ogni singolo database. L'installazione su Debian 13 prevede l'uso del repository snap oppure i repository dei pacchetti debian, i comandi per configurare il repository e l'installazione della *community edition* è:
 ```
-# curl -fsSL https://dbeaver.io/keys/gpg.key | sudo gpg --dearmor -o /etc/apt/trusted.gpg.d/dbeaver.gpg
-# echo "deb https://dbeaver.io/debs/dbeaver-ce /" | sudo tee /etc/apt/sources.list.d/dbeaver.list
+# curl -fsSL https://dbeaver.io/keys/gpg.key | gpg --dearmor -o /etc/apt/trusted.gpg.d/dbeaver.gpg
+# echo "deb https://dbeaver.io/debs/dbeaver-ce /" | tee /etc/apt/sources.list.d/dbeaver.list
 # apt update && apt install dbeaver-ce
 ```
 
@@ -1060,33 +1158,33 @@ verificando che siano presenti le righe non commentate (senza il cancelletto ini
 listen_addresses='localhost'
 port = 5432
 ```
-da notare che di default è permesso solo l'accesso da locale, è possibile modificare questa impostazione valorizzando con asterisco per l'apertura a tutta la rete internet. Successivamente bisogna aprire le porte di rete e configurare le utenze
+da notare che di default è permesso solo l'accesso da locale, è possibile modificare questa impostazione valorizzando con asterisco per l'apertura a tutta la rete internet; per accettare connessioni da altri computer bisogna anche autorizzare la rete nel file `/etc/postgresql/17/main/pg_hba.conf` aggiungendo una riga del tipo `host all all 192.168.1.0/24 scram-sha-256` (indicando la propria rete locale). Successivamente bisogna aprire le porte di rete e configurare le utenze, nei comandi `postgres$` indica i comandi eseguiti come utente di sistema postgres mentre `testdb=>` indica i comandi eseguiti nella console psql
 ```
 # ss -tunelp | grep 5432
 # /sbin/ufw allow 5432/tcp
 # systemctl restart postgresql
 # su - postgres
-$$ psql -c "alter user postgres with password 'parolaSegreta'"
-$$ createuser prova
-$$ createdb testdb -O dbuser1
-$$ psql
- =# \c prova
- =# alter user dbuser1 with password 'DBPassword';
- =# create table testtable ( id int,firstname text, lastname text );
- =# insert into testtable (id,firstname,lastname) values (1,'Alberto','Nao');
- =# select * from testtable;
-# systemctl restart postgresql
+postgres$ psql -c "alter user postgres with password 'parolaSegreta'"
+postgres$ createuser dbuser1
+postgres$ psql -c "alter user dbuser1 with password 'DBPassword'"
+postgres$ createdb testdb -O dbuser1
+postgres$ exit
+$ psql -h localhost -U dbuser1 -d testdb
+testdb=> create table testtable ( id int, firstname text, lastname text );
+testdb=> insert into testtable (id,firstname,lastname) values (1,'Alberto','Nao');
+testdb=> select * from testtable;
+testdb=> \q
 ```
-con questi semplici comandi si sono eseguite delle configurazioni base del server tra cui la creazione un utente nel sistema Debian, la creazione di un database e di una tabella, le query finali son un semplice esempio di verifica del corretto funzionamento del database. Per collegarsi al database PostgreSQL è possibile usare qualunque programma come DBeaver oppure più specifici come **PgAdmin4**.
+con questi semplici comandi si sono eseguite delle configurazioni base del server tra cui la creazione di un utente del database, la creazione di un database di sua proprietà e di una tabella, le query finali son un semplice esempio di verifica del corretto funzionamento del database. Per collegarsi al database PostgreSQL è possibile usare qualunque programma come DBeaver oppure più specifici come **PgAdmin4**.
 
 
 ### MongoDB
 
 Per quanto riguarda il demone **MongoDB** si può installare utilizzando il repository dedicato che necessita di una piccola configurazione come spiegato nel [sito ufficiale](https://www.mongodb.com/docs/manual/tutorial/install-mongodb-on-debian/):
 ```
-# apt update && sudo apt install -y curl gnupg
-# curl -fsSL https://www.mongodb.org/static/pgp/server-8.0.asc | sudo gpg -o /usr/share/keyrings/mongodb-server-8.0.gpg --dearmor
-# echo "deb [signed-by=/usr/share/keyrings/mongodb-server-8.0.gpg] https://repo.mongodb.org/apt/debian bookworm/mongodb-org/8.0 main" | sudo tee /etc/apt/sources.list.d/mongodb-org-8.0.list
+# apt update && apt install -y curl gnupg
+# curl -fsSL https://www.mongodb.org/static/pgp/server-8.0.asc | gpg -o /usr/share/keyrings/mongodb-server-8.0.gpg --dearmor
+# echo "deb [signed-by=/usr/share/keyrings/mongodb-server-8.0.gpg] https://repo.mongodb.org/apt/debian bookworm/mongodb-org/8.0 main" | tee /etc/apt/sources.list.d/mongodb-org-8.0.list
 # apt update
 # apt install -y mongodb-org
 # systemctl enable mongod
@@ -1094,16 +1192,23 @@ Per quanto riguarda il demone **MongoDB** si può installare utilizzando il repo
 # systemctl status mongod
 # mongosh --eval 'db.runCommand({ connectionStatus: 1 })'
 ```
+- nota: il repository indicato è quello per Debian 12 (`bookworm`) perché al momento della scrittura MongoDB non pubblica un repository specifico per Debian 13 (`trixie`), i pacchetti funzionano comunque anche su Debian 13 ma è consigliato verificare sul sito ufficiale se è disponibile il repository per la nuova versione e, in tal caso, sostituire `bookworm` con `trixie`; anche il numero di versione (`8.0`) va verificato sul sito ufficiale perché viene aggiornato periodicamente.
 se si vuole accedere al demone da altri nodi diversi dal nodo in esecuzione bisogna modificare il file di configurazione:
 ```
 /etc/mongod.conf
 ```
 nel quale bisogna verificare ed eventualmente modificare le configurazioni base di rete nei punti:
+```yaml
+net:
+  port: 27017
+  bindIp: 127.0.0.1,indirizziIpCheUsanoMongo
+#security:
+#  authorization: enabled
 ```
-bindip = 127.0.0.1,indirizziIpCheUsanoMongo
-port = 27017
-#auth=true
-```
+il file è in formato YAML quindi l'indentazione con gli spazi è importante, la sezione `security` (qui commentata) abilita l'autenticazione degli utenti.
+
+⚠️🔶 $\textcolor{orange}{\textsf{Nota importante}}$: se nel parametro `bindIp` vengono indicati indirizzi diversi da `127.0.0.1`, il database diventa raggiungibile dagli altri computer della rete: in questo caso è indispensabile abilitare anche la sezione `security` (dopo aver creato un utente amministratore con `mongosh`), altrimenti chiunque riesca a raggiungere la porta 27017 può leggere, modificare e cancellare i dati senza password. 🔶⚠️
+
 se viene modificato il file di configurazione, bisogna ricordarsi di riavviare il server con il comando:
 ```
 # systemctl restart mongod
@@ -1114,72 +1219,83 @@ $ mongosh
   > db.runCommand({ connectionStatus: 1 })
   > use collectiondemo
   > db.elenco.insertOne({nome:"Alberto"})
-  > db.elenco.find()}
+  > db.elenco.find()
   > exit 
 ```
-Un tool grafico per poter usare e gestire un database MongoDB è **Mongo-Compass**, disponibile come pacchetto nel [sito ufficiale](https://www.mongodb.com/docs/compass/install/) che può essere scaricato ed installato molto velocemente con pochi domandi:
+Un tool grafico per poter usare e gestire un database MongoDB è **Mongo-Compass**, disponibile come pacchetto nel [sito ufficiale](https://www.mongodb.com/docs/compass/install/) che può essere scaricato ed installato molto velocemente con pochi comandi:
 ```
 # wget https://downloads.mongodb.com/compass/mongodb-compass_1.46.6_amd64.deb
-# sudo dpkg -i mongodb-compass_1.46.6_amd64.deb
-# sudo apt-get install -f
-$ mongodb-compass	
+# apt install ./mongodb-compass_1.46.6_amd64.deb
+$ mongodb-compass
 ```
+- nota: il numero di versione indicato nel comando (`1.46.6`) è fisso e viene aggiornato spesso, conviene sempre verificare l'ultima versione disponibile nella pagina di download del sito ufficiale; il comando `apt install ./` installa il pacchetto scaricato risolvendo automaticamente anche le dipendenze.
 
 
 ## Accesso e controllo remoto
 
-Il servizio per l'accesso remoto in una rete LAN è compreso nel Kernel Linux e non deve essere installato nessun pacchetto supplementare: il protocollo **SSH** è disponibile grazie ai pacchetti ```openssh-server``` e ```openssh-client```. Per collegare due o più nodi con i sistemi GNU Linux basta collegarsi usando il protocollo ssh o sftp, standard ormai usato in tutti i sistemi. 
-Per attivare e controllare il demone di rete SSH 
+Il protocollo **SSH** è lo standard per l'accesso remoto da riga di comando ai sistemi GNU Linux ed è disponibile grazie ai pacchetti ```openssh-client```, installato di default per collegarsi ad altri computer, e ```openssh-server```, da installare sul computer al quale ci si vuole collegare (il programma di installazione di Debian lo propone come opzione "server SSH" nella selezione del software). Per collegare due o più nodi con i sistemi GNU Linux basta collegarsi usando il protocollo ssh o sftp, standard ormai usato in tutti i sistemi. 
+Per installare, attivare e controllare il demone di rete SSH 
 ```
-systemctl enable ssh
-systemctl start ssh 
-systemctl status ssh
-netstat -tunlp | grep ssh
+# apt install openssh-server
+# systemctl enable ssh
+# systemctl start ssh 
+# systemctl status ssh
+# ss -tlnp | grep ssh
 ```
-Per abilitare la connessione in ingresso si devono eseguire una serie di passaggi:
+Per abilitare la connessione in ingresso in modo sicuro, cioè con l'accesso tramite chiavi invece che con la password, si devono eseguire una serie di passaggi:
 - modificare il file 
   ```
   /etc/ssh/sshd_config
   ```
-  configurando la proprietà
-  ```
-  PasswordAuthentication yes
-  ```
-- aggiungendo o modificando la configurazione della porta di accesso
+  aggiungendo o modificando la configurazione della porta di accesso e disabilitando l'accesso diretto dell'utente root
   ```
   Port 7022
+  PermitRootLogin no
   ```
-  configurando la porta nel firewall
+  configurando la porta nel firewall solo per la propria rete locale
   ```
-  iptables -A INPUT -s yourIP/24 -m state --state NEW -p tcp --dport 7022 -j ACCEPT
+  # ufw allow from 192.168.1.0/24 to any port 7022 proto tcp
   ```
 - riavviare il server
   ```
-  systemctl restart ssh
+  # systemctl restart ssh
   ```
-- provare la connessione con il protocollo ssh
+- dal computer client, generare una coppia di chiavi (se non già presente) e copiare la chiave pubblica sul server, per quest'ultimo passaggio viene chiesta per l'ultima volta la password dell'utente
   ```
-  ssh utente@yourIP -p 7022
+  $ ssh-keygen -t ed25519
+  $ ssh-copy-id -p 7022 utente@yourIP
+  ```
+- provare la connessione con il protocollo ssh, che ora non chiede più la password dell'utente ma usa la chiave
+  ```
+  $ ssh utente@yourIP -p 7022
+  ```
+- una volta verificato che l'accesso con la chiave funziona, disabilitare l'accesso con password nel file `/etc/ssh/sshd_config` e riavviare il server con `systemctl restart ssh`
+  ```
+  PasswordAuthentication no
   ```
 - nota: in questo esempio è stata usata la porta 7022 per mostrare la configurazione specifica con una porta diversa dalla default.
+- nota: prima di disabilitare l'accesso con password è indispensabile verificare che l'accesso con la chiave funzioni, altrimenti su un server remoto si rischia di non potersi più collegare.
 
-Per il controllo da remoto dei sistemi è possibile usare **rdesktop** compatibile con il sistema di condivisione di Windows e potete provare il programma TeamViewer che permette di controllare da remoto in maniera indipendente. Il pacchetto **xrdp** è una implementazione per GNU Linux del protocollo RDP sviluppato da Microsoft, grazie a questo demone è possibile utilizzare un sistema GNU Linux come server RDP quindi una postazione di un sistema di desktop remoto, dando la possibilità ad un sistema Windows di collegarsi con il suo client di Remote-Desktop. Ovviamente per funzionare correttamente, il sistema xrdp necessita del server grafico X e di un desktop manager configurato. 
+Per il controllo da remoto di altri sistemi è consigliato il programma **Remmina**, client grafico che supporta i protocolli RDP (il desktop remoto di Windows), VNC e SSH, oppure da riga di comando il client **FreeRDP** (comando `xfreerdp3` o `wlfreerdp3`); lo storico client **rdesktop** è ormai *deprecato* e non più sviluppato. Inoltre potete provare il programma TeamViewer o l'alternativa open source **RustDesk**, che permettono di controllare da remoto in maniera indipendente senza configurare la rete.
 
-Nelle impostazioni del sistema GNOME, nel programma **settings**, è possibile trovare la sezione "Remote desktop" (nel menù sistema), tramite questa semplice configurazione è possibile attivare e modificare il sistema che permette di collegarsi con anche la definizione della password di collegamento. Il file di configurazione base è il `/etc/xrdp/xrdp.ini` ma è fortemente sconsigliato modificarlo se non strettamente necessario. 
+Per permettere ad altri computer di collegarsi al proprio desktop esistono due possibilità:
+- nelle impostazioni del sistema GNOME, nel programma **Impostazioni**, è possibile trovare la sezione "Desktop remoto" (nel menù Sistema), tramite questa semplice configurazione è possibile attivare la condivisione dello schermo della sessione in corso con il protocollo RDP, definendo anche il nome utente e la password di collegamento; questa funzionalità è gestita dal servizio `gnome-remote-desktop` integrato nel desktop GNOME e funziona anche con Wayland
+- il pacchetto **xrdp** è una implementazione per GNU Linux del protocollo RDP sviluppato da Microsoft, grazie a questo demone è possibile utilizzare un sistema GNU Linux come server RDP che crea una nuova sessione desktop per ogni collegamento, dando la possibilità ad un sistema Windows di collegarsi con il suo client di Remote-Desktop. Ovviamente per funzionare correttamente, il sistema xrdp necessita del server grafico X e di un desktop manager configurato, e funziona meglio con desktop leggeri come XFCE piuttosto che con GNOME. Il file di configurazione base è il `/etc/xrdp/xrdp.ini` ma è fortemente sconsigliato modificarlo se non strettamente necessario.
 
-Tipicamente la porta usata dal server è la 3389, che nei sistemi GNU Linux potrebbe essere bloccata, per sbloccarla basta modificare la configurazione del firewall con il comando
+Tipicamente la porta usata dal server RDP è la 3389, che nei sistemi GNU Linux potrebbe essere bloccata dal firewall, per sbloccarla solo per la propria rete locale basta modificare la configurazione del firewall con i comandi
 ```
-systemctl enable --now xrdp
-ufw allow 3389/tcp
+# systemctl enable --now xrdp
+# ufw allow from 192.168.1.0/24 to any port 3389 proto tcp
 ```
+da notare che il servizio desktop remoto di GNOME e xrdp usano la stessa porta 3389, quindi non possono essere attivi contemporaneamente.
 
-Una alternativa a RDP è il *vecchio ma sempre funzionante* **VNC**, per installare VNC sono necessari i pacchetti `x11vnc` e `vnc-java`.
+Una alternativa a RDP è il *vecchio ma sempre funzionante* **VNC**, per condividere lo schermo con VNC è possibile installare il pacchetto `x11vnc` (solo per le sessioni X11) oppure il server **TigerVNC** con il pacchetto `tigervnc-standalone-server`, mentre per collegarsi è possibile usare Remmina oppure il client `tigervnc-viewer`.
 
 
 ## Monitoraggio e Logging
 Il monitoraggio e la gestione dei log sono elementi fondamentali per mantenere un sistema Debian efficiente, sicuro e diagnosticare tempestivamente eventuali problematiche. Questa sezione copre gli strumenti essenziali per il controllo del sistema e l'analisi dei log.
 
-**Journalctl** è il comando principale per interrogare e visualizzare i log del sistema gestiti da systemd. A differenza dei tradizionali file di log in log, systemd memorizza i log in formato binario nel journal. I comandi base di journalctl sono:
+**Journalctl** è il comando principale per interrogare e visualizzare i log del sistema gestiti da systemd. A differenza dei tradizionali file di log in formato testo nella cartella `/var/log`, systemd memorizza i log in formato binario nel journal, salvato nella cartella `/var/log/journal`. I comandi base di journalctl sono:
 ```bash
 # Visualizza tutti i log del sistema
 $ journalctl
@@ -1227,7 +1343,7 @@ Configurazioni utili:
 SystemMaxUse=100M
 SystemKeepFree=1G
 
-# Persistenza dei log (default è volatile)
+# Persistenza dei log su disco (da Debian 12 è già il comportamento predefinito, con volatile i log vengono tenuti solo in memoria e persi ad ogni riavvio)
 Storage=persistent
 
 # Compressione dei log
@@ -1243,29 +1359,37 @@ Dopo le modifiche, riavviare il servizio:
 
 - ⚠️🔶 $\textcolor{orange}{\textsf{Nota importante}}$: è possibile che journalctl occupi molto spazio nella cartella `/var/log`, è consigliato impostare un limite nel file di configurazione per evitare di salvare tanti log inutili 🔶⚠️
 
-**Rsyslog** è il vecchio sistema di logging tradizionale di Debian che gestisce i file di log in log. Funzionava in parallelo con systemd-journald per fornire compatibilità con il sistema di log classico. A partire da Debian 12 (e proseguendo nella 13), rsyslog non è più installato di default nella maggior parte delle installazioni standard. Il sistema si affida nativamente a systemd-journald per la gestione dei log (che puoi consultare con il comando journalctl), è comunque possibile installarlo con il pacchetto `rsyslog` e abilitandolo con il comando:
+**Rsyslog** è il vecchio sistema di logging tradizionale di Debian che gestisce i file di log in formato testo nella cartella `/var/log`. Funzionava in parallelo con systemd-journald per fornire compatibilità con il sistema di log classico. A partire da Debian 12 (e proseguendo nella 13), rsyslog non è più installato di default nella maggior parte delle installazioni standard. Il sistema si affida nativamente a systemd-journald per la gestione dei log (che puoi consultare con il comando journalctl), è comunque possibile installarlo con il pacchetto `rsyslog` e verificarne lo stato con i comandi:
 ```
-systemctl status rsyslog
+# apt install rsyslog
+# systemctl enable --now rsyslog
+# systemctl status rsyslog
 ```
-Una volta installato, rsyslog funzionerà in parallelo a journald, scrivendo i log nei file tradizionali a cui sei abituato. I principali file di log gestiti da rsyslog:
+Una volta installato, rsyslog funzionerà in parallelo a journald, scrivendo i log nei file tradizionali a cui sei abituato. I principali file di log gestiti da rsyslog sono:
 - `/var/log/syslog`: Log generale del sistema
 - `/var/log/auth.log`: Log di autenticazione
 - `/var/log/kern.log`: Log del kernel Linux
-- `/var/log/daemon.log`: Log dei demoni
 - `/var/log/mail.log`: Log del sistema mail
-- `/var/log/messages`: Log di sistema generale (alternativo a syslog)
+- `/var/log/cron.log`: Log del demone cron (se abilitato nella configurazione)
+- `/var/log/ufw.log`: Log del firewall UFW
+
+nelle versioni recenti di Debian i vecchi file `/var/log/daemon.log` e `/var/log/messages` non vengono più creati, perché il loro contenuto è già presente nel file `syslog`. Alcuni demoni invece scrivono i propri file di log direttamente nella cartella `/var/log`, indipendentemente da rsyslog e dal journal, per esempio:
 - `/var/log/apache2/access.log`: Log degli accessi HTTP di Apache
 - `/var/log/apache2/error.log`: Log degli errori di Apache
 - `/var/log/nginx/access.log`: Log degli accessi HTTP di Nginx
 - `/var/log/nginx/error.log`: Log degli errori di Nginx
-- `/var/log/mysql/error.log`: Log degli errori di MySQL/MariaDB
-- `/var/log/mysql/mysql.log`: Log generale di MySQL
-- `/var/log/postgresql/postgresql-13-main.log`: Log di PostgreSQL
-- `/var/log/ufw.log`: Log del firewall UFW
-- `/var/log/iptables.log`: Log di iptables (se configurato)
-- `/var/log/cron.log`: Log del demone cron
+- `/var/log/postgresql/postgresql-17-main.log`: Log di PostgreSQL
+- `/var/log/mysql/error.log`: Log degli errori di MariaDB, se configurato (di default in Debian i log di MariaDB vengono salvati nel journal e si leggono con `journalctl -u mariadb`)
 
-Nota: questi file potrebbero essere presenti nel sistema perché dipende dai demoni effettivamente installati e attivi.
+Nota: questi file potrebbero non essere presenti nel sistema perché dipende dai demoni effettivamente installati e attivi.
+
+Per il monitoraggio delle risorse del sistema, oltre al classico comando `top`, sono disponibili alcuni programmi molto comodi da riga di comando, tutti installabili dai repository ufficiali con l'omonimo pacchetto:
+- **htop** versione migliorata di top, a colori, con la possibilità di ordinare, cercare e terminare i processi usando la tastiera e il mouse
+- **btop** monitor delle risorse completo e grafico che mostra in un'unica schermata processore, memoria, dischi, rete e processi
+- **ncdu** analizzatore dello spazio occupato dalle cartelle, molto utile per trovare cosa sta riempiendo un disco
+- **iotop** mostra quali processi stanno leggendo e scrivendo sui dischi in tempo reale (da eseguire come root)
+- **lm-sensors** legge le temperature e la velocità delle ventole del computer con il comando `sensors`, dopo aver lanciato una prima volta il comando `sensors-detect`
+- **smartmontools** controlla lo stato di salute dei dischi tramite il sistema SMART, per esempio con il comando `smartctl -a /dev/sda` (o `/dev/nvme0` per i dischi NVMe) da eseguire come root
 
 # Programmazione in Debian
 
@@ -1280,7 +1404,6 @@ Per la compilazione e l'esecuzione del codice, la riga di comando rimane sempre 
 - Visual Studio Code (VSCode di Microsoft), installabile come indicato qua sotto
 - VSCodium fork di Visual Studio Code, installabile da snap con il comando 
   `snap install codium --classic`
-- Atom per lo sviluppo con 
 
 I linguaggi nativi con cui è costruito GNU Linux e la stragrande maggioranza dei programmi di sistema sono il **C** e il **C++**. Questi linguaggi rappresentano il DNA del sistema operativo: la maggior parte delle funzionalità del Kernel Linux, le librerie di sistema fondamentali e molti dei tool di base sono scritti in questi linguaggi. Questa scelta non è casuale, ma deriva dalla necessità di avere prestazioni ottimali, controllo granulare delle risorse hardware e massima compatibilità con l'architettura UNIX.
 
@@ -1294,13 +1417,18 @@ Debian 13 si presenta come una piattaforma eccezionale per gli sviluppatori, off
 
 Per chi apprezza l'interfaccia e la potenza di Visual Studio Code ma preferisce una soluzione libera dalla telemetria e dal branding di Microsoft, **VSCodium** è la scelta ideale. È una build pulita del codice sorgente di VS Code, totalmente Open Source e compatibile con la maggior parte delle estensioni, perfetta per la filosofia Debian.
 
-Nei sistemi Debian è possibile usare anche il suo fork principale **Visual Studio Code** rilasciato da Microsoft gratuitamente sotto licenza libera-MIT: ad oggi è considerato il miglior programma per tanti linguaggi come Java, PHP, Javascript e Typescript. Può essere facilmente scaricato dal sito di microsoft, le istruzione per l'installazione variano spesso quindi bisogna sempre controllare alla [pagina ufficiale](https://code.visualstudio.com/docs/setup/linux) la sezione dedicata a Debian.
+Nei sistemi Debian è possibile usare anche il programma originale da cui deriva VSCodium, cioè **Visual Studio Code** rilasciato da Microsoft gratuitamente: il codice sorgente del progetto è pubblicato con la licenza libera MIT, mentre il programma distribuito da Microsoft è rilasciato con una licenza proprietaria e contiene la telemetria e alcune estensioni esclusive. Ad oggi è considerato il miglior programma per tanti linguaggi come Java, PHP, Javascript e Typescript. Può essere facilmente scaricato dal sito di microsoft come pacchetto deb (che durante l'installazione propone di aggiungere automaticamente il repository per gli aggiornamenti), le istruzioni per l'installazione variano spesso quindi bisogna sempre controllare alla [pagina ufficiale](https://code.visualstudio.com/docs/setup/linux) la sezione dedicata a Debian.
 
-Ad oggi esistono più modi di configurare il repository e installare il programma, per esempio:
+Ad oggi esistono più modi di configurare il repository e installare il programma, per esempio configurando il repository con il nuovo formato `.sources`:
 ```
-# apt-get install software-properties-common apt-transport-https curl
-# curl -sSL https://packages.microsoft.com/keys/microsoft.asc | sudo gpg --dearmor -o /usr/share/keyrings/microsoft-archive-keyring.gpg
-# add-apt-repository "deb [arch=amd64 signed-by=/usr/share/keyrings/microsoft-archive-keyring.gpg] https://packages.microsoft.com/repos/vscode stable main"
+# apt-get install wget gpg
+# wget -qO- https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor -o /usr/share/keyrings/microsoft.gpg
+# echo "Types: deb
+URIs: https://packages.microsoft.com/repos/code
+Suites: stable
+Components: main
+Architectures: amd64
+Signed-By: /usr/share/keyrings/microsoft.gpg" > /etc/apt/sources.list.d/vscode.sources
 # apt-get update
 # apt-get install code
 ```
@@ -1308,7 +1436,7 @@ Nel programma sono disponibili diversi plug-in per usare GIT ed è disponibile u
 - github copilot (attenzione: l'uso di GitHub Copilot può prevedere una registrazione obbligatoria e/o un abbonamento a pagamento)
 - git graph
 - git history
-- intellicode
+- intellicode (*deprecato* sostituito da GitHub Copilot)
 - extension pack for java
 - language support for java
 - maven for java
@@ -1324,17 +1452,19 @@ Nel programma sono disponibili diversi plug-in per usare GIT ed è disponibile u
 - github action
 - live server (per eseguire un server web locale su un progetto)
 - claude code (per chi ha abbonamento a Claude)
-- ACP client (per chi necessita di integrare ACP - Agentic Conversation Protocol)
+- ACP client (per chi necessita di integrare ACP - Agent Client Protocol, il protocollo aperto che permette di collegare gli agenti AI agli editor)
 - Kiro (per chi ha abbonamento con AWS-Kiro)
+- Cline (agente autonomo per il coding)
+- docker & container tools
 
-
-Esistono anche diverse alternative, per esempio Eclipse e IntelliJ per il linguaggio Java e altri ma possono risultare difficili da usare e piuttosto pensati durante l'uso. Alternative libere come Geany e Cursor sono molto più facili da usare e più facili da personalizzare. Si descrivono di seguito le alternative che ho provato:
+Esistono anche diverse alternative, per esempio Eclipse e IntelliJ per il linguaggio Java e altri ma possono risultare difficili da usare e piuttosto pesanti durante l'uso. Alternative come Geany (libero e molto leggero) e Cursor (gratuito nella versione base ma non libero) sono molto più facili da usare e più facili da personalizzare. Si descrivono di seguito le alternative che ho provato:
 - **Lapce** si distingue per la sua incredibile velocità e per l'architettura nativa che punta sulle performance pure, integrando funzionalità moderne come il supporto LSP senza la pesantezza dei motori web-based, facilmente installabile con snap.
 - **Zed** è l'editor di nuova generazione creato dai fondatori di Atom, progettato per sfruttare l'accelerazione GPU e offrire un'esperienza di scrittura fluida combinata con potenti strumenti di collaborazione in tempo reale. Installabile con il semplice comando
   - ```curl -fsSL https://zed.dev/install.sh | sh```
 - **Cursor** è un editor di nuova generazione che, partendo dalla solida base di VS Code, integra profondamente l'intelligenza artificiale nel workflow, permettendo di generare, correggere e rifattorizzare codice comprendendo l'intero contesto del progetto. Installabile con i semplici comandi
   - `curl -L https://api2.cursor.sh/updates/download/golden/linux-x64-deb/cursor/2.4 -o cursor.deb`
   - `dpkg -i ./cursor.deb`
+  - nota: il numero di versione indicato nell'indirizzo di download (`2.4`) è fisso, conviene sempre verificare l'ultima versione disponibile nella pagina di download del sito ufficiale
   - attenzione: l'uso di Cursor può prevedere una registrazione obbligatoria e/o un abbonamento a pagamento
 - **Antigravity** è l'assistente AI agentico sviluppato da Google, capace non solo di rispondere a domande ma di agire autonomamente sull'ambiente di lavoro per risolvere task complessi con uno specifico agente, gestire file e accelerare drasticamente il ciclo di sviluppo. Il [sito di riferimento](https://antigravity.google/download) indica come scaricare il pacchetto di installazione della seconda versione chiamata `Antigravity-IDE` che comunque necessita di `Antigravity-CLI` per funzionare, il comando da eseguire per l'installazione della cli è indicato nella pagina ed è 
   ```
@@ -1376,15 +1506,24 @@ Esistono anche diverse alternative, per esempio Eclipse e IntelliJ per il lingua
 
 Oltre ai linguaggi di programmazione tradizionali, Debian offre potenti strumenti di scripting attraverso la shell, in particolare con **Bash** (Bourne Again Shell). Il linguaggio di scripting shell rappresenta un elemento unico e fondamentale nell'ecosistema GNU Linux, permettendo di automatizzare task complessi, creare tool personalizzati per l'amministrazione del sistema e sviluppare veri e propri programmi per la gestione e il monitoraggio.
 
-Gli script shell partono da file con estensione `.sh` che devono avere i permessi di esecuzione. Per rendere un file eseguibile, è sempre possibile utilizzare il comando `chmod`:
+Gli script shell sono dei semplici file di testo che devono avere i permessi di esecuzione, per convenzione si usa l'estensione `.sh` ma, come già visto, l'estensione non è obbligatoria e non ha alcun effetto sull'esecuzione. Per rendere un file eseguibile, è sempre possibile utilizzare il comando `chmod`:
 ```bash
 $ chmod a+x file.sh
 ```
 I file di script sono immediatamente riconoscibili perché iniziano con la sequenza **shebang**:
 ```
-#!/bin/sh
+#!/bin/bash
 ```
-Questa sequenza indica al kernel che il file è direttamente eseguibile e deve essere processato dall'interprete specificato immediatamente dopo. L'interprete più comune è `/bin/sh`. Tuttavia, è possibile specificare altri interpreti come `/bin/bash` per funzionalità avanzate specifiche di Bash, o `/usr/bin/python3` per script Python, rendendo il sistema estremamente flessibile.
+Questa sequenza indica al kernel che il file è direttamente eseguibile e deve essere processato dall'interprete specificato immediatamente dopo. Da notare che in Debian l'interprete `/bin/sh` non è bash ma **dash**, una shell più leggera e veloce che supporta solo le funzionalità standard POSIX: per gli script che usano funzionalità specifiche di Bash (come gli array, il costrutto `[[ ]]` o la sintassi `${variabile//testo/sostituto}`) bisogna quindi indicare esplicitamente `/bin/bash`, altrimenti lo script potrebbe generare errori. È possibile specificare anche altri interpreti come `/usr/bin/python3` per script Python, rendendo il sistema estremamente flessibile.
+
+Per scrivere script più robusti è consigliato aggiungere, subito dopo la riga iniziale, l'istruzione
+```bash
+set -euo pipefail
+```
+che interrompe lo script al primo comando che termina con errore (`-e`), segnala l'uso di variabili non definite (`-u`) e considera fallita una sequenza di comandi collegati con il carattere `|` se fallisce uno qualsiasi dei comandi (`-o pipefail`). Inoltre è disponibile il programma **shellcheck**, installabile dall'omonimo pacchetto, che analizza uno script e segnala errori comuni e possibili problemi, per esempio le variabili non racchiuse tra virgolette:
+```bash
+$ shellcheck file.sh
+```
 
 
 Gli script Bash offrono un ricco set di funzionalità che vanno ben oltre i semplici comandi di sistema. È possibile utilizzare variabili utilizzando il prefisso `$`, gestire parametri da riga di comando attraverso variabili speciali come `$#` (numero di parametri), `$1`, `$2`, ecc. (parametri posizionali), `$@` (tutti i parametri), `$0` (nome dello script), `$?` (codice di uscita dell'ultimo comando), `$$` (PID del processo corrente) e molte altre.
@@ -1392,7 +1531,7 @@ Gli script Bash offrono un ricco set di funzionalità che vanno ben oltre i semp
 Per l'interazione con l'utente, il comando `read` permette di catturare input da tastiera, rendendo possibile la creazione di script interattivi. Ecco un esempio più elaborato:
 
 ```bash
-#!/bin/sh
+#!/bin/bash
 echo "=== Script di esempio ==="
 echo "Inserisci il tuo nome: "
 read nome
@@ -1408,15 +1547,28 @@ Gli script possono includere strutture di controllo complesse (if/then/else, whi
 
 I linguaggi **C** e il **C++** sono i due linguaggi base di tutto il mondo GNU Linux, chiunque voglia scrivere e/o modificare programmi deve conoscere un po' di questi linguaggi.
 
-Il compilatore principale e più usato è g++ (g plus plus), che si trovare anche con il nome di gpp nell'elenco pacchetti. Il compilatore viene sempre installato in automatico nell'installazione del sistema base e non può essere tolto perché serve a moltissime applicazioni e risulta spesso indispensabile per il funzionamento del sistema base. Esistono due metodi principali per eseguire la compilazione di un file C/C++: via terminale oppure utilizzare un ambiente di sviluppo integrato, per poter compilare dei sorgenti è consigliabile installare il pacchetto build-essential infatti, dopo averlo installato, potete tranquillamente scrivere il vostro codice in un editor di testo qualunque, come Gedit, poi salvarlo con estensione .cpp per poi eseguire i comandi:
-```bash
-$ g++ nomef.cpp
+I compilatori principali e più usati sono quelli del progetto GNU GCC: **gcc** per il linguaggio C e **g++** (g plus plus) per il linguaggio C++. I compilatori non vengono installati con il sistema base, per poter compilare dei sorgenti bisogna installare il pacchetto `build-essential`, che comprende gcc, g++, il programma **make** e le librerie di sviluppo di base:
 ```
-comando che lancia la compilazione del file .cpp e, se la compilazione non da errori, genera un file chiamato a.out che è il nostro eseguibile, per lanciarlo basta eseguire
-```bash
-$ ./a.out
+# apt install build-essential gdb
 ```
-ed ecco il nostro programma in esecuzione nel terminale.
+Esistono due metodi principali per eseguire la compilazione di un file C/C++: via terminale oppure utilizzare un ambiente di sviluppo integrato, dopo aver installato i pacchetti potete tranquillamente scrivere il vostro codice in un editor di testo qualunque, per esempio un file `ciao.c` con il contenuto:
+```c
+#include <stdio.h>
+
+int main(void) {
+    printf("Ciao dal linguaggio C!\n");
+    return 0;
+}
+```
+e poi eseguire il comando:
+```bash
+$ gcc -Wall -o ciao ciao.c
+```
+comando che lancia la compilazione del file .c e, se la compilazione non da errori, genera un file chiamato `ciao` che è il nostro eseguibile (senza il parametro `-o` il file generato si chiamerebbe `a.out`), mentre il parametro `-Wall` attiva tutti gli avvisi del compilatore, molto utili per trovare errori nel codice; per lanciarlo basta eseguire
+```bash
+$ ./ciao
+```
+ed ecco il nostro programma in esecuzione nel terminale. Per i sorgenti C++ con estensione `.cpp` si usa lo stesso procedimento con il comando `g++`, per esempio `g++ -Wall -o programma programma.cpp`. Per i progetti composti da più file si usa il programma **make**, che legge le istruzioni di compilazione da un file chiamato `Makefile` e ricompila solo i file modificati, mentre per cercare gli errori durante l'esecuzione si usa il debugger **gdb**, compilando il programma con il parametro `-g` per includere le informazioni di debug.
 
 Essendo C e C++ molto usati in GNU Linux, esistono moltissimi ambienti di sviluppo grafici (IDE o SDK) che permetto all'utente di scrivere progetti, anche di grandi dimensioni, e di compilare senza dover usare la riga di comando, alcuni presentano anche dei correttori automatici, auto-complete (nel caso del C++) ed altre funzionalità molto utili.
 
@@ -1434,13 +1586,16 @@ Si può testare l'ambiente di sviluppo con i comandi che creano un semplice file
 $ echo "import random" > a.py
 $ echo "print ( random.choice(['Sasso','Forbice','Carta']) )" >> a.py
 $ python3 -m venv venv
-$ python3 ciao.py
+$ source venv/bin/activate
+(venv) $ python a.py
+(venv) $ deactivate
 ```
-Come ambiente di sviluppo IDE è possibile usare Eclipse, Code, PyCharm o tanti altri, lo storico programma atom è ormai considerato deprecato *perché le cose belle prima o poi finiscono.
+il comando `source` attiva l'ambiente virtuale (il prompt mostra il prefisso `(venv)`) e i pacchetti installati con pip finiscono nella cartella `venv` invece che nel sistema, mentre il comando `deactivate` torna all'ambiente normale.
+Come ambiente di sviluppo IDE è possibile usare Eclipse, Code, PyCharm o tanti altri.
 
 Inoltre è consigliato creare un alias py al comando python, infatti basta aggiungere sul file .bashrc un alias
 ```
-alias py='python3.9'
+alias py='python3'
 ```
 così sarà possibile usare l'abbreviazione `py` da riga di comando per eseguire i file di questo tipo.
 
@@ -1448,15 +1603,27 @@ Per quanto riguarda il tool di pacchetti **pip**, nei sistemi Debian oltre al pa
 ```
 # apt-get install python3-pip
 ```
-inoltre sono disponibili molti pacchetti specifici alternative all'uso del comando pip, per esempio per la libreria boto3 di AWS è possibile installare il modulo con il comando:
-```
-# apt-get install python3-boto3 python3-pil.imagetk -y
-```
-Oppure è possibile installare la libreria manualmente direttamente con pip:
-```
-# pip install boto3 --break-system-packages
-```
-- ⚠️🔶 $\textcolor{orange}{\textsf{Nota importante}}$: nei sistemi Debian è fortemente sconsigliato l'uso di `pip` ma sono messi a disposizione i pacchetti debian di molte librerie, purtroppo non tutte le librerie sono disponibili quindi a volte è necessario usare l'opzione `--break-system-packages` *a volte non dovrebbe significare spesso*. 🔶⚠️
+Per installare una libreria, per esempio la libreria boto3 di AWS, esistono tre soluzioni, elencate in ordine di preferenza:
+- usare il pacchetto Debian della libreria, che contiene la stessa libreria disponibile con pip ma viene installato e aggiornato dal gestore dei pacchetti insieme al resto del sistema:
+  ```
+  # apt-get install python3-boto3 -y
+  ```
+- usare un ambiente virtuale (venv) come visto sopra, in questo modo la libreria viene installata nella cartella del progetto senza toccare il sistema:
+  ```
+  $ python3 -m venv venv
+  $ source venv/bin/activate
+  (venv) $ pip install boto3
+  ```
+  mentre per i programmi da riga di comando scritti in Python è disponibile il comando **pipx**, che crea in automatico un ambiente virtuale dedicato per ogni programma:
+  ```
+  # apt-get install pipx
+  $ pipx install nomeprogramma
+  ```
+- installare la libreria direttamente nel sistema con pip, forzando il blocco previsto da Debian:
+  ```
+  # pip install boto3 --break-system-packages
+  ```
+- ⚠️🔶 $\textcolor{orange}{\textsf{Nota importante}}$: nei sistemi Debian è fortemente sconsigliato l'uso di `pip` fuori da un ambiente virtuale, perché le librerie installate possono andare in conflitto con quelle dei pacchetti Debian e rompere programmi di sistema; l'opzione `--break-system-packages` va usata solo come ultima risorsa, quando la libreria non è disponibile come pacchetto Debian e non è possibile usare un ambiente virtuale, *a volte non dovrebbe significare spesso*. 🔶⚠️
 
 Essendo GNU/Linux una piattaforma di riferimento negli ambienti universitari e nei centri di ricerca, l'ecosistema del software scientifico si è evoluto enormemente. Se un tempo si parlava di singole applicazioni isolate, oggi Linux è il cuore pulsante della Data Science, dell'intelligenza artificiale e della simulazione avanzata. Per la didattica e la ricerca, ecco un elenco aggiornato delle applicazioni più utilizzate nelle scuole e nelle università di tutto il mondo, divise per ambito:
 - Avogadro: Un avanzato editor e visualizzatore di molecole in 3D, successore spirituale di vecchi strumenti come Ghemical. È essenziale per la chimica computazionale, la modellazione molecolare e la bioinformatica.
@@ -1481,7 +1648,11 @@ L'adozione di questi strumenti liberi su Linux permette agli studenti non solo d
 
 ## LaTeX
 
-Per chi utilizza il famosissimo linguaggio **LaTeX** per creare documenti, ci sono alcuni programmi che lo aiuteranno notevolmente alla gestione dei documenti, per prima cosa bisogna andare ad installare tutti i pacchetti necessari: bisogna installare i pacchetti che iniziano per LaTeX evitando di selezionare le estensioni per le lingue orientali se non servono, poi si può lanciare la compilazione da riga di comando oppure usare un ambiente grafico che esegua la compilazione con un semplice click su un bottone. Per la compilazione manuale di un documento è eseguita con il comando:
+Per chi utilizza il famosissimo linguaggio **LaTeX** per creare documenti, ci sono alcuni programmi che lo aiuteranno notevolmente alla gestione dei documenti, per prima cosa bisogna andare ad installare tutti i pacchetti necessari: la distribuzione LaTeX presente in Debian si chiama **TeX Live** e i pacchetti iniziano per `texlive`, evitando di selezionare le estensioni per le lingue orientali se non servono; una installazione completa per i documenti in italiano si ottiene con il comando
+```
+# apt install texlive-latex-extra texlive-lang-italian latexmk
+```
+dove il programma `latexmk` permette di compilare automaticamente un documento eseguendo tutti i passaggi necessari (per esempio le compilazioni multiple per indici e riferimenti) con il comando `latexmk -pdf miodocumento.tex`. Poi si può lanciare la compilazione da riga di comando oppure usare un ambiente grafico che esegua la compilazione con un semplice click su un bottone. Per la compilazione manuale di un documento è eseguita con il comando:
 ```bash
 $ latex miodocumento.tex
 ```
@@ -1493,25 +1664,31 @@ che permette di ottenere il file PostScript con estensione ps ma bisogna tener p
 ```bash
 $ pdflatex miodocumento.tex
 ```
-Un'altra opzione è quella di usare l'utilissimo programma **Kile**: uno dei migliori programmi per GNU Linux per la scrittura di documenti in linguaggio LaTeX: consigliato e indispensabile per chi vuole scrivere documenti di grandi dimensioni, da usare anche la possibilità di creare dei progetti in modo tale da dividere i documenti in file più piccoli e più semplici da gestire, notare anche che con la seconda barra in alto si evita di dover andare a scrivere i comandi sulla shell ma basta fare un click con il mouse.
+Un'altra opzione è quella di usare l'utilissimo programma **Kile**: uno dei migliori programmi per GNU Linux per la scrittura di documenti in linguaggio LaTeX: consigliato e indispensabile per chi vuole scrivere documenti di grandi dimensioni, da usare anche la possibilità di creare dei progetti in modo tale da dividere i documenti in file più piccoli e più semplici da gestire, notare anche che con la seconda barra in alto si evita di dover andare a scrivere i comandi sulla shell ma basta fare un click con il mouse. Un'alternativa molto diffusa a Kile è **TeXstudio**, editor completo con anteprima del PDF affiancata al codice, controllo ortografico e completamento automatico dei comandi, disponibile nei repository ufficiali con l'omonimo pacchetto.
 
 La versione PDF di questo documento di precedenti versioni di Debian è stata scritta in LaTeX utilizzando l'editor Kile. *Tanti ricordi*
 
 
 ## Node e NPM
 
-Per guardo riguarda la programmazione di applicazioni web **Node.js** e **NPM** hanno cambiato il mondo facilitando il lavoro degli sviluppatori: Node.js è lo strumento che consente agli sviluppatori di eseguire script al di fuori del browser web mentre NPM è il gestore di pacchetti per la gestione dei moduli Nodejs. L'installazione di questi due tool in una distribuzione Debian è facile e prevede l'installazione di due pacchetti
+Per quanto riguarda la programmazione di applicazioni web **Node.js** e **NPM** hanno cambiato il mondo facilitando il lavoro degli sviluppatori: Node.js è lo strumento che consente agli sviluppatori di eseguire script al di fuori del browser web mentre NPM è il gestore di pacchetti per la gestione dei moduli Nodejs. L'installazione di questi due tool in una distribuzione Debian è facile e prevede l'installazione di due pacchetti
 ```
-# apt-get install nodejs curl -y
+# apt-get install nodejs npm curl -y
 ```
-Al termine dell'installazione è sempre necessario impostare i permessi in modo che qualunque utente possa installare moduli con Npm, questi permessi possono essere assegnati con i comandi
+Al termine dell'installazione, per permettere ad ogni utente di installare i moduli globali con Npm (opzione `-g`) senza bisogno dei permessi di amministratore, è consigliato configurare una cartella dedicata nella home dell'utente, con i comandi eseguiti come utente normale:
 ```
-# mkdir /usr/local/lib/node_modules
-# chmod 777 /usr/local/lib/node_modules
-# chmod 777 /usr/local/bin/
-# export NODE_OPTIONS=--openssl-legacy-provider
+$ mkdir ~/.npm-global
+$ npm config set prefix ~/.npm-global
+$ echo 'export PATH="$HOME/.npm-global/bin:$PATH"' >> ~/.profile
+$ source ~/.profile
 ```
-In particolare questa ultima istruzione è da inserire nel file `.bashrc` presente nella home di ogni utente, si rimanda alla documentazione per maggiori dettagli. 
+in questo modo i moduli globali vengono installati nella cartella `~/.npm-global` di ciascun utente e i relativi comandi (come `ng` di Angular) sono disponibili nel PATH dell'utente: subito grazie all'ultimo comando e in automatico dai login successivi. In passato si assegnavano i permessi `777` alle cartelle `/usr/local/lib/node_modules` e `/usr/local/bin`, pratica da evitare perché permette a qualsiasi utente o programma di sostituire i comandi presenti in `/usr/local/bin`, cartella che nel PATH viene prima di quelle di sistema.
+
+Inoltre può essere necessario impostare la variabile:
+```
+$ export NODE_OPTIONS=--openssl-legacy-provider
+```
+questa istruzione è da inserire nel file `.bashrc` presente nella home di ogni utente, si rimanda alla documentazione per maggiori dettagli. 
 Esistono molte guide che descrivono il processo di installazione di nuove versioni da repository esterni che spesso sono più aggiornate ma per un ambiente di sviluppo stabile è consigliato l'uso dei repository ufficiali. Per creare e provare una applicazione basata sulla libreria Angular basta lanciare i comandi:
 ```bash
 $ npm install -g @angular/cli
@@ -1519,34 +1696,49 @@ $ ng new prova
 $ cd prova
 $ ng serve
 ```
-Mentre per testare il funzionamento di un piccolo progetto basato sul framework React è possibile creare un progetto con:
+Mentre per testare il funzionamento di un piccolo progetto basato sul framework React è possibile creare un progetto con Vite (il vecchio comando `create-react-app` è deprecato dal 2025):
 ```bash
-$ npx create-react-app prova
+$ npm create vite@latest prova -- --template react
 $ cd prova
-$ npm start
+$ npm install
+$ npm run dev
 ```
 e poi andare all'indirizzo della applicazione web locale. Si rimanda alla documentazione dei tool e delle librerie per maggior in formazioni.
 
-Per l'aggiornamento di node bisogna procedere con il download della versione dal sito ufficiale:
+Per l'aggiornamento di node bisogna procedere con il download della versione dal sito ufficiale tramite **nvm** (Node Version Manager), che viene installato nella home dell'utente quindi i comandi vanno eseguiti come utente normale e non come root:
 ```
-# export NODE_OPTIONS=--openssl-legacy-provider
-# curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash
-# export NVM_DIR="$([ -z "${XDG_CONFIG_HOME-}" ] && printf %s "${HOME}/.nvm" || printf %s "${XDG_CONFIG_HOME}/nvm")" [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
-# nvm install --lts
-# nvm use --lts
-# nvm version
+$ export NODE_OPTIONS=--openssl-legacy-provider
+$ curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash
+$ export NVM_DIR="$([ -z "${XDG_CONFIG_HOME-}" ] && printf %s "${HOME}/.nvm" || printf %s "${XDG_CONFIG_HOME}/nvm")"
+$ [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+$ nvm install --lts
+$ nvm use --lts
+$ nvm version
 ```
-aggiornamenti che vengono rilasciati molto di frequente e spesso i pacchetti Debian non sono aggiornati.
+aggiornamenti che vengono rilasciati molto di frequente e spesso i pacchetti Debian non sono aggiornati. Da notare che il numero di versione di nvm indicato nell'indirizzo dello script di installazione (`v0.40.3`) è fisso, conviene sempre verificare l'ultima versione disponibile nella [pagina del progetto](https://github.com/nvm-sh/nvm).
 
 ## Java e Tomcat
 
-Il rapporto tra GNU Linux e Java è sempre stato un po' conflitturale, questo perché le società che hanno i diritti sul linguaggio e sui compilatori non rilasciavano versioni open-source andando in contrasto con le politiche open di GNU Linux e in particolare con la filosofia di comprendere nei repository Debian solamente pacchetti coperti da licenza GNU-GPL, il fatto che Java non era coperto da licenze open portò molte distribuzioni a togliere le versioni ufficiali di Java e comprendere alcune JVM (Java Virtual Machine) alternative e libere (come Cacao, Javacc, Gcj). Fortunatamente, sono state create nel tempo versioni open dell'ambiente JDK, queste sono state nuovamente inserite nei repository ufficiali ed oggi sono disponibili pacchetti con il nome "openjdk". L'ambiente Java runtime in Debian, cioè il famoso JRE, può essere trovato nei pacchetti `openjdk-21-jre` oppure le versioni precedenti a seconda della versione richiesta.
+Il rapporto tra GNU Linux e Java è sempre stato un po' conflittuale, questo perché le società che hanno i diritti sul linguaggio e sui compilatori non rilasciavano versioni open-source andando in contrasto con le politiche open di GNU Linux e in particolare con la filosofia di comprendere nei repository Debian solamente pacchetti coperti da licenza GNU-GPL, il fatto che Java non era coperto da licenze open portò molte distribuzioni a togliere le versioni ufficiali di Java e comprendere alcune JVM (Java Virtual Machine) e compilatori alternativi e liberi (come Cacao e Gcj). Fortunatamente, sono state create nel tempo versioni open dell'ambiente JDK, queste sono state nuovamente inserite nei repository ufficiali ed oggi sono disponibili pacchetti con il nome "openjdk". L'ambiente Java runtime in Debian, cioè il famoso JRE necessario per eseguire i programmi, può essere trovato nei pacchetti `openjdk-21-jre` mentre per sviluppare e compilare i programmi è necessario il JDK, disponibile nel pacchetto `openjdk-21-jdk`:
+```
+# apt install openjdk-21-jdk
+$ java -version
+$ javac -version
+```
+Se nel sistema sono installate più versioni di Java, è possibile scegliere quella predefinita con il comando
+```
+# update-alternatives --config java
+```
+mentre molti programmi di sviluppo (come Maven, Gradle e gli IDE) richiedono la variabile d'ambiente `JAVA_HOME` con il percorso del JDK, da impostare nel file `~/.profile` dell'utente:
+```
+export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64
+```
 
 Se presente un ambiente LAMP, è possibile aggiungere il *mitico* demone **Tomcat** per utilizzare le vostre applicazioni web che usano servlet e applicazioni in Java (come le semplici JSP). Per l'installazione i passi da seguire sono veloci: Debian mette a disposizione dei pacchetti già preconfigurati con delle impostazioni base adatte a chi vuole programmare in locale, è ovvio che Tomcat necessita di configurazioni avanzate se il server deve essere usato come server di produzione ma, se lo scopo è usarlo come server di sviluppo, è possibile sfruttare le configurazioni base che Debian vi mette a disposizione; dopo aver verificato di aver installato il LAMP correttamente, vi basta installare tutti i pacchetti che iniziano con il nome `tomcat11` e l'installazione è terminata, poi dovete modificare il file:
 ```
 /etc/tomcat11/tomcat-users.xml
 ```
-dove vengono censiti gli utenti che possono accedere alla console di amministrazione di Tomcat, per esempio dovete aggiugnere la riga:
+dove vengono censiti gli utenti che possono accedere alla console di amministrazione di Tomcat, per esempio dovete aggiungere la riga:
 ```
 <role rolename="manager-gui" />
 <role rolename="admin-gui" />
@@ -1560,7 +1752,7 @@ e provare ad accedere alla console all'indirizzo web
 ```
 http://localhost:8080/manager/html
 ```
-potete installare le vostre applicazioni web sotto forma di file WAR (Web Application aRrchives) oppure nel formato EAR (Enterprise ARchives) oppure all'indirizzo `http://localhost:8080/docs/manager-howto.html` è possibile trovare una piccola documentazione su Tomcat. 
+potete installare le vostre applicazioni web sotto forma di file WAR (Web Application ARchives) oppure nel formato EAR (Enterprise ARchives) oppure all'indirizzo `http://localhost:8080/docs/manager-howto.html` è possibile trovare una piccola documentazione su Tomcat. 
 
 L'ambiente di sviluppo **Eclipse** è disponibile nei repository ufficiali e disponibile tramite snap ma io consiglio l'installazione tramite il pacchetto scaricato dal sito ufficiale [eclipse.org/downloads](https://www.eclipse.org/downloads) visto che il pacchetto risulta più aggiornato. Grazie a Tomcat è potete collegare il vostro ambiente di sviluppo con il server web per gestire il demone direttamente dalla vista Server di Eclipse, bisogna infatti configurare il server nelle preferenze ma, per praticità e semplicità, è consigliato creare un duplicato del server installato: in questo modo ci saranno due demoni Tomcat attivi nel sistema (quello del sistema già auto-configurato automaticamente e quello gestito da Eclipse per lo sviluppo), per configurare questa logica basta creare una cartella di link virtuali da di comando:
 ```
@@ -1585,12 +1777,12 @@ Per Eclipse sono consigliati i seguenti plugin scaricabili dal marketplace uffic
 - Eclipse Web developer tools
 - Tomcat plugin
 - Eclipse enterprise java and web dev tools
-- Eclise JST server adapters
+- Eclipse JST server adapters
 - Spring tools
 - GitHub copilot
 - PHP development tools
 
-Il tool **maven** e **glade** sono disponibili nel pacchetto ufficiale e possono essere facilmente scaricati dai repository di Debian tramite i programmi di gestione dei pacchetti.
+Il tool **maven**, usato per la compilazione e la gestione delle dipendenze dei progetti Java, è disponibile nel pacchetto ufficiale e può essere facilmente scaricato dai repository di Debian tramite i programmi di gestione dei pacchetti con il pacchetto `maven`.
 
 ## GIT
 
@@ -1616,27 +1808,20 @@ Jenkins è un server di automazione open source che consente l'integrazione cont
 I passi per l'installazione di Jenkins in un sistema Debian sono: 
 - Aggiunta la chiave GPG di Jenkins e configurazione del repository
   ```
-  # wget -q -O - https://pkg.jenkins.io/debian-stable/jenkins.io-2023.key | sudo tee /usr/share/keyrings/jenkins-keyring.asc > /dev/null
-  # echo deb [signed-by=/usr/share/keyrings/jenkins-keyring.asc] https://pkg.jenkins.io/debian-stable binary/ | sudo tee /etc/apt/sources.list.d/jenkins.list > /dev/null
+  # wget -q -O - https://pkg.jenkins.io/debian-stable/jenkins.io-2023.key | tee /usr/share/keyrings/jenkins-keyring.asc > /dev/null
+  # echo deb [signed-by=/usr/share/keyrings/jenkins-keyring.asc] https://pkg.jenkins.io/debian-stable binary/ | tee /etc/apt/sources.list.d/jenkins.list > /dev/null
   ```
-- Aggiornamento e installazione Jenkins
+- Aggiornamento e installazione Jenkins, che necessita di Java come prerequisito
   ```
   # apt update
+  # apt install fontconfig openjdk-21-jre
   # apt install jenkins -y
   ```
-- Jenkins di default è reso disponibile alla porta 8080 ma è possibile cambiare questa configurazione nel file
+- Jenkins di default è reso disponibile alla porta 8080 (la stessa usata da Tomcat), per cambiarla bisogna creare una configurazione aggiuntiva del servizio systemd con il comando
   ```
-  # nano /etc/default/jenkins
+  # systemctl edit jenkins
   ```
-  indicando una porta specifica, per esempio:
-  ```
-  HTTP_PORT=7070
-  ```
-- Configurazione del servizio
-  ```
-  systemctl cat jenkins
-  ```
-  con l'aggiunta del blocco
+  aggiungendo nell'editor il blocco (il vecchio file `/etc/default/jenkins` non viene più letto dalle versioni recenti di Jenkins)
   ```
   [Service]
   Environment="JENKINS_PORT=9090"
@@ -1658,7 +1843,7 @@ I passi per l'installazione di Jenkins in un sistema Debian sono:
   ```
   $ cat /var/lib/jenkins/secrets/initialAdminPassword
   ```
-- Per completare la configurazione iniziale, visitare l’indirizzo indicato `http://localhost:8080` e seguire le istruzioni indicate nella pagina
+- Per completare la configurazione iniziale, visitare l’indirizzo indicato `http://localhost:8080` (o la porta configurata) e seguire le istruzioni indicate nella pagina
 - Un esempio di task di tipo pipeline creata in jenkins è:
   ```
   pipeline {
@@ -1688,8 +1873,6 @@ I passi per l'installazione di Jenkins in un sistema Debian sono:
   ```
   systemctl edit jenkins
   systemctl cat jenkins
-  nano /lib/systemd/system/jenkins.service
-  nano /etc/default/jenkins
   journalctl -u jenkins.service -n 250 --no-pager
   journalctl -xeu jenkins.service
   ```
@@ -1699,8 +1882,9 @@ I passi per l'installazione di Jenkins in un sistema Debian sono:
 Anche per **Postman** non esiste il pacchetto Debian ufficiale e per poterlo installare esistono due possibilità: scaricarlo dai server di snap con un semplice click oppure scaricare l'installer in formato tar.gz dal sito ufficiale e poi installare il programma con i comandi:
 ```
 # rm -rf /opt/Postman
-#	tar -C /tmp/ -xzf <(curl -L https://dl.pstmn.io/download/latest/linux64) && sudo mv /tmp/Postman /opt/
-$ cat > /usr/share/applications/postman.desktop <<EOF
+# tar -C /tmp/ -xzf <(curl -L https://dl.pstmn.io/download/latest/linux64) && mv /tmp/Postman /opt/
+$ mkdir -p ~/.local/share/applications
+$ cat > ~/.local/share/applications/postman.desktop <<EOF
 [Desktop Entry]
 Encoding=UTF-8
 Name=Postman
@@ -1711,7 +1895,7 @@ Type=Application
 Categories=Development;
 EOF
 ```
-con l'ultimo comando si è creata la voce di menù da cui è possibile accedere al programma velocemente, poi gli aggiornamenti vengono scaricati automaticamente dal programma stesso.
+con l'ultimo comando si è creata, nella cartella personale dell'utente e quindi senza bisogno dei permessi di root, la voce di menù da cui è possibile accedere al programma velocemente, poi gli aggiornamenti vengono scaricati automaticamente dal programma stesso.
 
 
 Una alternativa a Postman è **Bruno**, un client API open source e gratuito, che può essere installato tramite snap con il comando:
@@ -1735,6 +1919,8 @@ e per abilitare un utente ad usare e gestire il demone si devono eseguire i coma
 # newgrp docker
 # chmod 666 /var/run/docker.sock
 ```
+- ⚠️🔶 $\textcolor{orange}{\textsf{Nota importante}}$: il comando `chmod 666` sul socket di Docker permette a qualsiasi utente e programma del sistema di controllare il demone Docker e quindi, di fatto, di ottenere i privilegi di root; normalmente non è necessario perché basta l'appartenenza al gruppo `docker`, che diventa attiva dopo un nuovo login (o con il comando `newgrp`), inoltre il permesso viene perso al riavvio del demone. Da notare che anche l'appartenenza al gruppo `docker` equivale a dare all'utente i privilegi di root, quindi va concessa solo agli utenti fidati. 🔶⚠️
+
 Si può analizzare le immagini docker in esecuzione con il comando:
 ```
 # docker ps
@@ -1743,7 +1929,7 @@ Per fermare una esecuzione dell'immagine bisogna lanciare il comando:
 ```
 # docker stop NUMERO
 ```
-dove il NUMERO è il valore ritornato dal comando ps che mostra l'elenco di tutti i docker attivi nel demone.
+dove il NUMERO è l'identificativo (CONTAINER ID) oppure il nome del container ritornato dal comando ps che mostra l'elenco di tutti i docker attivi nel demone.
 
 Per configurare correttamente l'accesso alla rete da dentro i container è possibile modificare il file di `/etc/docker/daemon.json` inserendo i DNS e le configurazioni di rete:
 ```
@@ -1759,50 +1945,32 @@ Per configurare correttamente l'accesso alla rete da dentro i container è possi
 ```
 dopo la modifica del file di configurazione bisogna riavviare il demone-Docker con il comando
 ```
-# service docker restart
+# systemctl restart docker
 ```
 
 
 ### Esempio con Pgadmin4
-A scopo di esempio si mostrano i passaggi per l'installazione di PgAdmin4 su Docker:
-- scaricare e avviare l'immagine contenente 
-  ```
-  # mkdir ~/dockerPgadmin4
-  # cd ~/dockerPgadmin4
-  # docker pull dpage/pgadmin4
-  # docker run -p 5050:80 -e "PGADMIN_DEFAULT_EMAIL=postgres" -e "PGADMIN_DEFAULT_PASSWORD=password" -d dpage/pgadmin4
-  # docker-compose up -d
-  # docker ps
-  ```
-- ovviamente bisogna prestare attenzione che le porte indicate non siano già occupate da altri server, per questo c'è il mapping dalla porta 80 alla 5050
-- potrebbe essere necessario aprire le porte del firewall locale per le porte con i comandi:
-  ```
-  # /usr/sbin/iptables -I INPUT 1 -i eth0 -p tcp --dport 5050 -j ACCEPT
-  # /usr/sbin/service iptables save
-  # /usr/sbin/iptables --list
-  ```
-- nel file di configurazione del server PostgreSql `/etc/postgresql/11/main/postgresql.conf` è necessario aggiungere la riga
+Gli esempi completi per avviare PgAdmin4 e PostgreSQL con Docker, sia con il comando `docker run` sia con Docker Compose, sono descritti nel documento [Docker annotations](./Docker.md), al quale si rimanda per evitare di duplicare le istruzioni. In breve PgAdmin4 si avvia con il comando:
+```
+# docker run --name pgadmin-container -p 8044:80 -e "PGADMIN_DEFAULT_EMAIL=user@domain.com" -e "PGADMIN_DEFAULT_PASSWORD=admin" -d dpage/pgadmin4
+```
+e la console è disponibile all'indirizzo `http://localhost:8044`, dove bisogna inserire username e password indicati in creazione del docker; ovviamente bisogna prestare attenzione che la porta indicata non sia già occupata da altri server, per questo c'è il mapping dalla porta 80 del container alla porta 8044 del computer.
+
+Se invece si vuole collegare PgAdmin4 avviato in Docker al server PostgreSQL installato direttamente nel sistema, bisogna tenere presente che dentro al container `localhost` indica il container stesso e non il computer, quindi bisogna configurare il server PostgreSQL per accettare le connessioni provenienti dalla rete dei container:
+- nel file di configurazione del server PostgreSql `/etc/postgresql/17/main/postgresql.conf` è necessario aggiungere la riga
   ```
   listen_addresses = '*'
   ```
-- aggiungere la porta nel file di configurazione `/etc/postgresql/11/main/pg_hba.conf`
+- autorizzare la rete dei container Docker nel file di configurazione `/etc/postgresql/17/main/pg_hba.conf` (eventualmente anche la propria rete locale, come `192.168.1.0/24`) con il metodo di autenticazione `scram-sha-256` che è più sicuro del vecchio `md5`
   ```
-  host all all 0.0.0.0/0 md5
+  host all all 172.17.0.0/16 scram-sha-256
   ```
+  da evitare la riga `host all all 0.0.0.0/0` che permette a qualsiasi indirizzo di tentare l'accesso al database
 - riavviare il server Postgresql: 
   ```
-  # /etc/init.d/postgresql restart
+  # systemctl restart postgresql
   ```
-- alla fine è possibile collegarsi al PgAdmin4 via web all'indirizzo
-  ```
-  http://localhost:5050/browser/
-  ```
-- nella login bisogna inserire username e password indicati in creazione del docker, per collegarsi al PostgreSql bisogna configurare l'indirizzo IP (il valore localhost non sempre funziona) e selezionando la voce "SSL Compression"
-- per fermare una esecuzione dell'immagine bisogna lanciare il comando:
-  ```
-  # docker stop NUMERO
-  ```
-  dove il NUMERO è il valore ritornato dal comando `docker ps` che mostra l'elenco di tutti i docker attivi nel demone.
+- in PgAdmin4 registrare il server usando come host l'indirizzo IP del computer nella rete Docker, tipicamente `172.17.0.1`, e la porta `5432`.
 
 
 ### Configurazione di rete di Docker
@@ -1841,19 +2009,20 @@ Tipicamente le reti `br-xxxxxxx` sono quelle occupate dal demone-Docker che *tip
 ### Creazione ed avvio di una immagine
 
 Per la creazione di una immagine è indispensabile creare un `Dockerfile` (*file senza estensione*). Un Dockerfile è un file di testo che contiene una serie di istruzioni per creare un'immagine Docker automatizzando il processo di configurazione e installazione, consentendo di definire l'ambiente di esecuzione per un'applicazione in modo riproducibile e consistente. Alcuni semplici esempi di file sono:
-- immagine ubuntu con installata l'ultima vesione python3:
+- immagine Debian con installata l'ultima versione python3 disponibile nel repository:
   ```
-  FROM ubuntu:20.04
-  RUN apt-get update && apt-get install -y python3
+  FROM debian:trixie-slim
+  RUN apt-get update && apt-get install -y python3 && rm -rf /var/lib/apt/lists/*
   CMD ["python3"]
   ```
 - una piccola applicazione python che esegue uno script con la libreria pandas:
   ```
-  FROM python:3.8
-  ADD script.py .
-  RUN pip install pandas
+  FROM python:3.13-slim
+  COPY script.py .
+  RUN pip install --no-cache-dir pandas
   CMD ["python","./script.py"]
   ```
+- nota: le immagini base indicate nella riga `FROM` hanno una versione fissa che va aggiornata periodicamente, perché le versioni non più supportate non ricevono gli aggiornamenti di sicurezza; le versioni disponibili si possono verificare su [Docker Hub](https://hub.docker.com/).
 I comandi per preparare e avviare una immagine sono:
 ```bash
 $ docker build -t nome-immagine .
@@ -1862,7 +2031,7 @@ $ docker run nome-immagine
 ```
 Mentre è possibile "entrare" direttamente nell'immagine con il comando 
 ```bash
-$ docker run -it mia-immagine /bin/bash
+$ docker run -it nome-immagine /bin/bash
 ```
 Il comando **docker exec** serve per eseguire un comando all'interno di un container Docker già in esecuzione . È particolarmente utile quando vuoi interagire con un container attivo senza doverlo fermare o riavviare. La sintassi è:
 ```bash
@@ -1876,18 +2045,16 @@ $ docker exec -it NOME_CONTAINER /bin/bash
 
 ### Docker compose
 
-Docker Compose è uno strumento che semplifica la gestione e l'orchestrazione di applicazioni multi-container, permette infatti di definire e avviare più servizi, reti e volumi in un unico file YAML (docker-compose.yml) e gestirli con un solo comando.
+Docker Compose è uno strumento che semplifica la gestione e l'orchestrazione di applicazioni multi-container, permette infatti di definire e avviare più servizi, reti e volumi in un unico file YAML (chiamato per convenzione `compose.yaml`, è accettato anche il vecchio nome `docker-compose.yml`) e gestirli con un solo comando. Nelle versioni recenti Compose è integrato nella CLI di Docker come plugin e si usa con il comando `docker compose` (con lo spazio), mentre il vecchio comando `docker-compose` (con il trattino) è la versione 1 ormai deprecata; altri esempi sono disponibili nel documento [Docker annotations](./Docker.md).
 Per esempio una applicazione python con collegato un database PostgreSql:
 ```
-version: '3.8'
-
 services:
   web:
     build: .
     ports:
       - "5000:5000"
     environment:
-      - FLASK_ENV=development
+      - FLASK_DEBUG=1
       - DATABASE_URL=postgresql://user:password@db:5432/mydatabase
     depends_on:
       - db
@@ -1895,7 +2062,7 @@ services:
       - .:/app
 
   db:
-    image: postgres:13
+    image: postgres:17
     environment:
       POSTGRES_DB: mydatabase
       POSTGRES_USER: user
@@ -1910,7 +2077,7 @@ volumes:
 Dove il progetto web è definito da un Dockerfile del tipo:
 ```
 # Usa un'immagine Python ufficiale
-FROM python:3.9-slim
+FROM python:3.13-slim
 # Imposta la directory di lavoro
 WORKDIR /app
 # Copia i file necessari
@@ -1926,11 +2093,11 @@ CMD ["python", "app/routes.py"]
 ```
 Per avviare il progetto basta lanciare il comando:
 ```
-# docker-compose up -d
+# docker compose up -d
 ```
 Mentre per spegnere il tutto bisogna usare il comando:
 ```
-docker-compose down
+# docker compose down
 ```
 
 
@@ -1975,11 +2142,12 @@ Prima di avviare kube per la prima volta bisogna eseguire questi passi:
   # echo "net.ipv4.ip_forward = 1" >> /etc/sysctl.d/kubernetes.conf
   # cat /etc/sysctl.d/kubernetes.conf
   # nano /etc/containerd/config.toml
-    se presente una riga di disabled_plugins commentarla
+    se presente una riga di disabled_plugins commentarla e impostare SystemdCgroup = true nella sezione runc.options
   # cat /etc/containerd/config.toml
-  # echo 'KUBELET_EXTRA_ARGS="--cgroup-driver=cgroupfs"' >> /etc/default/kubelet
+  # echo 'KUBELET_EXTRA_ARGS="--cgroup-driver=systemd"' >> /etc/default/kubelet
   # cat /etc/default/kubelet
-  # echo '{ "exec-opts": ["native.cgroupdriver=systemd"] }' >> /etc/docker/daemon.json
+  # nano /etc/docker/daemon.json
+    aggiungere la chiave "exec-opts": ["native.cgroupdriver=systemd"] all'oggetto JSON già presente nel file, senza accodare un secondo oggetto altrimenti il file non è più valido e Docker non si avvia
   # cat /etc/docker/daemon.json
   # systemctl daemon-reload && systemctl restart docker
   # systemctl restart containerd
@@ -1990,11 +2158,14 @@ Prima di avviare kube per la prima volta bisogna eseguire questi passi:
   # journalctl -u kubelet -f
   # kubectl apply -f https://github.com/flannel-io/flannel/releases/latest/download/kube-flannel.yml
   # cp /opt/cni/bin/flannel /usr/lib/cni
-  # kubectl apply -f https://raw.githubusercontent.com/projectcalico/calico/v3.26.1/manifests/calico.yaml
-  # cp /opt/cni/bin/calico-ipam /usr/lib/cni
-  # cp /opt/cni/bin/calico /usr/lib/cni
   ```
-- Con questo ultimo comando è possibile recuperare il nome dell'host, indispensbile per i successivi passi, è possibile modificarlo con il comando
+  - in alternativa a Flannel è possibile usare Calico, ma nel cluster va installato **un solo** plugin di rete (CNI) perché due plugin attivi insieme vanno in conflitto; con Calico il parametro `--pod-network-cidr` del comando `kubeadm init` va adattato alla rete prevista da Calico
+    ```
+    # kubectl apply -f https://raw.githubusercontent.com/projectcalico/calico/v3.26.1/manifests/calico.yaml
+    # cp /opt/cni/bin/calico-ipam /usr/lib/cni
+    # cp /opt/cni/bin/calico /usr/lib/cni
+    ```
+- Con questo ultimo comando è possibile recuperare il nome dell'host, indispensabile per i successivi passi, è possibile modificarlo con il comando
   ```
   # hostnamectl set-hostname nomehost
   ```
@@ -2002,7 +2173,7 @@ Prima di avviare kube per la prima volta bisogna eseguire questi passi:
   ```
   # kubeadm init --control-plane-endpoint=cirilla --upload-certs --pod-network-cidr=10.244.0.0/16
   ```
-- Per Avvuare un cluster e configurare una rete Container Network Interface (CNI):
+- Per avviare un cluster e configurare una rete Container Network Interface (CNI):
   ```bash
   $ mkdir -p $HOME/.kube
   $ cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
@@ -2016,7 +2187,6 @@ Prima di avviare kube per la prima volta bisogna eseguire questi passi:
 - Un esempio di avvio di un server Nginx su un nodo dedicato:
   ```bash
   $ kubectl create deployment nginx --image=nginx
-  $ kubectl create deployment nginx --image=nginx
   $ kubectl expose deployment nginx --type=NodePort --port=80
   $ kubectl get nodes
   $ kubectl get pods
@@ -2024,7 +2194,6 @@ Prima di avviare kube per la prima volta bisogna eseguire questi passi:
   $ kubectl get service nginx
   $ curl http://<node-ip>:<node-port>
     
-  $ kubectl destroy deployment nginx
   $ kubectl delete all -l app=nginx
   $ kubectl get all -l app=nginx
   ```
@@ -2033,11 +2202,13 @@ Prima di avviare kube per la prima volta bisogna eseguire questi passi:
   $ kubectl apply -f deployment.yml 
   $ kubectl apply -f service.yml
   ```
-- Per rimuovere i servizi è possibile usare i comandi:
+- Per rimuovere i servizi è possibile usare il comando:
   ```bash
   $ kubectl delete all -l app=esempio01
-  $ kubectl delete all -l app=esempio01
-  $ kubeadm reset
+  ```
+  mentre per eliminare completamente il cluster creato con kubeadm (operazione irreversibile) si usa il comando:
+  ```
+  # kubeadm reset
   ```
 - I log e i dettagli possono essere recuperati con i comandi:
   ```bash
@@ -2059,20 +2230,18 @@ Prima di avviare kube per la prima volta bisogna eseguire questi passi:
 **Minikube** è uno strumento che permette di eseguire un cluster Kubernetes locale su una singola macchina, ideale per un ambiente di sviluppo e/o di test, è possibile usarlo per provare applicazioni Kubernetes senza dover configurare un vero cluster cloud o on-premise su Server fisici molto grandi e costosi.
 
 
-Per installare minikube conviene usare il pacchetto disponbile da google, la sequenza di istruzioni da eseguire è
+Per installare minikube conviene usare il pacchetto disponibile da google, la sequenza di istruzioni da eseguire è
 ```
 # curl -LO https://storage.googleapis.com/minikube/releases/latest/minikube_latest_amd64.deb
-# sudo dpkg -i minikube_latest_amd64.deb
-# minikube version
-# sudo chmod 666 /var/run/docker.sock
-# docker version --format {{.Server.Os}}-{{.Server.Version}}:{{.Server.Platform.Name}}
-# minikube start --memory=4096 --cpus=2
-# minikube start --memory=4096 --cpus=2 --force
-  http://localhost:9000/
-# minikube status
-# minikube stop
+# dpkg -i minikube_latest_amd64.deb
+# chmod 666 /var/run/docker.sock
+$ minikube version
+$ docker version --format {{.Server.Os}}-{{.Server.Version}}:{{.Server.Platform.Name}}
+$ minikube start --memory=4096 --cpus=2
+$ minikube status
+$ minikube stop
 ```
-da notare che esistono diverse guide con diverse sorgenti, conviene sempre controllare il [sito ufficiale](https://minikube.sigs.k8s.io/docs/start/).
+da notare che il pacchetto va installato come root mentre il cluster va avviato come utente normale: con il driver Docker minikube rifiuta di essere avviato dall'utente root (a meno di usare il parametro `--force`, sconsigliato). Esistono diverse guide con diverse sorgenti, conviene sempre controllare il [sito ufficiale](https://minikube.sigs.k8s.io/docs/start/). Il comando `chmod 666` sul socket di Docker presente in questa sequenza ha gli stessi rischi descritti nella nota della sezione Docker: normalmente basta che l'utente appartenga al gruppo `docker`.
 
 
 Per avviare un cluster esistono diversi modi, si riportano alcuni esempi:
@@ -2102,7 +2271,7 @@ Per avviare un cluster esistono diversi modi, si riportano alcuni esempi:
         targetPort: 80
         nodePort: 30042   # 👈 Porta esterna (deve essere tra 30000-32767)
       selector:
-      app: nginx
+        app: nginx
     ```
   - Comandi per la creazione
     ```
@@ -2124,7 +2293,7 @@ Per la creazione di servizi con kubectl sviluppati in Java e Python si rimanda a
   https://github.com/alnao/PythonExamples/tree/master/Docker
   ```
 
-Da notare che assieme a minikube conviene usare anche **freelens**: un'estensione di Minikube che permette di ispezionare e gestire facilmente i servizi, le risorse e i log del cluster Kubernetes in locale, con FreeLens è possibile visualizzare dashboard, analizzare pod e debuggare applicazioni senza dover usare molti comandi a terminale. L'installazione è molto semplice utilizzando snap con il comando
+Da notare che assieme a minikube conviene usare anche **freelens**: un programma grafico indipendente (derivato dal progetto OpenLens) che funziona con qualsiasi cluster Kubernetes, compreso quello di Minikube, e che permette di ispezionare e gestire facilmente i servizi, le risorse e i log del cluster Kubernetes in locale, con FreeLens è possibile visualizzare dashboard, analizzare pod e debuggare applicazioni senza dover usare molti comandi a terminale. L'installazione è molto semplice utilizzando snap con il comando
 ```bash
 $ snap install freelens --classic
 ```
@@ -2137,11 +2306,11 @@ si rimanda alle varie guide in internet per la configurazione di questo files.
 
 ### Helm
 **Helm** è un package manager per Kubernetes, simile a apt o yum nei sistemi Linux. Consente di installare, configurare e gestire facilmente applicazioni su un cluster Kubernetes. Gli **Helm Charts** sono pacchetti predefiniti che descrivono come un'applicazione deve essere distribuita.
-Installare e configurare heml non è una cosa semplice, qui si riportano i passi più importanti. Per l'installazione si può configuare una sorgente: 
+Installare e configurare helm non è una cosa semplice, qui si riportano i passi più importanti. Per l'installazione si può configurare una sorgente: 
 ```
-# curl https://baltocdn.com/helm/signing.asc | gpg --dearmor | sudo tee /usr/share/keyrings/helm.gpg > /dev/null
-# sudo apt-get install apt-transport-https --yes
-# echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/helm.gpg] https://baltocdn.com/helm/stable/debian/ all main" | sudo tee /etc/apt/sources.list.d/helm-stable-debian.list
+# curl https://baltocdn.com/helm/signing.asc | gpg --dearmor | tee /usr/share/keyrings/helm.gpg > /dev/null
+# apt-get install apt-transport-https --yes
+# echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/helm.gpg] https://baltocdn.com/helm/stable/debian/ all main" | tee /etc/apt/sources.list.d/helm-stable-debian.list
 # apt-get update
 # apt-get install helm
 ```
@@ -2178,23 +2347,29 @@ Debian offre integrazione nativa con i principali provider cloud come AWS, Azure
 
 **Google Cloud SDK** mette a disposizione un repository ufficiale per l'installazione dei componenti:
 ```
-curl -fsSL https://packages.cloud.google.com/apt/doc/apt-key.gpg | sudo gpg --dearmor -o /usr/share/keyrings/cloud.google.gpg
-echo "deb [signed-by=/usr/share/keyrings/cloud.google.gpg] https://packages.cloud.google.com/apt cloud-sdk main" | sudo tee -a /etc/apt/sources.list.d/google-cloud-sdk.list
-sudo apt update && sudo apt install google-cloud-cli
+# curl -fsSL https://packages.cloud.google.com/apt/doc/apt-key.gpg | gpg --dearmor -o /usr/share/keyrings/cloud.google.gpg
+# echo "deb [signed-by=/usr/share/keyrings/cloud.google.gpg] https://packages.cloud.google.com/apt cloud-sdk main" | tee -a /etc/apt/sources.list.d/google-cloud-sdk.list
+# apt update && apt install google-cloud-cli
 ```
 
 **OpenStack** è una piattaforma di cloud computing open source che permette di creare e gestire cloud privati e pubblici, fornendo un'alternativa libera ai servizi cloud proprietari come AWS, Azure o Google Cloud. OpenStack è particolarmente popolare in ambito enterprise e tra i service provider che vogliono mantenere controllo completo sulla propria infrastruttura cloud.
+Il modo più semplice per provarlo è **DevStack**, uno script che installa un ambiente OpenStack completo per sviluppo e test; lo script non va eseguito da root ma da un utente dedicato chiamato `stack`:
 ```
 # apt update
-# apt install software-properties-common
-# echo "deb http://ubuntu-cloud.archive.canonical.com/ubuntu jammy-updates/yoga main" | sudo tee /etc/apt/sources.list.d/openstack.list
-# git clone https://opendev.org/openstack/devstack
-# cd devstack
-# ./stack.sh
-
-# Oppure installazione manuale dei componenti
+# apt install git sudo
+# useradd -s /bin/bash -d /opt/stack -m stack
+# chmod +x /opt/stack
+# echo "stack ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/stack
+# su - stack
+$ git clone https://opendev.org/openstack/devstack
+$ cd devstack
+$ ./stack.sh
+```
+prima di lanciare `stack.sh` è necessario creare nella cartella `devstack` il file `local.conf` con le password dei servizi, come indicato nella [guida ufficiale](https://docs.openstack.org/devstack/latest/). Oppure è possibile procedere con l'installazione manuale dei componenti dai repository ufficiali di Debian:
+```
 # apt install nova-compute nova-api keystone glance-api neutron-server
 ```
+⚠️🔶 $\textcolor{orange}{\textsf{Nota importante}}$: DevStack modifica profondamente il sistema (rete, servizi, pacchetti), quindi è consigliato eseguirlo in una macchina virtuale dedicata e non sul proprio computer di lavoro; inoltre non bisogna mai aggiungere a Debian i repository di Ubuntu (come quelli di Ubuntu Cloud Archive), perché mescolare pacchetti di distribuzioni diverse può rendere il sistema instabile e impossibile da aggiornare. 🔶⚠️
 
 ### AWS
 
@@ -2205,11 +2380,16 @@ $ unzip awscliv2.zip
 # ./aws/install
 $ aws --version
 ```
-In caso di errore di questo ultimo passaggio basta aggiungere al file .bashrc il path /usr/local/bin/ dove viene installato il CLI di AWS. Per configurare il profilo bisogna prima creare un utente di tipo programmatico con la key nel servizio IAM di AWS, poi basta lanciare il comando:
+In caso di errore di questo ultimo passaggio basta aggiungere al file .bashrc il path /usr/local/bin/ dove viene installato il CLI di AWS. Per configurare il profilo il metodo consigliato è usare l'accesso **SSO** tramite il servizio IAM Identity Center, che usa credenziali temporanee al posto di chiavi permanenti salvate sul disco, con i comandi:
 ```bash
-$ aws configuration --profile nomeUtente
+$ aws configure sso --profile nomeProfilo
+$ aws sso login --profile nomeProfilo
 ```
-per configurare un profilo, in questi passi saranno richieste le due chiavi dell'utente, la zona di default (come eu-west-1) e il formato delle risposte (come json). Una volta configurato la CLI, per provare il corretto funzionamento e collegamento basta lanciare il comando:
+durante la configurazione vengono richiesti l'indirizzo del portale SSO (Start URL), la region del servizio, l'account e il ruolo da usare, la zona di default (come eu-west-1) e il formato delle risposte (come json); il login apre il browser per l'autenticazione e le credenziali scadono dopo alcune ore, quindi il comando `aws sso login` va ripetuto periodicamente. In alternativa è possibile creare un utente di tipo programmatico con la key nel servizio IAM di AWS e lanciare il comando:
+```bash
+$ aws configure --profile nomeUtente
+```
+in questi passi saranno richieste le due chiavi dell'utente, la zona di default e il formato delle risposte; questo metodo è più semplice ma meno sicuro perché le chiavi non scadono e restano salvate nel file `~/.aws/credentials`. Una volta configurato la CLI, per provare il corretto funzionamento e collegamento basta lanciare il comando:
 ```bash
 $ aws s3 ls
 ```
@@ -2225,14 +2405,14 @@ https://github.com/alnao/AwsCloudFormationExamples/blob/master/aws_panoramic.bas
 Per quanto riguarda il gruppo di comandi della CLI dedicati ai servizi serverless, chiamati **CLI-SAM**, si necessita di una installazione dedicata come indicato nel [sito ufficiale](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/install-sam-cli.html), che elenca i seguenti comandi:
 ```
 # wget https://github.com/aws/aws-sam-cli/releases/latest/download/aws-sam-cli-linux-x86_64.zip
-# unzip aws-sam-cli-linux-x86\_64.zip -d sam-installation
+# unzip aws-sam-cli-linux-x86_64.zip -d sam-installation
 # ./sam-installation/install
 $ sam --version
 ```
-Una guida completa di SAM può essere trovata al sito ufficiale mentre esempi di utilizzo di questo mando si possono trovare nella sezione di AWS del sito alnao.it.
+Una guida completa di SAM può essere trovata al sito ufficiale mentre esempi di utilizzo di questo comando si possono trovare nella sezione di AWS del sito alnao.it.
 
 
-L'installazione di **SLS** (detta anche serverless-cli) si basa sul sistema di pacakge NPM e bisogna lanciare il comando di installazione del pacchetto dedicato:
+L'installazione di **SLS** (detta anche serverless-cli) si basa sul sistema di package NPM e bisogna lanciare il comando di installazione del pacchetto dedicato:
 ```bash
 $ npm install -g serverless
 ```
@@ -2252,7 +2432,7 @@ $ sls
 
 #### Gestione EC2 con Debian
 
-Il cloud AWS mette a disposizione molte immagini **AMI** con il sistema operativo Debian12, la lista può essere recuperata in molti siti ufficiali oppure lanciando il comando AWS-CLI:
+Il cloud AWS mette a disposizione molte immagini **AMI** con il sistema operativo Debian 13, la lista può essere recuperata in molti siti ufficiali oppure lanciando il comando AWS-CLI:
 ```bash
 $ aws ec2 describe-images --owners aws-marketplace --filters "Name=name,Values=*debian-13*" --query 'Images[*].[ImageId,Name,CreationDate]' --output table
 $ aws ec2 describe-images --owners aws-marketplace --filters "Name=name,Values=*lamp*debian-13*" --query 'Images[*].[ImageId,Name,CreationDate]' --output table
@@ -2262,15 +2442,15 @@ $ aws ec2 describe-images --owners aws-marketplace --filters "Name=name,Values=*
 
 Per avviare una istanza con una specifica AMI si può usare il comando:
 ```bash
-$ aws ec2 run-instances --image-id ami-XXXXXXXXXXXXXXXXX --instance-type t2.micro --key-name your-key-pair --security-group-ids sg-XXXXXXXXXXXXXXXXX --subnet-id subnet-XXXXXXXXXXXXXXXXX --count 1
+$ aws ec2 run-instances --image-id ami-XXXXXXXXXXXXXXXXX --instance-type t3.micro --key-name your-key-pair --security-group-ids sg-XXXXXXXXXXXXXXXXX --subnet-id subnet-XXXXXXXXXXXXXXXXX --count 1
 # Creare un volume e aggiungerlo all'istanza
-$ aws ec2 create-volume --volume-type gp2 --size 20 --availability-zone us-east-1a
+$ aws ec2 create-volume --volume-type gp3 --size 20 --availability-zone us-east-1a
 $ aws ec2 attach-volume --volume-id vol-XXXXXXXXXXXXXXXXX --instance-id i-XXXXXXXXXXXXXXXXX --device /dev/sdf
 # Creare una AMI a partire da una istanza
 $ aws ec2 create-image --instance-id i-XXXXXXXXXXXXXXXXX --name "My-Debian-AMI" --description "AMI personalizzata basata su Debian"
-# Descrivere una instanza
+# Descrivere una istanza
 $ aws ec2 describe-instance-status --instance-ids i-XXXXXXXXXXXXXXXXX
-# Creare una metrica Cloudwatch per il monitoraggio della istanza
+# Leggere i valori di una metrica Cloudwatch (la CPU media dell'ultima ora) per il monitoraggio della istanza
 $ aws cloudwatch get-metric-statistics --namespace AWS/EC2 --metric-name CPUUtilization --dimensions Name=InstanceId,Value=i-XXXXXXXXXXXXXXXXX --start-time $(date -u +"%Y-%m-%dT%H:%M:%SZ" --date "1 hour ago") --end-time $(date -u +"%Y-%m-%dT%H:%M:%SZ") --period 300 --statistics Average
 ```
 
@@ -2278,21 +2458,23 @@ $ aws cloudwatch get-metric-statistics --namespace AWS/EC2 --metric-name CPUUtil
 Una volta avviata una istanza è possibile collegarsi e configurarla, qui riportati alcuni dei principali comandi:
 ```bash
 $ ssh -i /path/to/your-key-pair.pem admin@your-instance-public-ip
-  sudo apt update
-  sudo apt upgrade -y
-  sudo apt install -y apache2 nginx mysql-server php
+# apt update
+# apt upgrade -y
+# apt install -y apache2 mariadb-server php
 ```
+da notare che nelle AMI ufficiali di Debian l'utente per il collegamento si chiama `admin`, i comandi successivi vanno eseguiti con i permessi di amministratore sull'istanza remota.
 
 
-Per potersi collegare ovviamente bisogna ricordarsi di aprire la porta SSH-332
+Per potersi collegare ovviamente bisogna ricordarsi di aprire la porta SSH 22
 ```bash
-# Permettere accesso SSH da qualsiasi IP
+# Permettere accesso SSH solo dall'IP pubblico del proprio computer (scelta consigliata)
+$ aws ec2 authorize-security-group-ingress --group-id sg-XXXXXXXXXXXXXXXXX --protocol tcp --port 22 --cidr $(curl -s https://checkip.amazonaws.com)/32
+# Permettere accesso SSH da un range di IP pubblici (per esempio la rete di un ufficio)
+$ aws ec2 authorize-security-group-ingress --group-id sg-XXXXXXXXXXXXXXXXX --protocol tcp --port 22 --cidr 203.0.113.0/24
+# Permettere accesso SSH da qualsiasi IP (sconsigliato)
 $ aws ec2 authorize-security-group-ingress --group-id sg-XXXXXXXXXXXXXXXXX --protocol tcp --port 22 --cidr 0.0.0.0/0
-# Permettere accesso SSH solo da un IP specifico
-$ aws ec2 authorize-security-group-ingress --group-id sg-XXXXXXXXXXXXXXXXX --protocol tcp --port 22 --cidr IP_ADDRESS/32
-# Permettere accesso SSH da un range di IP
-$ aws ec2 authorize-security-group-ingress --group-id sg-XXXXXXXXXXXXXXXXX --protocol tcp --port 22 --cidr 192.168.1.0/24
 ```
+da notare che nel security group bisogna indicare gli indirizzi IP pubblici con cui ci si collega a internet e non quelli della rete locale (come `192.168.x.x`); l'apertura a `0.0.0.0/0` espone la porta SSH a tutta la rete internet ed è da evitare, l'indirizzo pubblico del proprio computer si può recuperare con il comando `curl https://checkip.amazonaws.com`.
 
 
 
@@ -2302,7 +2484,7 @@ Il protocollo SOCKS5 è un protocollo di rete che permette di instradare pacchet
 
 
 Grazie ad AWS è possibile creare un piccolo *server*: i passi da eseguire sono
-- creare una piccola Ec2 di tipo `t2.micro` con configurata una chiave PEM per l'accesso e con public IP
+- creare una piccola Ec2 di tipo `t3.micro` con configurata una chiave PEM per l'accesso e con public IP
 - configurare il security group per permettere il protocollo ssh dal IP del proprio pc
 - collegarsi alla Ec2 con il comando
   ```bash
@@ -2312,21 +2494,24 @@ Grazie ad AWS è possibile creare un piccolo *server*: i passi da eseguire sono
   - il parametro `-N` dice a SSH di non eseguire comandi remoti (serve solo per il tunnel)
   - il parametro `-f` esegue il processo in background così da non bloccare la shell di esecuzione
 	
-Nei browser bisogna configurare il salto tramite la configurazione nelle `impostazioni di rete` impostando il proxy url `127.0.0.1` con la porta `8080` e il protocollo `SOCKS v5`. In alcuni browser è presente anche una opzione avanzata molto consigliata: "Inviare le query DNS tramite SOCKS v5", in questo modo anche le ricerche dei siti vengono eseguite tramite il proxy. Alcuni browser prevedono anche delle estensioni come "FoxyProxy Standard" per firefox.
+Nei browser bisogna configurare il salto tramite la configurazione nelle `impostazioni di rete` impostando il proxy url `127.0.0.1` con la porta `7070` (la stessa indicata nel parametro `-D` del comando ssh) e il protocollo `SOCKS v5`. In alcuni browser è presente anche una opzione avanzata molto consigliata: "Inviare le query DNS tramite SOCKS v5", in questo modo anche le ricerche dei siti vengono eseguite tramite il proxy. Alcuni browser prevedono anche delle estensioni come "FoxyProxy Standard" per firefox.
 
 
 Script per creazione e gestione di istanze AWS-EC2 utili a questo scopo sono disponibili nella cartella [scripts/aws_dev_server](./Scripts/aws_dev_server/).
+
+- nota: nel comando ssh l'utente da indicare dipende dal sistema operativo dell'istanza: `ec2-user` per le istanze Amazon Linux (come quelle create dagli script indicati), `admin` per le istanze Debian e `ubuntu` per le istanze Ubuntu.
+- nota: nella cartella [scripts/aws_proxy_lightsail](./Scripts/aws_proxy_lightsail/) è disponibile uno script alternativo che crea su richiesta un piccolo server Debian con il servizio AWS Lightsail e collega il computer con un tunnel VPN WireGuard (al posto del proxy SOCKS), insieme alla guida [CloudflareWARP.md](./Scripts/aws_proxy_lightsail/CloudflareWARP.md); mentre nelle cartelle [scripts/paperclip_aws](./Scripts/paperclip_aws/) e [scripts/paperclip_docker](./Scripts/paperclip_docker/) sono disponibili gli script per eseguire Paperclip AI su una istanza EC2 oppure in locale con Docker.
 
 
 
 ### Azure
 **Azure** è la piattaforma cloud di Microsoft che offre servizi di computing, storage, networking e intelligenza artificiale, permettendo di distribuire e gestire applicazioni e infrastrutture su scala globale attraverso datacenter distribuiti worldwide.L'integrazione con Debian si realizza tramite Azure CLI (installabile via apt), Azure PowerShell e SDK specifici per vari linguaggi di programmazione.
-Per installare la Azure-CLI in Debina è disponibile uno script automatico messo a disposizione dalla [guida ufficiale](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli-linux?view=azure-cli-latest), tuttavia questo usa il comando `sudo`, se non disponibile è possibile procedere manualmente con tutti i passi per l'installazione configurando il repository specifico:
+Per installare la Azure-CLI in Debian è disponibile uno script automatico messo a disposizione dalla [guida ufficiale](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli-linux?view=azure-cli-latest), tuttavia questo usa il comando `sudo`, se non disponibile è possibile procedere manualmente con tutti i passi per l'installazione configurando il repository specifico:
 ```
 # apt-get update
 # apt-get install apt-transport-https ca-certificates curl gnupg lsb-release
 # mkdir -p /etc/apt/keyrings
-# curl -sLS https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor | sudo tee /etc/apt/keyrings/microsoft.gpg > /dev/null
+# curl -sLS https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor | tee /etc/apt/keyrings/microsoft.gpg > /dev/null
 # chmod go+r /etc/apt/keyrings/microsoft.gpg
 # AZ_DIST=$(lsb_release -cs)
 # echo $AZ_DIST
@@ -2335,7 +2520,7 @@ URIs: https://packages.microsoft.com/repos/azure-cli/
 Suites: ${AZ_DIST}
 Components: main
 Architectures: $(dpkg --print-architecture)
-Signed-by: /etc/apt/keyrings/microsoft.gpg" | sudo tee /etc/apt/sources.list.d/azure-cli.sources
+Signed-by: /etc/apt/keyrings/microsoft.gpg" | tee /etc/apt/sources.list.d/azure-cli.sources
 # cat  /etc/apt/sources.list.d/azure-cli.sources
 	verificare che non ci siano spazi, con il copia incolla è possibile
 # apt-get update
@@ -2354,15 +2539,15 @@ $ az storage account list --query "[].{Name:name, Location:location, Kind:kind}"
 
 
 ### Terraform
-Terraform è uno strumento open source per l'automazione della creazione, gestione e aggiornamento di infrastrutture cloud tramite codice dichiarativo: è possibile definire risorse cloud, server, reti e servizi in file di configurazione leggibili e versionabili. Questo approccio, chiamato Infrastructure as Code (IaC), permette di automatizzare la creazione, modifica e distruzione delle risorse in modo sicuro e ripetibile. Terraform supporta numerosi provider, tra cui AWS, Azure, Google Cloud e molti altri, rendendolo estremamente versatile. 
+Terraform è uno strumento gratuito per l'automazione della creazione, gestione e aggiornamento di infrastrutture cloud tramite codice dichiarativo (nato come progetto open source, dal 2023 è distribuito da HashiCorp con la licenza BSL - Business Source License, che ne permette l'uso gratuito ma pone alcune limitazioni all'uso commerciale in prodotti concorrenti): è possibile definire risorse cloud, server, reti e servizi in file di configurazione leggibili e versionabili. Questo approccio, chiamato Infrastructure as Code (IaC), permette di automatizzare la creazione, modifica e distruzione delle risorse in modo sicuro e ripetibile. Terraform supporta numerosi provider, tra cui AWS, Azure, Google Cloud e molti altri, rendendolo estremamente versatile. 
 
 
-L’installazione su Debian è semplice e richiede pochi passaggi configuratondo un repository specifico:
+L’installazione su Debian è semplice e richiede pochi passaggi configurando un repository specifico:
 ```
 # apt update
 # apt install -y gnupg software-properties-common curl
-# curl -fsSL https://apt.releases.hashicorp.com/gpg | sudo gpg --dearmor -o /usr/share/keyrings/hashicorp-archive-keyring.gpg
-# echo "deb [signed-by=/usr/share/keyrings/hashicorp-archive-keyring.gpg] https://apt.releases.hashicorp.com $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/hashicorp.list
+# curl -fsSL https://apt.releases.hashicorp.com/gpg | gpg --dearmor -o /usr/share/keyrings/hashicorp-archive-keyring.gpg
+# echo "deb [signed-by=/usr/share/keyrings/hashicorp-archive-keyring.gpg] https://apt.releases.hashicorp.com $(lsb_release -cs) main" | tee /etc/apt/sources.list.d/hashicorp.list
 # apt update
 # apt install terraform
 $ terraform -v
@@ -2384,13 +2569,13 @@ Cloudflare WARP è un servizio gratuito che cifra tutto il traffico Internet del
 Per installare e configurare il client ufficiale Cloudflare WARP su Debian 13 (Trixie), esegui i seguenti passaggi da terminale:
 ```bash
 # Installa le dipendenze necessarie
-# sudo apt update && sudo apt install -y curl gnupg lsb-release
+# apt update && apt install -y curl gnupg lsb-release
 
 # Aggiungi la chiave GPG di Cloudflare
-# curl -fsSL https://pkg.cloudflareclient.com/pubkey.gpg | sudo gpg --yes --dearmor -o /usr/share/keyrings/cloudflare-warp-archive-keyring.gpg
+# curl -fsSL https://pkg.cloudflareclient.com/pubkey.gpg | gpg --yes --dearmor -o /usr/share/keyrings/cloudflare-warp-archive-keyring.gpg
 # . /etc/os-release
 
-# Aggiungi il repository (utilizzando bookworm per massima compatibilità con i pacchetti Cloudflare)
+# Aggiungi il repository: il nome della versione (trixie) viene letto da /etc/os-release, se il repository non supporta ancora la versione sostituire $VERSION_CODENAME con bookworm
 # echo "deb [signed-by=/usr/share/keyrings/cloudflare-warp-archive-keyring.gpg] https://pkg.cloudflareclient.com/ $VERSION_CODENAME main" | tee /etc/apt/sources.list.d/cloudflare-client.list
 # apt update && apt install cloudflare-warp
 
@@ -2408,24 +2593,24 @@ $ warp-cli status
 
 ## Android
 
-Esistono molti metodi per eseguire la cattura di un sistema esterno Andoid, è possibile persino prendere il controllo, il sistema più famoso è **scrcpy** che permette di catturare il display di un altro dispositivo. Si può installare tramite il sistema snap con il comando:
+Esistono molti metodi per eseguire la cattura di un sistema esterno Android, è possibile persino prendere il controllo, il sistema più famoso è **scrcpy** che permette di catturare il display di un altro dispositivo. Il programma è disponibile nei repository ufficiali di Debian e si può installare con il comando `apt install scrcpy`, anche se la versione presente nei repository potrebbe non essere la più recente. Si può installare anche tramite il sistema snap con il comando:
 ```bash
 $ snap install scrcpy
 ```
 Oppure installare il pacchetto direttamente da GitHub:
 ```
-# sudo apt install ffmpeg libsdl2-2.0-0 adb wget gcc git pkg-config meson ninja-build libsdl2-dev libavcodec-dev libavdevice-dev libavformat-dev libavutil-dev libswresample-dev libusb-1.0-0 libusb-1.0-0-dev
+# apt install ffmpeg libsdl2-2.0-0 adb wget gcc git pkg-config meson ninja-build libsdl2-dev libavcodec-dev libavdevice-dev libavformat-dev libavutil-dev libswresample-dev libusb-1.0-0 libusb-1.0-0-dev
 # git clone https://github.com/Genymobile/scrcpy
 # cd scrcpy
 # ./install_release.sh
 $ scrcpy --version
 $ adb devices
 ```
-Se il disposibito è correttamente collegato e configurato l'ultimo comando visualizza il dispositivo disponibile, per avviare il sistema di condivisione basta lanciare il programma o il comando
+Se il dispositivo è correttamente collegato e configurato l'ultimo comando visualizza il dispositivo disponibile, per avviare il sistema di condivisione basta lanciare il programma o il comando
 ```bash
 $ scrcpy
 ```
-Prima di eseguire questo processo bisogna ricordarsi che è necessario attivare la modalitatà *developer* sul sistema android cliccando sette volte sul "build number" nelle impostazioni del dispositivo ("about device" in alcune versione) e successivamente bisogna bisogna attivare anche l'opzione "USB debugging", senza questa configurazione non il programma adb non visualizza il dispositivo e non è possibile condividere le videate dei dispositivi.
+Prima di eseguire questo processo bisogna ricordarsi che è necessario attivare la modalità *developer* sul sistema android cliccando sette volte sul "build number" nelle impostazioni del dispositivo ("about device" in alcune versione) e successivamente bisogna attivare anche l'opzione "USB debugging", senza questa configurazione il programma adb non visualizza il dispositivo e non è possibile condividere le videate dei dispositivi.
 
 
 Tramite il programma è possibile condividere la camera, registrare video/audio e altre operazioni, si riportano alcuni esempi:
@@ -2449,8 +2634,26 @@ Si rimanda alla documentazione ufficiale per i dettagli di tutti i comandi e i d
 **MetaMask** è un wallet non-custodial per blockchain EVM (es. Ethereum) disponibile come estensione browser e app mobile, usato per gestire account, chiavi e firme delle transazioni.  È spesso la “porta di ingresso” per interagire con dApp e smart contract, perché inietta un provider Web3 nel browser e consente di autorizzare operazioni con conferma esplicita dell’utente. In sviluppo si usa anche per collegarsi a reti locali (Hardhat/Ganache) o testnet, importando account di test e verificando comportamenti di firma e invio transazioni. Per installarlo e configurarlo è consigliato usare il plugin di Chrome.
 
 
-**Hardhat** è un framework di sviluppo per smart contract Solidity basato su Node.js, pensato per compilare, testare, fare debug e deploy in modo ripetibile. Include (o integra facilmente) una rete locale di sviluppo e strumenti di introspezione, consentendo test automatizzati e simulazioni di scenari complessi prima del deploy su testnet/mainnet. È molto usato in progetti moderni perché si integra bene con TypeScript, ethers.js e plugin per coverage, gas reporting e deploy scripts.
+**Hardhat** è un framework di sviluppo per smart contract Solidity basato su Node.js, pensato per compilare, testare, fare debug e deploy in modo ripetibile. Include (o integra facilmente) una rete locale di sviluppo e strumenti di introspezione, consentendo test automatizzati e simulazioni di scenari complessi prima del deploy su testnet/mainnet. È molto usato in progetti moderni perché si integra bene con TypeScript, ethers.js e plugin per coverage, gas reporting e deploy scripts. Per creare un nuovo progetto basta lanciare i comandi:
+```bash
+$ mkdir progetto-hardhat && cd progetto-hardhat
+$ npm init -y
+$ npm install --save-dev hardhat
+$ npx hardhat --init
+```
 
+
+**Foundry** è un insieme di strumenti per lo sviluppo di smart contract scritto in Rust, molto veloce, nel quale anche i test vengono scritti in linguaggio Solidity; comprende i comandi `forge` (compilazione, test e deploy), `cast` (interazione con la blockchain da riga di comando) e `anvil` (una blockchain locale per sviluppo e test che sostituisce Ganache). Per l'installazione e la creazione di un nuovo progetto basta lanciare i comandi:
+```bash
+$ curl -L https://foundry.paradigm.xyz | bash
+$ foundryup
+$ forge init progetto-foundry
+$ cd progetto-foundry
+$ forge test
+```
+
+
+⚠️🔶 $\textcolor{orange}{\textsf{Nota importante}}$: i progetti Truffle e Ganache descritti di seguito sono stati dismessi da Consensys nel 2023 e non ricevono più aggiornamenti, rimangono in questo documento per storia ma per i nuovi progetti è consigliato usare Hardhat o Foundry 🔶⚠️
 
 **Truffle** è una suite “storica” per lo sviluppo di smart contract che fornisce scaffolding di progetto, compilazione, migrazioni (deployment) e test. Organizza i deploy tramite script di **migrations** e gestisce l’ABI/artefatti per interazioni client, rendendo semplice portare un contratto da locale a testnet.  È spesso usato insieme a Ganache e richiede configurazioni di rete e account nel file di progetto, tipicamente `truffle-config.js`. Per l'installazione basta lanciare i comandi:
 ```bash
@@ -2464,13 +2667,16 @@ truffle init
 
 **Electrum** è un wallet Bitcoin leggero (SPV) che permette di gestire BTC senza dover scaricare l’intera blockchain, basandosi su server Electrum per sincronizzazione e query. Nel contesto Debian è utile come componente “operativo” per Bitcoin (gestione fondi e transazioni), distinto dagli strumenti EVM per smart contract (Hardhat/Truffle/Ganache). Per l'installazione si può seguire la [guida ufficiale](https://electrum.org/#download), infatti basta lanciare i comandi:
 ```
-# sudo apt-get install python3-pyqt6 libsecp256k1-dev python3-cryptography
-# wget https://download.electrum.org/4.6.2/Electrum-4.6.2.tar.gz
-# wget https://download.electrum.org/4.6.2/Electrum-4.6.2.tar.gz.asc
-# gpg --verify Electrum-4.6.2.tar.gz.asc
-# tar -xvf Electrum-4.6.2.tar.gz
-# python3 Electrum-4.6.2/run_electrum
+# apt-get install python3-pyqt6 libsecp256k1-dev python3-cryptography
+$ wget https://download.electrum.org/4.6.2/Electrum-4.6.2.tar.gz
+$ wget https://download.electrum.org/4.6.2/Electrum-4.6.2.tar.gz.asc
+$ wget https://raw.githubusercontent.com/spesmilo/electrum/master/pubkeys/ThomasV.asc
+$ gpg --import ThomasV.asc
+$ gpg --verify Electrum-4.6.2.tar.gz.asc
+$ tar -xvf Electrum-4.6.2.tar.gz
+$ python3 Electrum-4.6.2/run_electrum
 ```
+il comando `gpg --verify` controlla che il pacchetto scaricato sia stato firmato dallo sviluppatore, la cui chiave pubblica viene importata con il comando precedente: se la verifica non risulta corretta ("Good signature") il pacchetto non va usato. Il programma va avviato come utente normale e non come root, i wallet vengono salvati nella cartella `~/.electrum` dell'utente. Il numero di versione indicato nei comandi (`4.6.2`) è fisso, conviene sempre verificare l'ultima versione disponibile nella pagina di download del sito ufficiale.
 
 
 Il **Web3** è l’idea di un web in cui l’utente non si limita a consumare servizi centralizzati, ma può possedere asset digitali (token/NFT), interagire con applicazioni decentralizzate (dApp) e validare operazioni tramite crittografia e smart contract, riducendo (in parte) la dipendenza da intermediari. In ambiente Web3 si usa JavaScript principalmente per:
@@ -2484,27 +2690,34 @@ Uno script di esempio di utilizzo con `geth` per leggere alcune informazioni:
 ```javascript
 const fs = require('fs');
 const { Web3 } = require('web3');
-const keyfile = fs.readFileSync('/home/ubuntu/mychain/keystore/UTC--<nome-nel-keystore>').toString();
-const password = '<la-tua-password>';
-const web3 = new Web3();
-const account = web3.eth.accounts.decrypt(JSON.parse(keyfile), password);
-account.then(e => console.log(e) );
-console.log('Private key:', account.privateKey);
-console.log('Address:', account.address);
+
+async function main() {
+  const keyfile = fs.readFileSync('/home/utente/mychain/keystore/UTC--<nome-nel-keystore>').toString();
+  const password = '<la-tua-password>';
+  const web3 = new Web3();
+  // decrypt è asincrono: bisogna attendere il risultato con await
+  const account = await web3.eth.accounts.decrypt(JSON.parse(keyfile), password);
+  console.log('Address:', account.address);
+  // la chiave privata è in account.privateKey: non stamparla mai a video e non salvarla nei log
+}
+
+main().catch(console.error);
 // per lanciare questo script si esegue il comando: "node web3.js"
 ```
 
 
 ## Intelligenza artificiale
-L'intelligenza artificiale è il tema più scottante e presente in questi anni, in Debian 13 sono molte le possibili integrazioni con strumenti di IA: la più semplice è usare librerie come PyTorch o TensorFlow e strumenti di inferenza leggeri (ONNX Runtime). Un'altra integrazione è quella di usare Docker con immagini specifiche, si trovano esempi pratici in questo repository nella sezione python.
+L'intelligenza artificiale è il tema più scottante e presente in questi anni, in Debian 13 sono molte le possibili integrazioni con strumenti di IA: la più semplice è usare librerie come PyTorch o TensorFlow e strumenti di inferenza leggeri (ONNX Runtime). Un'altra integrazione è quella di usare Docker con immagini specifiche, si trovano esempi pratici nella sezione AI del repository [PythonExamples](https://github.com/alnao/PythonExamples/tree/master/AI).
 
 
 ### LibreTranslate
 **LibreTranslate** è un servizio di traduzione automatica open source e self-hosted che permette di effettuare traduzioni tra diverse lingue senza dipendere da API commerciali esterne. Il software si basa su modelli di traduzione neurale e può essere facilmente distribuito su Debian 13 tramite Docker o installazione diretta via pip, garantendo completa autonomia e privacy dei dati tradotti. La configurazione consente di limitare i modelli linguistici caricati alle sole lingue necessarie, ottimizzando così l'utilizzo delle risorse di sistema.
-- Opzione 1: Installa LibreTranslate direttamente con pip e poi eseguilo:
+- Opzione 1: Installa LibreTranslate con pip in un ambiente virtuale (in Debian 13 il comando pip non può installare librerie direttamente nel sistema) e poi eseguilo:
   ```
-  $ pip install libretranslate
-  $ libretranslate --host 0.0.0.0 --port 5000
+  $ python3 -m venv ~/libretranslate-venv
+  $ source ~/libretranslate-venv/bin/activate
+  (libretranslate-venv) $ pip install libretranslate
+  (libretranslate-venv) $ libretranslate --host 0.0.0.0 --port 5000
   ```
 - Opzione 2: Usando Docker (consigliato)
   ```bash
@@ -2514,8 +2727,10 @@ L'intelligenza artificiale è il tema più scottante e presente in questi anni, 
   ```bash
   $ git clone https://github.com/LibreTranslate/LibreTranslate.git
   $ cd LibreTranslate
-  $ pip install -r requirements.txt
-  $ python main.py --host 0.0.0.0 --port 5000
+  $ python3 -m venv venv
+  $ source venv/bin/activate
+  (venv) $ pip install -e .
+  (venv) $ libretranslate --host 0.0.0.0 --port 5000
   ```
 Note importanti: Al primo avvio, LibreTranslate scaricherà i modelli di traduzione necessari (può richiedere diversi GB e tempo) Se vuoi solo italiano-inglese, puoi specificare solo quelle lingue per risparmiare spazio: `--load-only en,it`, per esempio con il comando:
 ```bash 
@@ -2529,16 +2744,16 @@ docker run -ti --rm -p 5001:5000 -v libretranslate-data:/home/libretranslate/.lo
 
 ### Llama e Ollama
 
-Uno degli strimenti più usati al mondo è **llama**, si tratta di un gruppo di modelli di LLM scariabili e usabili , si maggiori informazioni si rimanda alla [documentazione ufficiale](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct). I vari modelli sono scaricabili in formato `gguf` dal sito e possono essere integrati con script python oppure eseguiti con un server installabile con i comandi
+Uno degli strumenti più usati al mondo è **llama**, si tratta di un gruppo di modelli di LLM scaricabili e usabili, per maggiori informazioni si rimanda alla [documentazione ufficiale](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct). Oltre ai modelli Llama di Meta sono disponibili molti altri modelli liberamente scaricabili, come Gemma di Google, Qwen di Alibaba, Mistral, Phi di Microsoft e DeepSeek. I vari modelli sono scaricabili in formato `gguf` dal sito [Hugging Face](https://huggingface.co/) e possono essere integrati con script python oppure eseguiti con il server **llama.cpp**, installabile con i comandi
 ```bash
-$ git clone https://github.com/ggerganov/llama.cpp.git
+# apt install build-essential cmake git
+$ git clone https://github.com/ggml-org/llama.cpp.git
 $ cd llama.cpp
-$ mkdir build && cd build
-$ cmake ..
-$ cmake --build . --config Release
-$ ./bin/llama-server -m /mnt/path/codellama-7b-instruct.Q8_0.gguf --port 8090
+$ cmake -B build
+$ cmake --build build --config Release
+$ ./build/bin/llama-server -m /mnt/path/qwen2.5-coder-7b-instruct-q4_k_m.gguf --port 8090
 ```
-da notare che bisogna precedentemente scaricare il pacchetto gguf del modello, in questo caso si usa il `codellama` pensato proprio per lo sviluppo di codice. Una volta eseguito il server, è possibile iterarici con un browser all'indirizzo `http://localhost:8090` oppure via API con il comando curl:
+da notare che bisogna precedentemente scaricare il pacchetto gguf del modello, in questo caso si usa il modello `qwen2.5-coder` pensato proprio per lo sviluppo di codice (in precedenza veniva usato il modello `codellama`, ormai superato). Il server llama.cpp funziona anche senza scheda video, usando solo il processore, e può scaricare direttamente i modelli da Hugging Face con il parametro `-hf`, per esempio `./build/bin/llama-server -hf ggml-org/gemma-3-1b-it-GGUF --port 8090`. Una volta eseguito il server, è possibile interagirci con un browser all'indirizzo `http://localhost:8090` oppure via API con il comando curl:
 ```bash 
 $ curl -X POST http://127.0.0.1:8090/v1/completions -H "Content-Type: application/json" -d '{"model": "llama","prompt": "Write to me a aws lambda function to save a record into dynamo table" ,"max_tokens": 100  }'
 ```
@@ -2550,16 +2765,25 @@ il vantaggio di usare ollama è che scarica in autonomia i pacchetti gguf (o alt
 ```bash
 $ ollama pull llama3.3
 $ ollama list
+$ ollama run llama3.3
 $ ollama rm llama3.3
 ```
-per scaricare e gestire una immagine specifica, bisogna però prestare attenzione perchè questi modelli possono essere molto grandi e richiedere molte risorse (il modello llama 3.3 richiede 40Gb di spazio disponibile e più di 30Gb di memoria RAM libera). Per un uso domestico di laboratorio è consigliato l'uso di immagini piccole come codellama che richiede pochi GB di spazio e memoria. 
+per scaricare, avviare in una chat da riga di comando e gestire un modello specifico, bisogna però prestare attenzione perché questi modelli possono essere molto grandi e richiedere molte risorse (il modello llama 3.3 richiede 40Gb di spazio disponibile e più di 30Gb di memoria RAM libera). Per un uso domestico di laboratorio è consigliato l'uso di modelli più piccoli e recenti, l'elenco completo e aggiornato è disponibile nel sito [ollama.com/library](https://ollama.com/library):
+- modelli di medie dimensioni (da 4 a 10 GB, consigliata una scheda video con almeno 8 GB di memoria): `gemma3:12b`, `qwen3:8b`, `llama3.1:8b` e per lo sviluppo di codice `qwen2.5-coder:7b`
+- modelli molto leggeri, che funzionano anche senza scheda video su un normale computer con pochi GB di RAM: `gemma3:1b`, `qwen3:1.7b`, `llama3.2:3b` e `phi4-mini`, il più piccolo `qwen3:0.6b` occupa meno di 1 GB ed è adatto anche a computer datati o a un Raspberry Pi
 
-⚠️🔶 $\textcolor{orange}{\textsf{Nota importante}}$: Prima di usare un modello, verificare sempre la modaliltà di utilizzo e la licenza perchè alcuni modelli hanno delle limitazioni 🔶⚠️
+per esempio per provare un modello leggero basta lanciare il comando `ollama run gemma3:1b`. Per usare i modelli con una interfaccia web simile a ChatGPT è possibile installare **Open WebUI**, che si collega automaticamente al server ollama locale e si può avviare con Docker:
+```bash
+$ docker run -d -p 3000:8080 --add-host=host.docker.internal:host-gateway -v open-webui:/app/backend/data --name open-webui ghcr.io/open-webui/open-webui:main
+```
+l'interfaccia è poi disponibile all'indirizzo `http://localhost:3000`.
+
+⚠️🔶 $\textcolor{orange}{\textsf{Nota importante}}$: Prima di usare un modello, verificare sempre la modalità di utilizzo e la licenza perché alcuni modelli hanno delle limitazioni 🔶⚠️
 
 
 ### GitHub Copilot
 
-**GitHub Copilot** è un assistente di programmazione basato su intelligenza artificiale che suggerisce completamenti di codice, snippet e funzioni contestuali direttamente nell'editor. Integrato con IDE come Visual Studio Code, aiuta a velocizzare lo sviluppo riducendo il lavoro ripetitivo, pur richiedendo revisione umana per garantire correttezza, sicurezza e aderenza alle pratiche del progetto. E' disponibile anche la versione agente/CLI del motore per iteragire con la riga di comando o script automatizzati
+**GitHub Copilot** è un assistente di programmazione basato su intelligenza artificiale che suggerisce completamenti di codice, snippet e funzioni contestuali direttamente nell'editor. Integrato con IDE come Visual Studio Code, aiuta a velocizzare lo sviluppo riducendo il lavoro ripetitivo, pur richiedendo revisione umana per garantire correttezza, sicurezza e aderenza alle pratiche del progetto. E' disponibile anche la versione agente/CLI del motore per interagire con la riga di comando o script automatizzati
 
 ⚠️🔶 $\textcolor{orange}{\textsf{Nota importante}}$: Il comando copilot in modalità agente può accedere al sistema e leggere/manipolare files all'interno del sistema, prestare sempre attenzione a quello che si fa, consigliato non usare questo sistema se non strettamente necessario  🔶⚠️
     
@@ -2578,9 +2802,32 @@ Per tutti i dettagli e i possibili parametri della CLI, si rimanda alla [documen
 ⚠️🔶 $\textcolor{orange}{\textsf{Nota importante}}$: GitHub Copilot è un servizio a pagamento, bisogna sempre prestare attenzione a quali modelli si usano per evitare costi indesiderati 🔶⚠️
 
 
+### Assistenti AI da terminale
+Oltre a GitHub Copilot esistono diversi assistenti di programmazione basati su intelligenza artificiale che funzionano direttamente nel terminale: si avviano nella cartella di un progetto, leggono i file del codice sorgente e, su richiesta dell'utente, possono modificare i file, eseguire comandi e test, creare commit e spiegare il funzionamento del codice. I principali sono:
+- **Claude Code** è l'assistente di Anthropic basato sui modelli Claude, disponibile da terminale e come estensione per Visual Studio Code e altri IDE, installabile con il comando
+  ```bash
+  $ curl -fsSL https://claude.ai/install.sh | bash
+  $ claude
+  ```
+- **Gemini CLI** è l'assistente open source di Google basato sui modelli Gemini, installabile tramite NPM con il comando
+  ```bash
+  $ npm install -g @google/gemini-cli
+  $ gemini
+  ```
+- **Codex CLI** è l'assistente open source di OpenAI basato sui modelli GPT, installabile tramite NPM con il comando
+  ```bash
+  $ npm install -g @openai/codex
+  $ codex
+  ```
+
+Tutti questi programmi richiedono un account del rispettivo servizio e al primo avvio aprono il browser per effettuare la login; i comandi NPM vanno eseguiti come utente normale, avendo configurato la cartella dei moduli globali come descritto nella sezione Node e NPM. Le procedure di installazione e i comandi cambiano spesso, quindi è sempre consigliato consultare la documentazione ufficiale di ciascun programma.
+
+⚠️🔶 $\textcolor{orange}{\textsf{Nota importante}}$: questi assistenti possono leggere, modificare e cancellare i file e lanciare comandi nel sistema con i permessi dell'utente, quindi è consigliato usarli solo nelle cartelle dei progetti, controllare sempre le modifiche proposte prima di accettarle e non eseguirli mai come root; inoltre sono servizi che possono prevedere un abbonamento a pagamento o un costo in base all'utilizzo 🔶⚠️
+
+
 # I comandi della shell
 
-Questo articolo vuole essere un riassunto il più possibile completo e chiaro riguardo ai comandi di GNU Liunx e le varie possibilità di utilizzo della shell.
+Questo articolo vuole essere un riassunto il più possibile completo e chiaro riguardo ai comandi di GNU Linux e le varie possibilità di utilizzo della shell.
 
 La shell bash mette a disposizione una serie di scorciatoie che è possibile usare da riga di comando:
 
@@ -2591,6 +2838,7 @@ La shell bash mette a disposizione una serie di scorciatoie che è possibile usa
 - ```!stringa:p``` visualizza l'ultimo comando che inizia con i caratteri specificati in stringa
 - ```!?comando?``` ricerca il comando specificato tra punti interrogativi
 - ```history``` visualizza l'elenco di tutti i comandi eseguiti
+- ```CTRL-R``` ricerca all'indietro nella cronologia dei comandi: si digita una parte del comando e si preme di nuovo CTRL-R per passare al risultato precedente
 - ```CTRL-U``` cancella tutta la riga dalla posizione del cursore all'inizio della riga
 - ```CTRL-K``` cancella tutta la riga dalla posizione del cursore alla fine della riga
 - ```CTRL-W``` cancella una parola dalla posizione del cursore all'inizio della riga
@@ -2598,7 +2846,7 @@ La shell bash mette a disposizione una serie di scorciatoie che è possibile usa
 - ```CTRL-A``` sposta il cursore all'inizio della riga
 - ```CTRL-E``` sposta il cursore alla fine della riga
 - ```ALT-F``` sposta il cursore alla fine della parola successiva (F sta per forward)
-- ```CTRL-B``` sposta il cursore all'inizio della parola precedente (B sta per backward)
+- ```ALT-B``` sposta il cursore all'inizio della parola precedente (B sta per backward)
 - ```CTRL-T``` inverte gli ultimi due caratteri a sinistra del cursore (T sta per transpose)
 - ```ALT-T``` inverte le ultime due parole a sinistra del cursore
 - ```ALT-U``` trasforma in maiuscolo la parola su cui si trova il cursore (U sta per uppercase)
@@ -2622,48 +2870,51 @@ Se si vuole aggiungere all'elenco una cartella basta lanciare il comando
 ```bash
 $ export PATH=$PATH:/cartella/da/aggiungere
 ```
-ma eseguendo questo comando la modifica sarebbe solo temporanea fino al successivo riavvio del sistema, per rendere definitiva la modifica al path base bisogna modificare il file
+ma eseguendo questo comando la modifica sarebbe solo temporanea e vale solo per il terminale in cui è stato lanciato, fino alla sua chiusura, per rendere definitiva la modifica al path base bisogna modificare il file
 ```
-~/.bashrc
+~/.profile
 ```
-aggiungendo lo stesso comando, in questo modo verrà eseguito ad ogni login dell'utente.
+aggiungendo lo stesso comando, in questo modo verrà eseguito ad ogni login dell'utente e la modifica sarà disponibile in tutti i terminali e anche nei programmi avviati dal desktop (dopo un nuovo login); in alternativa si può usare il file `~/.bashrc`, che viene eseguito ad ogni apertura di un nuovo terminale bash. Da notare che il file `~/.profile` di Debian aggiunge già automaticamente al path le cartelle `~/bin` e `~/.local/bin`, se presenti, quindi basta creare una di queste cartelle per avere a disposizione i propri script personali.
 
-Gli alias sono dei comandi personalizzati che la shell bash permette di creare a piacimento dell'utente, questo può essere una chiamata ad un comando standard GNU Linux o ad un comando eseguibile (come uno script sh). Un semplice esempio è creare un nuovo alias che cancella i file di una determinata cartella basta lanciare il comando:
+Gli alias sono dei comandi personalizzati che la shell bash permette di creare a piacimento dell'utente, questo può essere una chiamata ad un comando standard GNU Linux o ad un comando eseguibile (come uno script sh). Un semplice esempio è creare un nuovo alias che elenca in dettaglio i file di una cartella, basta lanciare il comando:
 ```
-alias cancella="rm -fr /mnt/Dati/toDel/*"
+alias ll='ls -la'
 ```
-poi nella bash basta lanciare il comando cancella per eseguire l'alias che eseguirà il comando indicato. La definizione di alias viene però persa al riavvio del sistema e/o alla log-out dell'utente, per rendere permanente un comando occorre modificare il file:
+poi nella bash basta lanciare il comando ll per eseguire l'alias che eseguirà il comando indicato. La definizione di alias viene però persa al riavvio del sistema e/o alla log-out dell'utente, per rendere permanente un comando occorre modificare il file:
 ```
-~/.baschrc
+~/.bash_aliases
 ```
-che si trova dentro la cartella home dell'utente (~), quindi capite che ogni utente può avere i propri alias compreso l'utente root, si può aggiungere in questo file una riga per ogni alias (meglio alla fine del file), per esempio (se non esistono già) si possono aggiungere queste righe:
+che si trova dentro la cartella home dell'utente (~) e viene letto automaticamente dal file `~/.bashrc` di Debian (in alternativa si possono scrivere gli alias direttamente nel file `~/.bashrc`), quindi capite che ogni utente può avere i propri alias compreso l'utente root, si può aggiungere in questo file una riga per ogni alias, per esempio (se non esistono già) si possono aggiungere queste righe:
 ```
 alias ls='ls --color=auto'
-alias cancella="rm -fr /tmp/* "
+alias ll='ls -la'
+alias spazio='df -h'
 ```
+è sconsigliato creare alias che cancellano file (come `rm -fr`), perché basta digitare per errore il nome dell'alias per perdere i dati senza possibilità di recupero.
 dopo aver salvato il file, basterà che scriviate sul terminale il nuovo alias affinché venga eseguito il comando, si può utilizzare questa semplice procedura potete crearvi tutti i comandi che vi servono, comprese alias che richiamino script sh oppure programmi eseguibili non standard della shell bash.
 
 ## Operazioni su files
 
-Esistono dei comandi specifici per ogni esigenza: se è essere necessario rinominare un gruppo di file dentro una cartella specifica, per farlo è possibile con uno semplice script per la shell Bash per evitare di dover ripetere l'operazione per ogni file, per esempio per modificare l’estensione di tutti i file si può usare:
+Esistono dei comandi specifici per ogni esigenza: se è necessario rinominare un gruppo di file dentro una cartella specifica, per farlo è possibile con un semplice script per la shell Bash per evitare di dover ripetere l'operazione per ogni file, per esempio per modificare l’estensione di tutti i file si può usare:
 ```
-$ for i in *.from; do mv $i $(basename $i .from).to; done
+$ for i in *.from; do mv "$i" "$(basename "$i" .from).to"; done
 ```
 oppure lo script:
 ```
 for file in *.from; do
-mv $file ${file%.from}.to
+mv "$file" "${file%.from}.to"
 done
 ```
+da notare che le variabili vanno sempre racchiuse tra virgolette, altrimenti i comandi non funzionano correttamente con i file il cui nome contiene degli spazi. Un'altra alternativa è il comando **rename** (dall'omonimo pacchetto), che rinomina più file usando le espressioni regolari del linguaggio Perl, per esempio `rename 's/\.from$/.to/' *.from`; con il parametro `-n` il comando mostra solo le modifiche che verrebbero eseguite senza rinominare nulla, molto utile per verificare il risultato prima di procedere.
 In alternativa allo script in bash, esiste un comando molto più veloce e sicuro, mmv (Multiple Move) che serve a spostare o copiare file multipli e che possano essere raggruppati con un carattere jolly, questa azione viene effettuata in modo sicuro, ovvero non ci sono cancellazioni di file inaspettate dovute a collisioni dei nomi dei file di destinazione con nomi di file già esistenti, inoltre non ci sono problemi nel caso in cui i nomi dei file contengano spazi. Un esempio di utilizzo è:
 ```bash
 $ mmv 'aaa*bbb?' 'pinco#1pallino#2'
 ```
-e con questo comando vengono rinominati tutti i file contenenti le stringe "aaa" e "bbb" e terminanti con un carattere e verrà dato il nome "pinco" + ciò che trova l'asterisco + "pallino" + ciò che trova il punto di domanda. Un esempio più semplice:
+e con questo comando vengono rinominati tutti i file contenenti le stringhe "aaa" e "bbb" e terminanti con un carattere e verrà dato il nome "pinco" + ciò che trova l'asterisco + "pallino" + ciò che trova il punto di domanda. Un esempio più semplice:
 ```bash
 $ mmv '*.ps' '#1.eps'
 ```
-per rinominare tutti i file da .ps a .eps, per maggiori informazioni e una guida completa potete vedere il comando man di mmv. Il metodo più semplice rimangono i programmi di gestione file del desktop che tutti quanti usano mmv ma basta un semplice click per eseguire il comando, è possibile provare in Dolphin, Konqueror, Total Commander o qualsiasi altro filemanager presente nel sistema Debian.
+per rinominare tutti i file da .ps a .eps, per maggiori informazioni e una guida completa potete vedere il comando man di mmv. Il metodo più semplice rimangono i programmi di gestione file del desktop, che hanno una propria funzionalità di rinomina multipla: basta selezionare più file e scegliere la voce "Rinomina" per eseguire l'operazione con un semplice click, è possibile provare in Nautilus, Dolphin, Konqueror o qualsiasi altro filemanager presente nel sistema Debian.
 
 
 ## Manipolazione video
@@ -2672,8 +2923,9 @@ Per la manipolazione di file video si possono usare diversi comandi, il principa
 Le principali operazioni disponibili sono:
 - Ruotare un video (per esempio se ripreso in verticale):
   ```bash		
-  $ ffmpeg -i input.mp4 -vf "rotate=45*(PI/180)" output.mp4
+  $ ffmpeg -i input.mp4 -vf "transpose=1" output.mp4
   ```
+  il valore `transpose=1` ruota di 90° in senso orario mentre `transpose=2` in senso antiorario; il filtro `rotate` invece ruota di un angolo qualsiasi ma mantiene le dimensioni originali del video tagliando gli angoli
 - Tagliare un video da un punto ad un altro indicando il minutaggio di partenza e di fine taglio:
   ```bash
   $ ffmpeg -i input.mkv -ss 00:00:00 -t 00:02:30 -acodec copy -vcodec copy output.mkv
@@ -2684,7 +2936,6 @@ Le principali operazioni disponibili sono:
   $ ffmpeg -i file2.mp4 -c copy -bsf:v h264_mp4toannexb -f mpegts fileInt2.ts
   $ ffmpeg -i file3.ogv -vcodec libx264 "file3.mp4"
   $ ffmpeg -i file3.mp4 -c copy -bsf:v h264_mp4toannexb -f mpegts fileInt3.ts
-  $ cat fileIntermediate3.ts  fileIntermediate1.ts fileIntermediate2.ts > output.ts
   $ ffmpeg -i "concat:fileInt1.ts|fileInt2.ts|fileInt3.ts" -c copy -bsf:a aac_adtstoasc mergedVideo.mp4
   ```
 - Ridurre le dimensioni di video mp4 (per esempio registrati da cellulare), tutti i files di una cartella:
@@ -2692,12 +2943,13 @@ Le principali operazioni disponibili sono:
   $ mkdir compressi
   $ for f in *.mp4; do ffmpeg -i "$f" -vcodec libx265 -crf 28 -acodec copy "compressi/${f%.mp4}_small.mp4"; done
   ```
-	- aggiungere `preset faster`: Meno tempo per convertire, file leggermente più grande.
-	- aggiungere `preset slow`: Molto tempo per convertire, compressione massima (file più piccolo)
+	- aggiungere `-preset faster`: Meno tempo per convertire, file leggermente più grande.
+	- aggiungere `-preset slow`: Molto tempo per convertire, compressione massima (file più piccolo)
 - Convertire file `mkv` in formato `mp4` mantenendo la qualità originale:
   ```bash
-  $ ffmpeg -i File.mkv -pix_fmt yuv420p File.mp4
+  $ ffmpeg -i File.mkv -c copy File.mp4
   ```
+  l'opzione `-c copy` copia le tracce audio e video senza ricodificarle, quindi la conversione è veloce e senza perdita di qualità; se il lettore non supporta i codec contenuti nel file mkv è necessario ricodificare, per esempio con le opzioni `-c:v libx264 -pix_fmt yuv420p -c:a aac`
 
 
 ## Il bootloader GRUB
@@ -2712,14 +2964,14 @@ Il menù di avvio viene regolato dal file
 ```
 ma non bisogna MAI modificarlo a mano visto che ci sono una serie di comandi che permettono di modificare le configurazioni, come per esempio lo sfondo e il carattere usato infatti di default viene usato uno sfondo semplice e un tema base. Per maggiori dettagli sulla configurazione del bootloader vi rimando al sito ufficiale oppure ad una guida italiana. Il problema principale di GRUB è che, se si cambiano i componenti del sistema come gli hard disk, può succedere che rimanga disallineato rispetto all'effettiva architettura del sistema, per ripristinare il bootloader bisogna seguire una guida molto chiara dove sono spiegati tutti i passi per il ripristino e la riattivazione, in particolare il comando
 ```
-# grub-install --root-directory=/mnt /dev/sdX
+# grub-install --boot-directory=/mnt/boot /dev/sdX
 ```
-ripristina la versione di GRUB2 nel sistema, ovviamente i parametri mnt e sdX devono essere modificati con la configurazione del sistema.
+ripristina GRUB2 nel sistema montato nella cartella `/mnt`, ovviamente i parametri mnt e sdX devono essere modificati con la configurazione del sistema. Questo comando vale per i sistemi con BIOS legacy: nei sistemi UEFI, oggi i più diffusi, la procedura consigliata è avviare una live, montare le partizioni del sistema in `/mnt` (compresa la partizione EFI in `/mnt/boot/efi`), entrare nel sistema con il comando `chroot` ed eseguire `grub-install` seguito da `update-grub`.
 
 
 Se è necessario aggiungere un sistema operativo non presente su GRUB è possibile lanciare il comando
 ```
-# sudo update-grub
+# update-grub
 ```
 Tuttavia alcuni sistemi operativi recenti sono bloccati di default, se non presenti bisogna modificare il file di configurazione:
 ```
@@ -2741,7 +2993,7 @@ $ rmdir
 ```
 la cancellazione di file o delle cartelle è definitiva e il file non viene spostato in nessun cestino temporaneo quindi bisogna sempre prestare attenzione quando si usano questi comandi. Bisogna sempre tenere conto che il cestino dei Desktop può lasciare della sporcizia nei sistemi, cioè il cestino potrebbe non essere svuotato oppure capita che alcuni desktop non eseguano la cancellazione definitiva ma postano i file in un altra cartella nascosta nonostante il lancio della funzione di svuota il cestino, questa sporcizia può essere lasciata in una cartella specifica che potete trovare al path:
 ```
-/home/nomeutente/.local/share/Trash/file/
+/home/nomeutente/.local/share/Trash/files/
 ```
 che dovrebbe essere controllata e svuotata periodicamente con il comando
 ```bash
@@ -2756,11 +3008,12 @@ e anche in questo caso basta pulire queste cartelle a mano oppure semplicemente 
 
 ## Il comando Sudo
 
-Il comando **sudo** consente agli utenti senza privilegi di amministratore, di eseguire i comandi come super-utente senza dover effettuare la login come super-utente e senza conoscere la password dell'utente amministratore, in alcune distribuzioni derivate da Debian come Knoppix o Ubuntu questo comando è impostato di default perché non viene usato l'utente root mentre per chi usa Debian o altre distribuzioni GNU Linux questo comando è sconsigliato ma è possibile configurare il comando sudo, di default questo comando non viene installato durante la fase di installazione del sistema base e per averlo a disposizione basta installare il pacchetto sudo, con il comando:
+Il comando **sudo** consente agli utenti senza privilegi di amministratore, di eseguire i comandi come super-utente senza dover effettuare la login come super-utente e senza conoscere la password dell'utente amministratore, in alcune distribuzioni derivate da Debian come Knoppix o Ubuntu questo comando è impostato di default perché non viene usato l'utente root. In Debian il comando sudo viene configurato automaticamente durante l'installazione solo se non viene impostata la password dell'utente root, altrimenti per averlo a disposizione basta installare il pacchetto sudo e aggiungere l'utente al gruppo `sudo`, con i comandi:
 ```
 # apt-get install sudo
+# usermod -aG sudo nomeutente
 ```
-per poi lanciare il comando
+dove ovviamente nomeutente è l'username dell'utente da abilitare, il nuovo gruppo diventa attivo dal login successivo. In alternativa è possibile modificare direttamente la configurazione con il comando
 ```
 # visudo
 ```
@@ -2768,20 +3021,25 @@ e inserire alla fine del file la riga
 ```
 nomeutente ALL=(ALL:ALL) ALL
 ```
-dove ovviamente nomeutente è l'username dell'utente da abilitare per questo comando, questo comando va a scrivere un file sudoers che contiene le impostazioni del comando. Ogni volta che viene lanciato il comando sudo viene chiesta una password, che non è la password dell'utente root, ma è la password dell'utente, l'uso di sudo in Debian può diventare utile per chi vuole scrivere script (in sh per esempio) utilizzando comandi che solo il super-utente può lanciare, un esempio classico è la modifica veloce del file fstab, usando invece un semplice script in sh la cosa si fa molto più veloce e interessante, infatti basta creare un file, dandogli estensione sh (solo per comodità perché come sempre visto le estensioni non sono significative) e scrivere al suo interno le righe:
+questo comando va a scrivere un file sudoers che contiene le impostazioni del comando. Ogni volta che viene lanciato il comando sudo viene chiesta una password, che non è la password dell'utente root, ma è la password dell'utente. In questo documento il comando sudo non viene usato: i comandi da eseguire come amministratore sono indicati con il simbolo `#` e possono essere lanciati sia dall'utente root sia con sudo.
+
+Un esempio classico di uso di sudo è la modifica veloce di un file di sistema come il file fstab: il metodo consigliato è il comando `sudoedit`, che apre una copia del file con l'editor dell'utente e la salva con i permessi di amministratore, funzionando anche con Wayland dove gli editor grafici avviati come root spesso non partono:
 ```
-#!/bin/sh
-sudo kwrite /etc/fstab
+$ sudoedit /etc/fstab
 ```
-purtroppo questo non funziona al meglio perché richiede la password dell'utente che lancia lo script, per risolvere il problema dell'inserimento della password basta inserire il comando echo che simula la digitazione di caratteri nel sistema:
+Se invece uno script deve eseguire un comando da amministratore senza chiedere la password, non bisogna mai scrivere la password nello script (per esempio con il comando `echo password | sudo -S`), perché resterebbe in chiaro nel file e nella cronologia della shell: la soluzione corretta è autorizzare solo quel comando specifico, creando un file con il comando
 ```
-#!/bin/sh
-echo password | sudo -S kwrite /etc/fstab
+# visudo -f /etc/sudoers.d/nomeutente
 ```
-e lo script digiterà automaticamente la password al posto dell'utente, in questo modo si ha a disposizione uno script per eseguire il comando sudo che digita automaticamente la password. Se la installazione del sistema Debian viene avviata dalla versione live, il comando sudo viene installato di default e non viene impostata la password dell'utenza root, per impostarla basta lanciare il comando:
+contenente la riga
+```
+nomeutente ALL=(root) NOPASSWD: /usr/bin/apt-get update
+```
+in questo modo lo script potrà eseguire `sudo apt-get update` senza chiedere la password, ma per tutti gli altri comandi la password verrà comunque richiesta. Se la installazione del sistema Debian viene avviata dalla versione live, il comando sudo viene installato di default e non viene impostata la password dell'utenza root, per impostarla basta lanciare il comando:
 ```bash
-$ sudo passwd root <nuovapassword>
+$ sudo passwd root
 ```
+il comando chiede di inserire due volte la nuova password (che non può essere passata come parametro),
 questo perché in quasi tutte le live il comando sudo viene usato al posto dell'utenza root e questo viene ereditato nelle installazioni che vengono avviate da sistemi live.
 
 
@@ -2789,43 +3047,56 @@ questo perché in quasi tutte le live il comando sudo viene usato al posto dell'
 
 Esistono dei comandi specifici e dedicati al controllo di parti specifiche del sistema, questo articolo vuole essere un riassunto incompleto di questa categoria di comandi per Gnu Linux. Da ricordare che quasi tutte questi sistemi possono essere sostituiti da WebMin, pannello di controllo completo e facile da usare molto più semplice di tanti programmi divisi che possono risultare complessi da imparare ed usare.
 
-Esistono molti programmi per la gestione dell'intero sistema e che permettono di monitorare le risorse e lo stato del proprio sistema, soprattutto se state usando Debian come server: nella shell potete usare il programma top, utilissimo programma che permette di monitorare tutti processi attivi sul sistema, l'elenco delle funzionalità viene elencata semplicemente premendo il tasto "h". Se utilizzate un desktop, potete provare a configurare i vari widget di controllo sulla barra delle applicazioni e potete provare il programma Monitor di sistema che trovate sul menù Sistema, tramite questo programma potete monitorare memoria e processore, avete anche la possibilità di vedere ed eventualmente uccidere i vari processi e programmi in esecuzione nel vostro sistema. Un programma consigliato è **phpSysInfo**, per funzionare necessita il demone web Apache e dopo aver installato l'omonimo pacchetto, basta accedere all'indirizzo:
+Esistono molti programmi per la gestione dell'intero sistema e che permettono di monitorare le risorse e lo stato del proprio sistema, soprattutto se state usando Debian come server: nella shell potete usare il programma top, utilissimo programma che permette di monitorare tutti processi attivi sul sistema, l'elenco delle funzionalità viene elencata semplicemente premendo il tasto "h". Se utilizzate un desktop, potete provare a configurare i vari widget di controllo sulla barra delle applicazioni e potete provare il programma Monitor di sistema che trovate sul menù Sistema, tramite questo programma potete monitorare memoria e processore, avete anche la possibilità di vedere ed eventualmente uccidere i vari processi e programmi in esecuzione nel vostro sistema. Un programma storico è **phpSysInfo**, per funzionare necessita il demone web Apache e dopo aver installato l'omonimo pacchetto, basta accedere all'indirizzo:
 ```
 http://localhost/phpsysinfo/
 ```
-tramite queste viste di tipo web, il programma permette di recuperare tutte le informazioni utili sul vostro sistema, dalle periferiche al processore, dalla ram agli hard disk e monitorare i livelli di utilizzo.
+tramite queste viste di tipo web, il programma permette di recuperare tutte le informazioni utili sul vostro sistema, dalle periferiche al processore, dalla ram agli hard disk e monitorare i livelli di utilizzo; oggi è poco aggiornato e per il monitoraggio via web sono consigliati strumenti più moderni come **Cockpit** (pacchetto `cockpit`, disponibile all'indirizzo `https://localhost:9090`) o lo stesso WebMin, mentre da riga di comando sono consigliati i programmi htop e btop descritti nella sezione Monitoraggio e Logging.
 
 Per la gestione e il monitoraggio dei processi in esecuzione su un sistema GNU Linux esiste una lunghissima lista di comandi, l'elenco di tutti i processi attivi ed in esecuzione è visualizzabile con il comando ps ma viene quasi sempre usato con il parametro aux che filtra tutti i processi attualmente attivi sul proprio sistema, quindi basta lanciare il comando
 ```
 $ ps aux
 ```
-Per avere un task-manager sulla shell basta si può usare il programma **top** che mostra visione in tempo reale del sistema compreso l'utilizzo delle risorse come la CPU e la memoria, il comando service permette di gestire i vari demoni attivi, come il sendmail o apache, per lo stato basta lanciare il comando
+Per avere un task-manager sulla shell basta si può usare il programma **top** che mostra visione in tempo reale del sistema compreso l'utilizzo delle risorse come la CPU e la memoria, il comando systemctl permette di gestire i vari demoni attivi, come apache, per lo stato basta lanciare il comando
 ```
-# service nomedemone status
+# systemctl status nomedemone
 ```
-mentre per le varie operazioni basta usare il parametro "stop" oppure "start" per fermare o far partire un servizio.
+mentre per le varie operazioni basta usare il parametro "stop" oppure "start" per fermare o far partire un servizio (il vecchio comando `service nomedemone status` funziona ancora per compatibilità ma richiama a sua volta systemctl).
 
-Il comando **kill** consente di interrompere l'esecuzione di un processo conoscendo il numero PID del processo da fermare mentre killall permette di bloccare l'esecuzione di un processo utilizzando il suo nome e non attraverso il suo PID, per chi usa un desktop manager può usare il comando **xkill** che permette di uccidere un programma "visuale" in esecuzione sul server X facendo click sulla finestra del programma con il puntatore del mouse che assume la forma di un teschio simile al classico Jolly Roger dei pirati.
+Il comando **kill** consente di interrompere l'esecuzione di un processo conoscendo il numero PID del processo da fermare mentre killall permette di bloccare l'esecuzione di un processo utilizzando il suo nome e non attraverso il suo PID, per chi usa un desktop manager può usare il comando **xkill** che permette di uccidere un programma "visuale" in esecuzione sul server X facendo click sulla finestra del programma con il puntatore del mouse che assume la forma di un teschio simile al classico Jolly Roger dei pirati; da notare che nelle sessioni Wayland (la modalità predefinita in Debian 13) xkill funziona solo con i programmi che usano ancora X11, per gli altri bisogna usare il programma Monitor di sistema oppure i comandi kill e killall.
 
-Per la gestione della memoria RAM, è possibile usare il comando **free** per avere una visione completa della situazione e che offre inoltre dettagli sulla memoria libera nella partizione di swap, utilizzata come supplemento alla memoria RAM disponibile sul sistema, è suggerito l'uso dei parametri "-l" che visualizzano lo stato della memoria e "-k" che visualizza l'output in KByte oppure "-m" che visualizza l'outout in MByte. Per la gestione dei dischi esiste il comando df che permette di eseguire un'operazione simile a free ma sui dispositivi di archiviazione: il suo scopo è infatti quelli di fornire informazioni sullo stato dell'hard disk del computer in uso e di ogni altro file system montato (pen drive, hard disk esterni e qualsiasi altra periferica esterna montata). Il comando df può essere eseguito sia senza alcun dispositivo target che seguito dal percorso di determinati file system: nel primo caso mostra lo spazio libero su ogni file system montato, nel secondo invece si limita a quelli selezionati manualmente.
+Per la gestione della memoria RAM, è possibile usare il comando **free** per avere una visione completa della situazione e che offre inoltre dettagli sulla memoria libera nella partizione di swap, utilizzata come supplemento alla memoria RAM disponibile sul sistema, è suggerito l'uso del parametro "-h" che visualizza i valori in un formato leggibile (in MB o GB a seconda della dimensione), in alternativa "-m" visualizza l'output in MByte e "-g" in GByte. Per la gestione dei dischi esiste il comando df che permette di eseguire un'operazione simile a free ma sui dispositivi di archiviazione: il suo scopo è infatti quelli di fornire informazioni sullo stato dell'hard disk del computer in uso e di ogni altro file system montato (pen drive, hard disk esterni e qualsiasi altra periferica esterna montata). Il comando df può essere eseguito sia senza alcun dispositivo target che seguito dal percorso di determinati file system: nel primo caso mostra lo spazio libero su ogni file system montato, nel secondo invece si limita a quelli selezionati manualmente; anche in questo caso è consigliato il parametro "-h" (`df -h`), mentre per conoscere lo spazio occupato da una cartella si usa il comando `du -sh nomecartella`.
 
 
 ## Configurazione di rete
 
-Esistono diversi tool per configurare il demone di rete: editare i singoli file di configurazione, usare comandi shell come **ifconfig**, usare gli strumenti con interfaccia grafica oppure l'uso di WebMin: GNU Linux e Debian mettono a disposizione moltissimi comandi per la gestione della rete, in particolare si può fare qualsiasi cosa anche senza ambiente grafico o Desktop, ovviamente bisogna ben sapere cosa fare e quindi conoscere tutte le teorie sulla rete, i protocolli (IP/TCP) e le impostazioni di sicurezza. In questo documento elenco solo alcuni comandi base che possono essere utili a tutti gli usi, i principali file di configurazione del demone di rete sono:
+Esistono diversi tool per configurare il demone di rete: editare i singoli file di configurazione, usare comandi shell come **ip** e **nmcli**, usare gli strumenti con interfaccia grafica oppure l'uso di WebMin. Nei sistemi Debian con desktop la rete è gestita dal demone **NetworkManager**, che si configura dalle impostazioni del desktop oppure da riga di comando con i comandi `nmcli` e `nmtui` (quest'ultimo con una semplice interfaccia testuale a menù), mentre nei server senza desktop la configurazione si trova nel file `/etc/network/interfaces` gestito dal demone networking; GNU Linux e Debian mettono a disposizione moltissimi comandi per la gestione della rete, in particolare si può fare qualsiasi cosa anche senza ambiente grafico o Desktop, ovviamente bisogna ben sapere cosa fare e quindi conoscere tutte le teorie sulla rete, i protocolli (IP/TCP) e le impostazioni di sicurezza. In questo documento elenco solo alcuni comandi base che possono essere utili a tutti gli usi, i principali file di configurazione del demone di rete sono:
  
-- ```/etc/hosts``` contiene il mapping fra indirizzi e hostname ed alias. Segue un esempio
+- ```/etc/hosts``` contiene il mapping fra indirizzi e hostname ed alias
 - ```/etc/services``` contiene il mapping tra i numeri di porta e i nomi dei servizi
+- ```/etc/resolv.conf``` contiene gli indirizzi dei server DNS usati dal sistema (normalmente generato automaticamente da NetworkManager)
 
-Mentre i principali comandi comandi lanciabili della shell sono:
+Mentre i principali comandi lanciabili della shell sono (i vecchi comandi `ifconfig` e `route` del pacchetto net-tools non sono più installati di default e sono stati sostituiti dal comando `ip`):
 
 - ```ip addr``` visualizza tutte le interfacce di rete attive e le relative impostazioni
-- ```ifconfig eth2 192.168.0.56 netmask 255.255.255.0``` configura l'interfaccia di rete eth2 con indirizzo ip indicato
-- ```route -n``` visualizza informazioni di routing evitando di risolvere gli ip
-- ```route add -net 0.0.0.0/0 gw 192.168.0.1``` imposta 192.168.0.1 come default gateway
-- ```/etc/init.d/network start``` script di avvio del demone networking
+- ```ip addr add 192.168.0.56/24 dev eth2``` configura l'interfaccia di rete eth2 con indirizzo ip indicato (vecchio comando: `ifconfig eth2 192.168.0.56 netmask 255.255.255.0`)
+- ```ip route``` visualizza informazioni di routing (vecchio comando: `route -n`)
+- ```ip route add default via 192.168.0.1``` imposta 192.168.0.1 come default gateway (vecchio comando: `route add -net 0.0.0.0/0 gw 192.168.0.1`)
+- ```nmcli device status``` visualizza lo stato di tutte le schede di rete gestite da NetworkManager
+- ```nmcli device wifi list``` visualizza le reti wifi disponibili
+- ```hostnamectl``` visualizza e modifica il nome del computer
+- ```systemctl restart networking``` riavvia il demone di rete (nei sistemi desktop la rete è gestita da NetworkManager e si riavvia con `systemctl restart NetworkManager`)
 
-per il firewall viene usato il demone **IPTables**: si tratta di uno dei migliori firewall attualmente disponibili non solo per ambienti GNU Linux, interamente configurabile tramite riga di comando, l’elenco delle policy presenti è disponibile tramite:
+da notare che le configurazioni eseguite con il comando `ip` sono temporanee e vengono perse al riavvio, per renderle permanenti bisogna usare NetworkManager oppure il file `/etc/network/interfaces`.
+
+Per il firewall il kernel Linux mette a disposizione il sistema **nftables**, successore dello storico **IPTables**: in Debian 13 il comando `iptables` è ancora disponibile ma in realtà converte le regole nel formato di nftables. Per la gestione quotidiana è consigliato il programma **ufw** (Uncomplicated Firewall), già usato in altre sezioni di questo documento, che permette di gestire le regole con comandi molto semplici:
+```
+# apt install ufw
+# ufw allow ssh
+# ufw enable
+# ufw status verbose
+```
+da notare che bisogna autorizzare l'accesso ssh prima di attivare il firewall su un server remoto, altrimenti si rischia di non potersi più collegare. Per chi conosce IPTables, l’elenco delle policy presenti è disponibile tramite:
 ```
 # iptables -L
 ```
@@ -2837,9 +3108,9 @@ dove PROTOCOLLO è il tipo di protocollo da abilitare (udp oppure tcp). Volendo,
 ```
 # iptables -A INPUT -p [PROTOCOLLO] --dport [PORTA] -s 192.168.1.0/24 -j ACCEPT
 ```
-in questo modo verrà abilitato il traffico proveniente dagli IP del tipo 192.168.1.X sulla porta selezionata mentre per abilitare un solo IP è necessario inserirlo per intero (al posto dello zero). Per monitorare una eventuale rete wireless c'è a disposizione il comando wavemon che mostra la banda, la qualità del segnale, statistiche e le informazioni base, programma molto utile se si deve monitorare la rete senza fili da riga di mando. Non i dilungo molto in questi discorsi visto che non è il mio campo e conviene sempre avere sottomano WebMin o i tool grafici dei vari desktop che risultano sempre più comodi, come firestarter per la configurazione del firewall. Può inoltre capitare di dover impostare un limite all'uso della rete, cioè impostare che un sistema utilizzi al massimo un valore costante di banda in download o upload, per questo si può usare il comando **wondershaper** installabile dal gestore dei pacchetti e poi da riga di comando basta lanciare il comando
+in questo modo verrà abilitato il traffico proveniente dagli IP del tipo 192.168.1.X sulla porta selezionata mentre per abilitare un solo IP è necessario inserirlo per intero (al posto dello zero); da notare che le regole inserite con il comando iptables vengono perse al riavvio, a meno di installare il pacchetto `iptables-persistent`. Per monitorare una eventuale rete wireless c'è a disposizione il comando wavemon che mostra la banda, la qualità del segnale, statistiche e le informazioni base, programma molto utile se si deve monitorare la rete senza fili da riga di comando. Non mi dilungo molto in questi discorsi visto che non è il mio campo e conviene sempre avere sottomano WebMin o i tool grafici dei vari desktop che risultano sempre più comodi, come **gufw** (l'interfaccia grafica di ufw) per la configurazione del firewall, che ha sostituito lo storico firestarter non più disponibile. Può inoltre capitare di dover impostare un limite all'uso della rete, cioè impostare che un sistema utilizzi al massimo un valore costante di banda in download o upload, per questo si può usare il comando **wondershaper** installabile dal gestore dei pacchetti e poi da riga di comando basta lanciare il comando
 ```bash
-$ wondershaper -a nomeInterfaccia -d limiteDowlonad -u limiteUpload
+$ wondershaper -a nomeInterfaccia -d limiteDownload -u limiteUpload
 ```
 per esempio:
 ```bash
@@ -2859,33 +3130,44 @@ Qualsiasi uso si faccia di un sistema informatico è sempre importante disporre 
 - **dump**: lo storico programma per eseguire backup e dump dei dischi
 - **xfsdump**: programma per eseguire backup e dump dei dischi
 
+Tra gli strumenti più moderni e consigliati, tutti disponibili nei repository ufficiali, ci sono:
+- **rsync**: il comando classico per copiare e sincronizzare cartelle, anche verso un altro computer via ssh, copiando solo i file modificati; per esempio `rsync -av --delete ~/Documenti/ /mnt/Backup/Documenti/` crea una copia identica della cartella (l'opzione `--delete` cancella dalla destinazione i file eliminati dalla sorgente)
+- **restic** e **borgbackup**: programmi di backup da riga di comando che salvano più versioni dei file nel tempo occupando poco spazio (grazie alla deduplicazione) e cifrando i dati, adatti anche per salvare i backup su dischi esterni, server remoti o servizi cloud
+- **Déjà Dup**: programma grafico di backup del desktop GNOME (chiamato "Backup" nei menù), semplice da usare, che salva periodicamente la cartella home su un disco esterno o in cloud
+- **Timeshift**: programma che crea delle istantanee (snapshot) dei file di sistema, escludendo i dati degli utenti, e permette di riportare il sistema allo stato precedente in caso di problemi dopo un aggiornamento o una configurazione errata
+
 E' possibile anche costruire un mini script personalizzato, scritto in linguaggio sh, per la copia di backup dei file base, questo script più essere utile per salvare solamente le configurazioni e non tutto il sistema. Per prima cosa per un backup delle configurazione bisogna salvare i file di sistema che possono essere modificati come visto nei precedenti capitoli e poi si elencano alcune dei principali componenti che è possibile salvare in un backup:
 
-- La configurazione del browser Iceweasel se usato (come segnalibri, cronologia, password e cookies) nella cartella /home/nomeutente/.mozilla/firefox/
-- La posta di Thunderbird (ex Icedove) se usata: tutte le mail e tutte le impostazioni nella cartella /home/nomeutente/.mozilla-thunderbird/
+- La configurazione del browser Firefox se usato (come segnalibri, cronologia, password e cookies) nella cartella /home/nomeutente/.mozilla/firefox/
+- La posta di Thunderbird se usato: tutte le mail e tutte le impostazioni nella cartella /home/nomeutente/.thunderbird/ (nelle versioni molto vecchie la cartella si chiamava .mozilla-thunderbird)
 - La cartella di Chrome se usato, se il sistema di sincronizzazione con google-drive è attivo questa cartella può non essere compresa in un eventuale backup, nella cartella /home/nomeutente/.config/google-chrome
 - Tutta la cartella home di ogni utente se ci sono dati interessanti
 - Se si usa il MySQL/MariaDB come demone per lo sviluppo non bisogna dimenticarsi di comprendere nel
 proprio backup anche i database usati, l'esportazione dei dati viene eseguita con il comando:
 ```
-$ mysqldump --database nomedatabase > nomefile.sql -u root -p password
+$ mysqldump -u root -p --databases nomedatabase > nomefile.sql
 ```
 (dove poi bisogna inserire la password di root o dell'utente indicato), viene eseguito in salvataggio nel file sql di tutto il db compresa la struttura e gli indici. Per eseguire il ripristino si può usare il comando da riga di comando oppure si può usare più comodamente un tool per l'importazione dello script di backup.
 
-Il kernel mette a disposizione anche il comando **dd** che è possibile usare per copiare una intera partizione che poi conviene comprimere per evitare di occupare troppo spazio con il bakcup:
+Il kernel mette a disposizione anche il comando **dd** che è possibile usare per copiare una intera partizione che poi conviene comprimere per evitare di occupare troppo spazio con il backup:
 ```
-dd if=/dev/partizione bs=32M | gzip -c > /mnt/Dati/FileBackukp.dd.gz
+dd if=/dev/partizione bs=32M | gzip -c > /mnt/Dati/FileBackup.dd.gz
 ```
 
 Il comando **dd** può essere utilizzato anche per preparare DVD o chiavette USB live, partendo da una immagine in formato iso è possibile trasferire l'immagine in un dispositivo con il comando 
 ```bash
-$ dd if=/mnt/Virtuali/debian-live-12.10.0-amd64-gnome.iso of=/dev/sdc bs=4M status=progress conv=fsync
+# dd if=/mnt/Virtuali/debian-live-13.2.0-amd64-gnome.iso of=/dev/sdc bs=4M status=progress conv=fsync
 ```
 - ⚠️🔶 $\textcolor{orange}{\textsf{Nota importante}}$: Il comando `dd` sovrascrive tutto il contenuto di un dispositivo senza chiedere conferma, prestare attenzione quando si lancia questo comando per evitare di cancellare dati 🔶⚠️
 
 
 ## Gestione delle macchine virtuali
-Per GNU Linux esistono diversi sistemi di virtualizzazione, lo storico sistema nativo è chiamato **Qemu** poi evoluto nel progetto **KVM** la cui interfaccia utente è la **Virsh** ed esistono moltissime guide, si rimanda alla documentazione ufficiale per maggiori dettagli, link da inserire tuttavia la configurazione e creazione con Qemu è considerata obsoleta in quanto nelle ultime versioni di Debian non si usa praticamente mai questo tipo di configurazione.
+Per GNU Linux esistono diversi sistemi di virtualizzazione, il sistema nativo è composto da **KVM**, il modulo del Kernel Linux che sfrutta le funzionalità di virtualizzazione del processore, e da **Qemu**, il programma che emula l'hardware delle macchine virtuali; le macchine virtuali vengono gestite dal demone **libvirt**, con il comando da riga di comando **virsh** oppure con il programma grafico **virt-manager** (Virtual Machine Manager), che permette di creare e gestire le macchine virtuali con pochi click. Si tratta della soluzione di virtualizzazione più integrata e performante su Debian, completamente libera e disponibile nei repository ufficiali, installabile con i comandi:
+```
+# apt install virt-manager qemu-system-x86 libvirt-daemon-system
+# usermod -aG libvirt nomeutente
+```
+dove il secondo comando permette all'utente di gestire le macchine virtuali senza i permessi di root (dopo un nuovo login). Per chi cerca una soluzione ancora più semplice, nel desktop GNOME è disponibile il programma **GNOME Boxes** (pacchetto `gnome-boxes`), che usa la stessa tecnologia KVM con un'interfaccia essenziale. Per tutti i dettagli si rimanda alla [documentazione ufficiale](https://wiki.debian.org/KVM).
 
 Per quanto riguarda il programma **VMware** è possibile scaricarlo dal sito ufficiale, il file messo a disposizione è nel formato bundle, come già visto più volte l'estensione è solo una descrizione, infatti questo è uno script auto-installante, prima però di lanciare l'installazione bisogna verificare l'installazione di alcuni pacchetti:
 ```
@@ -2897,6 +3179,7 @@ e poi procedere con l'installazione vera e propria con i comandi
 # ./VMware-Player*.bundle
 ```
 questo processo installa il programma e crea la voce di menù nel desktop, il programma poi verifica le dipendenze necessarie e visualizza un messaggio di errore all'avvio che indica i pacchetti mancanti (per esempio il pacchetto linux-headers alla versione richiesta da VmWare).
+- nota informativa: i pacchetti `gcc-6` indicati nel comando si riferiscono a vecchie versioni di Debian e non sono più disponibili, oggi bastano i pacchetti `build-essential` e `linux-headers-amd64`; inoltre dal 2024 VMware Player non esiste più ed è stato sostituito da **VMware Workstation Pro**, che è diventato gratuito per uso personale e si scarica dal sito di Broadcom (l'attuale proprietario di VMware) dopo la registrazione di un account.
 
 Per quanto riguarda il programma **VirtualBox** non esiste un repository aggiornato per Debian ma solo per la versione per Debian 10 considerata obsoleta. Il programma comunque può essere scaricato dal sito del programma dalla versione per tutte le distribuzioni GNU Linux ed installata facilmente con pochi comandi:
 ```
@@ -2937,24 +3220,47 @@ Tuttavia se si vuole schedulare una finestra creata con zenity con Crontab (o vi
 ```
 DISPLAY=:0.0 zenity --question --title="Title" --text="What to do?"
 ```
-per procedere con la schedulazione ripetitiva si può consiguare con la sintassi
+per procedere con la schedulazione ripetitiva si può configurare con la sintassi
 ```
 killall zenity; DISPLAY=:0 zenity --question --width=500 --title="Andare a letto" --text="Non ignorare questo messaggio"
 ```
-Bisogna sempre tenere conto che cron esegue gli script al momento indicato è necessario eseguire l'istruzione
+Bisogna sempre tenere conto che cron esegue i comandi fuori dalla sessione grafica dell'utente: il comando non sa su quale schermo disegnare la finestra e non ha i permessi per accedere al desktop, per questo è necessario indicare la variabile `DISPLAY`. Questo metodo funziona nelle sessioni grafiche X11, mentre nelle sessioni Wayland (la modalità predefinita in Debian 13) spesso la finestra non compare comunque. In passato si risolveva il problema con il comando `xhost +local:`, che però è sconsigliato perché permette a qualsiasi programma del computer di leggere e controllare lo schermo e la tastiera dell'utente e non funziona con Wayland.
+
+La soluzione consigliata è usare un **timer utente** di systemd al posto di cron: i timer utente vengono eseguiti dentro la sessione dell'utente, quindi conoscono già lo schermo e i permessi del desktop e le finestre compaiono senza configurazioni aggiuntive. Per esempio per visualizzare il messaggio ogni giorno alle 23:00 bisogna creare il file `~/.config/systemd/user/promemoria.service` con il comando da eseguire:
 ```
-xhost +local: > /dev/null
+[Unit]
+Description=Promemoria serale
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/zenity --question --width=500 --title="Andare a letto" --text="Non ignorare questo messaggio"
 ```
-all'avvio di ogni sistema quindi conviene inserirlo nel `rc.local` come descritto nella prossima sezione.
+e il file `~/.config/systemd/user/promemoria.timer` con l'orario di esecuzione (la sintassi di `OnCalendar` indica anno-mese-giorno e ora, l'asterisco indica qualsiasi valore):
+```
+[Unit]
+Description=Promemoria serale ogni giorno alle 23
+
+[Timer]
+OnCalendar=*-*-* 23:00:00
+
+[Install]
+WantedBy=timers.target
+```
+e poi attivare il timer con i comandi, eseguiti come utente normale e non come root:
+```bash
+$ systemctl --user daemon-reload
+$ systemctl --user enable --now promemoria.timer
+$ systemctl --user list-timers
+```
+l'ultimo comando mostra l'elenco dei timer attivi con la data della prossima esecuzione.
 
 
 ## Creazione di un demone
 Per avviare un demone personalizzato all'avvio del tuo sistema Debian è possibile creare un demone manualmente, questo esempio va a rimpiazzare il `rc.local` rimosso dalle ultime versioni di Debian, in poche parole questo demone esegue uno script e poi si ferma.
 I passi da eseguire sono:
-- Creare il file `/etc/rc.local` con dentro i comandi da eseguire
+- Creare il file `/etc/rc.local` con dentro i comandi da eseguire, in questo esempio vengono puliti la cache e i file temporanei dell'utente indicato (sostituire `nomeutente` con il proprio nome utente)
   ```
   #!/bin/bash
-  xhost +local: > /dev/null
   dmesg -n 1
   modprobe -r kvm-intel
   apt-get clean
@@ -2968,18 +3274,19 @@ I passi da eseguire sono:
   docker rm  $(docker ps -q -a)
   docker rmi $(docker images -q)
 
-  rm -fr /home/alnao/.local/share/Trash/files/*
-  rm -r  /home/alnao/.cache/google-chrome/Default/Cache/* 
-  rm -r  /home/alnao/.config/google-chrome/Default/Service Worker/CacheStorage/* 
-  rm -r  /home/alnao/.minikube/cache/*
-  rm -r  /home/alnao/.cache/google-chrome/*
+  rm -fr ~nomeutente/.local/share/Trash/files/*
+  rm -r  ~nomeutente/.cache/google-chrome/Default/Cache/*
+  rm -r  ~nomeutente/".config/google-chrome/Default/Service Worker/CacheStorage/"*
+  rm -r  ~nomeutente/.minikube/cache/*
+  rm -r  ~nomeutente/.cache/google-chrome/*
 
-  apt-get clean
-
-  echo "$(date '+%Y-%m-%d %H:%M:%S') - Avvio completato" >> /tmp/start.log
-  chmod 777 /tmp/start.log
+  echo "$(date '+%Y-%m-%d %H:%M:%S') - Avvio completato"
   exit 0
   ```
+  - da notare che lo script viene eseguito dall'utente root, quindi il simbolo `~` da solo indicherebbe la cartella `/root` e non la home dell'utente: per questo motivo si usa la sintassi `~nomeutente` che indica la cartella home dell'utente specificato
+  - il messaggio finale scritto con `echo` viene salvato nel journal di sistema grazie all'opzione `StandardOutput=journal` del servizio e si può leggere con il comando `journalctl -u rc-local.service`, senza bisogno di scrivere un file di log con permessi aperti a tutti
+  - il comando `modprobe -r kvm-intel` disattiva il modulo di virtualizzazione KVM ed è utile solo se si usa VirtualBox, che non può funzionare con KVM attivo (sui processori AMD il modulo si chiama `kvm-amd`)
+  - ⚠️🔶 $\textcolor{orange}{\textsf{Nota importante}}$: i comandi `docker image prune -a`, `docker rm $(docker ps -q -a)` e `docker rmi $(docker images -q)` cancellano ad ogni avvio **tutti** i container e **tutte** le immagini Docker presenti nel sistema, compresi quelli usati per lo sviluppo e i container di database con i relativi dati se non salvati in un volume, quindi vanno inseriti solo se si vuole davvero ripartire ogni volta da un Docker vuoto; allo stesso modo `docker volume prune` cancella i volumi non utilizzati e i relativi dati 🔶⚠️
 - Rendere eseguibile questo script 
   ```
   # chmod +x /etc/rc.local
@@ -2992,24 +3299,23 @@ I passi da eseguire sono:
   After=network.target
 
   [Service]
-  Type=forking
+  Type=oneshot
   ExecStart=/etc/rc.local start
   TimeoutSec=0
   StandardOutput=journal
   RemainAfterExit=yes
-  SysVStartPriority=99
 
   [Install]
   WantedBy=multi-user.target
   ```
 - Installazione del servizio
   ```
-  systemctl daemon-reload
-	systemctl enable rc-local. service
-	systemctl start rc-local.service
-	systemctl status rc-local.service
+  # systemctl daemon-reload
+  # systemctl enable rc-local.service
+  # systemctl start rc-local.service
+  # systemctl status rc-local.service
   ```
-Da notare che questo servizio termina dopo aver eseguiro le istruzioni indicate e non rimane in ascolto di nulla
+Da notare che questo servizio termina dopo aver eseguito le istruzioni indicate e non rimane in ascolto di nulla
 
 Questo si deve intendere come esempio, *chiamarlo servizio/demone è forse un po' troppo*
 
@@ -3028,34 +3334,41 @@ Il parametro `bs=4M` velocizza la scrittura, mentre `oflag=sync` garantisce che 
 
 Installare **Ventoy** significa preparare la chiavetta una volta sola: scaricare l'archivio dal sito ufficiale [ventoy.net](https://www.ventoy.net) oppure con il comando :
 ```bash
-wget https://github.com/ventoy/Ventoy/releases/download/v1.0.99/ventoy-1.0.99-linux.tar.gz
-tar -xzf ventoy-1.0.99-linux.tar.gz
-cd ventoy-1.0.99
+$ wget https://github.com/ventoy/Ventoy/releases/download/v1.0.99/ventoy-1.0.99-linux.tar.gz
+$ tar -xzf ventoy-1.0.99-linux.tar.gz
+$ cd ventoy-1.0.99
 ```
+- nota: il numero di versione indicato nei comandi (`1.0.99`) è fisso, conviene sempre verificare l'ultima versione disponibile nella [pagina dei rilasci](https://github.com/ventoy/Ventoy/releases) e sostituire il numero nei comandi.
+
 Per installare ventoy su una chiavetta USB eseguire il comando:
 ```bash
-sudo ./Ventoy2Disk.sh -i /dev/sdX
+# ./Ventoy2Disk.sh -i /dev/sdX
 ```
-dove X è il numero del dispositivo da utilizzare.
+dove X è la lettera del dispositivo da utilizzare (per esempio `/dev/sdb`), da verificare con il comando `lsblk`.
 
-Dopo l'installazione, Ventoy crea una partizione dati (exFAT) chiamata **Ventoy**. E' possibile aggiungere il parametro ` -r 28528 ` per indicare la dimensione in blocchi della partizione, lasciando il resto della memoria disponibile libera. Nella partizione è possibile copiare i file `.iso` come normali file:
+Dopo l'installazione, Ventoy crea una partizione dati (exFAT) chiamata **Ventoy**. E' possibile aggiungere il parametro ` -r 28528 ` per riservare alla fine della chiavetta uno spazio (indicato in MB) che non viene usato da Ventoy, lasciando quella parte della memoria disponibile libera per creare altre partizioni. Nella partizione è possibile copiare i file `.iso` come normali file, la partizione viene montata automaticamente dal desktop nella cartella `/media/nomeutente/Ventoy`:
 
 ```bash
-cp ~/Scaricati/debian-12.9.0-amd64-netinst.iso /media/Ventoy/
+$ cp ~/Scaricati/debian-13.2.0-amd64-netinst.iso /media/$USER/Ventoy/
 ```
-All'avvio Ventoy mostra automaticamente un menu con tutte le ISO presenti, infatti questo sistema permette di avere più immagini nel dispositivo e sono supportati sutti i sistemi:sia BIOS legacy che UEFI. Per aggiungere o rimuovere immagini non è necessario riformattare: basta copiare o cancellare i file dalla partizione.
+All'avvio Ventoy mostra automaticamente un menu con tutte le ISO presenti, infatti questo sistema permette di avere più immagini nel dispositivo e sono supportati tutti i sistemi: sia BIOS legacy che UEFI. Per aggiungere o rimuovere immagini non è necessario riformattare: basta copiare o cancellare i file dalla partizione.
 
 
 Note importanti:
 - Per avviare una ISO live, accedere al menu di boot del BIOS/UEFI (solitamente premendo F12, F2 o ESC all'avvio) e selezionare la chiavetta USB come dispositivo di avvio.
-- ⚠️🔶 $\textcolor{orange}{\textsf{Nota importante}}$: I comando `dd` e `Ventoy2Disk` cancellano tutto il contenuto di un dispositivo, prestare attenzione quando si lanciano questi comandi per evitare di cancellare dati 🔶⚠️
+- ⚠️🔶 $\textcolor{orange}{\textsf{Nota importante}}$: I comandi `dd` e `Ventoy2Disk` cancellano tutto il contenuto di un dispositivo, prestare attenzione quando si lanciano questi comandi per evitare di cancellare dati 🔶⚠️
 
 
 ## Come recuperare una chiavetta USB corrotta
 
 Tra i software open source più potenti per far fronte a perdita accidentale di dati o la corruzione della tabella delle partizioni di una chiavetta USB spicca **TestDisk**: uno strumento a riga di comando estremamente efficace. 
 
-Dopo aver installato e avviato il programma con i privilegi di amministrazione tramite il comando, occorre selezionare il supporto di memoria danneggiato dalla lista. Il software analizza la struttura del disco e identifica automaticamente la tipologia di partizione, permettendo di accedere al menu delle funzioni avanzate.
+Dopo aver installato e avviato il programma con i privilegi di amministrazione tramite i comandi
+```
+# apt install testdisk
+# testdisk
+```
+occorre selezionare il supporto di memoria danneggiato dalla lista. Il software analizza la struttura del disco e identifica automaticamente la tipologia di partizione, permettendo di accedere al menu delle funzioni avanzate.
 
 Selezionando l'opzione `Advanced` e successivamente il comando `List`, TestDisk è in grado di mostrare l'elenco completo di file e cartelle ancora presenti sul supporto. 
 - Per salvare i propri dati non è necessario riparare la partizione guasta: la combinazione di tasti vincente risiede infatti nell'uso diretto di a e C. 
@@ -3063,6 +3376,8 @@ Selezionando l'opzione `Advanced` e successivamente il comando `List`, TestDisk 
 - Subito dopo, la combinazione fondamentale Shift + c (ossia la lettera C maiuscola) attiva la modalità di copia verso una nuova destinazione.
 - A questo punto è sufficiente navigare nelle cartelle del proprio computer per scegliere dove posizionare i file salvati e premere nuovamente C per confermare.
 Con questa semplice procedura, TestDisk si conferma una risorsa indispensabile per mettere al sicuro i propri documenti anche dai dispositivi apparentemente illeggibili.
+
+Se invece la struttura del filesystem è troppo danneggiata e TestDisk non riesce a mostrare l'elenco dei file, nello stesso pacchetto è disponibile il programma **PhotoRec**, avviabile con il comando `photorec`: invece di leggere la tabella dei file, analizza direttamente il contenuto della memoria alla ricerca di file riconoscibili (foto, video, documenti, archivi) e li salva in una cartella a scelta; i file recuperati perdono il nome originale e la struttura delle cartelle, ma è spesso l'unico modo per recuperare i dati da una chiavetta o una scheda di memoria formattata per errore. È importante salvare i file recuperati su un disco diverso da quello che si sta analizzando, per non sovrascrivere i dati ancora da recuperare.
 
 
 
