@@ -66,6 +66,9 @@ In questa pagina sono elencati tutti gli articoli riguardo a **GNU Linux Debian*
     - [Portainer](#Portainer)
   - [Cloud](#Cloud)
       - [AWS](#AWS)
+        - [Gestione EC2 con Debian](#Gestione-EC2-con-Debian)
+        - [Creazione di un proxy con Ec2](#Creazione-di-un-proxy-con-Ec2)
+        - [Montare un bucket S3 con Mountpoint](#Montare-un-bucket-S3-con-Mountpoint)
       - [Azure](#Azure)
       - [Terraform](#Terraform)
       - [Cloudflare WARP](#Cloudflare-WARP)
@@ -2431,31 +2434,56 @@ $ sls
 
 
 #### Gestione EC2 con Debian
+Il ciclo di vita di una istanza EC2 con Debian si compone di quattro fasi: la scelta dell'immagine e la creazione dell'istanza, il collegamento, la configurazione e infine lo spegnimento o l'eliminazione; tutte le fasi possono essere eseguite con la AWS-CLI.
 
-Il cloud AWS mette a disposizione molte immagini **AMI** con il sistema operativo Debian 13, la lista può essere recuperata in molti siti ufficiali oppure lanciando il comando AWS-CLI:
+
+Il cloud AWS mette a disposizione le immagini **AMI** ufficiali di Debian 13, pubblicate direttamente dal progetto Debian con l'account AWS `136693071363`, sia per i processori Intel/AMD (`amd64`) sia per i processori ARM Graviton (`arm64`). L'elenco delle ultime immagini e l'identificativo della più recente si recuperano con i comandi:
 ```bash
-$ aws ec2 describe-images --owners aws-marketplace --filters "Name=name,Values=*debian-13*" --query 'Images[*].[ImageId,Name,CreationDate]' --output table
-$ aws ec2 describe-images --owners aws-marketplace --filters "Name=name,Values=*lamp*debian-13*" --query 'Images[*].[ImageId,Name,CreationDate]' --output table
-$ aws ec2 describe-images --owners aws-marketplace --filters "Name=name,Values=*node*debian-13*" --query 'Images[*].[ImageId,Name,CreationDate]' --output table
+$ aws ec2 describe-images --owners 136693071363 --filters "Name=name,Values=debian-13-amd64-*" --query 'sort_by(Images,&CreationDate)[-5:].[ImageId,Name,CreationDate]' --output table
+$ aws ec2 describe-images --owners 136693071363 --filters "Name=name,Values=debian-13-amd64-*" --query 'sort_by(Images,&CreationDate)[-1].ImageId' --output text
+$ aws ssm get-parameter --name /aws/service/debian/release/13/latest/amd64 --query Parameter.Value --output text
 ```
+il secondo e il terzo comando restituiscono lo stesso identificativo: il terzo legge un parametro pubblico mantenuto da AWS che punta sempre all'ultima versione, comodo da usare negli script. Per le immagini ARM basta sostituire `amd64` con `arm64`; da notare che gli identificativi delle AMI cambiano da una region all'altra. Nel marketplace di AWS (`--owners aws-marketplace`) sono disponibili anche immagini di terze parti con software già installato (per esempio server LAMP), che possono prevedere un costo orario aggiuntivo rispetto all'istanza: prima di usarle conviene verificarne il prezzo nella pagina del marketplace.
 
 
-Per avviare una istanza con una specifica AMI si può usare il comando:
+Per creare una istanza si usa il comando `run-instances`: il parametro `--tag-specifications` assegna un nome all'istanza, utile per ritrovarla nella console e negli script, mentre il parametro `--user-data` indica uno script che il servizio cloud-init, presente nelle AMI Debian, esegue con i permessi di amministratore al primo avvio, così da installare i pacchetti senza doversi collegare. Un esempio di script `init.sh` è:
 ```bash
-$ aws ec2 run-instances --image-id ami-XXXXXXXXXXXXXXXXX --instance-type t3.micro --key-name your-key-pair --security-group-ids sg-XXXXXXXXXXXXXXXXX --subnet-id subnet-XXXXXXXXXXXXXXXXX --count 1
-# Creare un volume e aggiungerlo all'istanza
-$ aws ec2 create-volume --volume-type gp3 --size 20 --availability-zone us-east-1a
-$ aws ec2 attach-volume --volume-id vol-XXXXXXXXXXXXXXXXX --instance-id i-XXXXXXXXXXXXXXXXX --device /dev/sdf
-# Creare una AMI a partire da una istanza
-$ aws ec2 create-image --instance-id i-XXXXXXXXXXXXXXXXX --name "My-Debian-AMI" --description "AMI personalizzata basata su Debian"
-# Descrivere una istanza
-$ aws ec2 describe-instance-status --instance-ids i-XXXXXXXXXXXXXXXXX
-# Leggere i valori di una metrica Cloudwatch (la CPU media dell'ultima ora) per il monitoraggio della istanza
-$ aws cloudwatch get-metric-statistics --namespace AWS/EC2 --metric-name CPUUtilization --dimensions Name=InstanceId,Value=i-XXXXXXXXXXXXXXXXX --start-time $(date -u +"%Y-%m-%dT%H:%M:%SZ" --date "1 hour ago") --end-time $(date -u +"%Y-%m-%dT%H:%M:%SZ") --period 300 --statistics Average
+#!/bin/bash
+apt-get update
+apt-get upgrade -y
+apt-get install -y apache2 mariadb-server php
 ```
+e i comandi per creare l'istanza, attendere che sia avviata e recuperarne l'indirizzo IP pubblico sono:
+```bash
+$ INSTANCE_ID=$(aws ec2 run-instances --image-id ami-XXXXXXXXXXXXXXXXX --instance-type t3.micro --key-name your-key-pair --security-group-ids sg-XXXXXXXXXXXXXXXXX --subnet-id subnet-XXXXXXXXXXXXXXXXX --count 1 --tag-specifications 'ResourceType=instance,Tags=[{Key=Name,Value=debian-prova}]' --user-data file://init.sh --query 'Instances[0].InstanceId' --output text)
+$ aws ec2 wait instance-running --instance-ids $INSTANCE_ID
+$ aws ec2 describe-instances --instance-ids $INSTANCE_ID --query 'Reservations[0].Instances[0].PublicIpAddress' --output text
+```
+il risultato dello script di avvio si può controllare sull'istanza nel file `/var/log/cloud-init-output.log`. Se in un secondo momento non si ha più a disposizione la variabile `INSTANCE_ID`, l'istanza si ritrova grazie al nome assegnato con il tag, escludendo le istanze già eliminate:
+```bash
+$ aws ec2 describe-instances --filters "Name=tag:Name,Values=debian-prova" "Name=instance-state-name,Values=pending,running,stopping,stopped" --query 'Reservations[].Instances[].[InstanceId,State.Name,InstanceType,PublicIpAddress]' --output table
+```
+Per quanto riguarda i costi, il tipo `t3.micro` usa processori Intel mentre il tipo `t4g.micro` usa processori ARM Graviton con la stessa memoria (1 GiB) ma costa meno, a patto di usare una AMI `arm64`. Da febbraio 2024 anche l'indirizzo IPv4 pubblico assegnato all'istanza è a pagamento (circa 0,005 dollari all'ora) per tutto il tempo in cui l'istanza è accesa.
 
 
-Una volta avviata una istanza è possibile collegarsi e configurarla, qui riportati alcuni dei principali comandi:
+Per potersi collegare ovviamente bisogna ricordarsi di aprire la porta SSH 22 nel security group dell'istanza, i comandi possibili sono:
+- permettere accesso SSH solo dall'IP pubblico del proprio computer (scelta consigliata)
+  ```bash
+  $ aws ec2 authorize-security-group-ingress --group-id sg-XXXXXXXXXXXXXXXXX --protocol tcp --port 22 --cidr $(curl -s https://checkip.amazonaws.com)/32
+  ```
+- permettere accesso SSH da un range di IP pubblici (per esempio la rete di un ufficio)
+  ```bash
+  $ aws ec2 authorize-security-group-ingress --group-id sg-XXXXXXXXXXXXXXXXX --protocol tcp --port 22 --cidr 203.0.113.0/24
+  ```
+- permettere accesso SSH da qualsiasi IP (sconsigliato)
+  ```bash
+  $ aws ec2 authorize-security-group-ingress --group-id sg-XXXXXXXXXXXXXXXXX --protocol tcp --port 22 --cidr 0.0.0.0/0
+  ```
+
+da notare che nel security group bisogna indicare gli indirizzi IP pubblici con cui ci si collega a internet e non quelli della rete locale (come `192.168.x.x`); l'apertura a `0.0.0.0/0` espone la porta SSH a tutta la rete internet ed è da evitare, l'indirizzo pubblico del proprio computer si può recuperare con il comando `curl https://checkip.amazonaws.com`.
+
+
+Una volta aperta la porta è possibile collegarsi all'istanza e configurarla, qui riportati alcuni dei principali comandi (non necessari se i pacchetti sono già stati installati con lo script di avvio):
 ```bash
 $ ssh -i /path/to/your-key-pair.pem admin@your-instance-public-ip
 # apt update
@@ -2465,16 +2493,52 @@ $ ssh -i /path/to/your-key-pair.pem admin@your-instance-public-ip
 da notare che nelle AMI ufficiali di Debian l'utente per il collegamento si chiama `admin`, i comandi successivi vanno eseguiti con i permessi di amministratore sull'istanza remota.
 
 
-Per potersi collegare ovviamente bisogna ricordarsi di aprire la porta SSH 22
+Se lo spazio del disco principale non è sufficiente si può creare un volume EBS aggiuntivo e collegarlo all'istanza: il volume deve essere creato nella stessa zona (availability zone) dell'istanza, che si recupera dalla descrizione dell'istanza stessa:
 ```bash
-# Permettere accesso SSH solo dall'IP pubblico del proprio computer (scelta consigliata)
-$ aws ec2 authorize-security-group-ingress --group-id sg-XXXXXXXXXXXXXXXXX --protocol tcp --port 22 --cidr $(curl -s https://checkip.amazonaws.com)/32
-# Permettere accesso SSH da un range di IP pubblici (per esempio la rete di un ufficio)
-$ aws ec2 authorize-security-group-ingress --group-id sg-XXXXXXXXXXXXXXXXX --protocol tcp --port 22 --cidr 203.0.113.0/24
-# Permettere accesso SSH da qualsiasi IP (sconsigliato)
-$ aws ec2 authorize-security-group-ingress --group-id sg-XXXXXXXXXXXXXXXXX --protocol tcp --port 22 --cidr 0.0.0.0/0
+$ AZ=$(aws ec2 describe-instances --instance-ids $INSTANCE_ID --query 'Reservations[0].Instances[0].Placement.AvailabilityZone' --output text)
+$ VOLUME_ID=$(aws ec2 create-volume --volume-type gp3 --size 20 --availability-zone $AZ --tag-specifications 'ResourceType=volume,Tags=[{Key=Name,Value=debian-prova-dati}]' --query VolumeId --output text)
+$ aws ec2 wait volume-available --volume-ids $VOLUME_ID
+$ aws ec2 attach-volume --volume-id $VOLUME_ID --instance-id $INSTANCE_ID --device /dev/sdf
 ```
-da notare che nel security group bisogna indicare gli indirizzi IP pubblici con cui ci si collega a internet e non quelli della rete locale (come `192.168.x.x`); l'apertura a `0.0.0.0/0` espone la porta SSH a tutta la rete internet ed è da evitare, l'indirizzo pubblico del proprio computer si può recuperare con il comando `curl https://checkip.amazonaws.com`.
+Il volume collegato è vuoto e va formattato e montato sull'istanza. Nelle istanze di nuova generazione (come i tipi `t3` e `t4g`) i dischi sono di tipo NVMe e il volume collegato come `/dev/sdf` compare con un nome diverso, di solito `/dev/nvme1n1`, che va verificato con il comando `lsblk`. I comandi da eseguire sull'istanza sono:
+```bash
+$ lsblk
+# mkfs.ext4 /dev/nvme1n1
+# mkdir /mnt/dati
+# blkid /dev/nvme1n1
+# echo 'UUID=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx /mnt/dati ext4 defaults,nofail 0 2' >> /etc/fstab
+# mount -a
+$ df -h /mnt/dati
+```
+nel file `/etc/fstab` va indicato l'UUID restituito dal comando `blkid` e non il nome del dispositivo, che può cambiare ad ogni avvio; l'opzione `nofail` permette all'istanza di avviarsi anche se il volume è stato scollegato. Maggiori dettagli sul montaggio dei dischi sono disponibili nella sezione [Il mounting](#Il-mounting).
+
+
+Per controllare lo stato dell'istanza e monitorarne l'utilizzo si possono usare i comandi:
+```bash
+$ aws ec2 describe-instance-status --instance-ids $INSTANCE_ID
+$ aws ec2 wait instance-status-ok --instance-ids $INSTANCE_ID
+$ aws cloudwatch get-metric-statistics --namespace AWS/EC2 --metric-name CPUUtilization --dimensions Name=InstanceId,Value=$INSTANCE_ID --start-time $(date -u +"%Y-%m-%dT%H:%M:%SZ" --date "1 hour ago") --end-time $(date -u +"%Y-%m-%dT%H:%M:%SZ") --period 300 --statistics Average
+```
+il primo comando mostra lo stato dei controlli di salute dell'istanza, il secondo attende che tutti i controlli siano superati e il terzo legge la metrica CloudWatch della CPU media dell'ultima ora, a intervalli di 5 minuti.
+
+
+Quando l'istanza non serve è possibile spegnerla e riaccenderla in seguito con i comandi:
+```bash
+$ aws ec2 stop-instances --instance-ids $INSTANCE_ID
+$ aws ec2 wait instance-stopped --instance-ids $INSTANCE_ID
+$ aws ec2 start-instances --instance-ids $INSTANCE_ID
+```
+un'istanza spenta non ha costi di calcolo, ma i volumi EBS collegati continuano ad essere addebitati; inoltre ad ogni riaccensione l'indirizzo IP pubblico cambia, a meno di usare un indirizzo fisso (Elastic IP) che però è a pagamento anche quando l'istanza è spenta. Prima di eliminare una istanza configurata è possibile salvarne una copia come AMI personalizzata, da usare per creare nuove istanze già pronte:
+```bash
+$ aws ec2 create-image --instance-id $INSTANCE_ID --name "My-Debian-AMI" --description "AMI personalizzata basata su Debian"
+$ aws ec2 terminate-instances --instance-ids $INSTANCE_ID
+$ aws ec2 wait instance-terminated --instance-ids $INSTANCE_ID
+$ aws ec2 delete-volume --volume-id $VOLUME_ID
+```
+il comando `create-image` di default riavvia l'istanza per avere una copia coerente del disco, con il parametro `--no-reboot` il riavvio viene evitato ma la copia potrebbe non essere coerente; le AMI personalizzate sono salvate come snapshot dei volumi e hanno un costo, quando non servono più vanno rimosse con i comandi `aws ec2 deregister-image` e `aws ec2 delete-snapshot`. L'eliminazione dell'istanza cancella anche il suo disco principale, mentre i volumi aggiuntivi creati separatamente restano e vanno eliminati con il comando `delete-volume` per non continuare a pagarli.
+
+
+Script per automatizzare la creazione, l'avvio, lo spegnimento e l'eliminazione di una istanza sono disponibili nella cartella [scripts/aws_dev_server](./Scripts/aws_dev_server/), mentre un esempio di creazione di istanze EC2 e security group con un template CloudFormation è disponibile nel repository [AwsCloudFormationExamples](https://github.com/alnao/AwsCloudFormationExamples/tree/master/Esempio02istanzeEC2).
 
 
 
@@ -2501,6 +2565,74 @@ Script per creazione e gestione di istanze AWS-EC2 utili a questo scopo sono dis
 
 - nota: nel comando ssh l'utente da indicare dipende dal sistema operativo dell'istanza: `ec2-user` per le istanze Amazon Linux (come quelle create dagli script indicati), `admin` per le istanze Debian e `ubuntu` per le istanze Ubuntu.
 - nota: nella cartella [scripts/aws_proxy_lightsail](./Scripts/aws_proxy_lightsail/) è disponibile uno script alternativo che crea su richiesta un piccolo server Debian con il servizio AWS Lightsail e collega il computer con un tunnel VPN WireGuard (al posto del proxy SOCKS), insieme alla guida [CloudflareWARP.md](./Scripts/aws_proxy_lightsail/CloudflareWARP.md); mentre nelle cartelle [scripts/paperclip_aws](./Scripts/paperclip_aws/) e [scripts/paperclip_docker](./Scripts/paperclip_docker/) sono disponibili gli script per eseguire Paperclip AI su una istanza EC2 oppure in locale con Docker.
+
+
+
+
+#### Montare un bucket S3 con Mountpoint
+**Mountpoint for Amazon S3** è un client open source sviluppato da AWS (basato su FUSE, il sistema che permette di creare file system senza essere amministratori) che permette di montare un bucket S3 come se fosse una cartella del computer: i file del bucket diventano accessibili con i normali comandi (`ls`, `cat`, `cp`) e da qualsiasi applicazione, senza dover usare la CLI. È pensato per leggere file anche molto grandi e per scrivere file nuovi, ma non è un file system completo: non permette di modificare un file a metà, di rinominare file e cartelle, di cambiare i permessi o di creare link simbolici; per questi casi conviene usare i comandi `aws s3` della CLI oppure strumenti come rclone.
+
+
+AWS distribuisce un pacchetto `.deb` ufficiale e firmato. Le dipendenze richieste (`fuse` e `libfuse2`) in Debian 13 sono già soddisfatte dai pacchetti `fuse3` e `libfuse2t64`. I comandi per scaricare il pacchetto, verificarne la firma e installarlo sono:
+```bash
+$ wget https://s3.amazonaws.com/mountpoint-s3-release/latest/x86_64/mount-s3.deb
+$ wget https://s3.amazonaws.com/mountpoint-s3-release/latest/x86_64/mount-s3.deb.asc
+$ wget https://s3.amazonaws.com/mountpoint-s3-release/public_keys/KEYS
+$ gpg --import KEYS
+$ gpg --verify mount-s3.deb.asc mount-s3.deb
+# apt install ./mount-s3.deb
+$ mount-s3 --version
+```
+La verifica deve rispondere `Good signature from "Mountpoint for Amazon S3"` con l'impronta `8AEF E705 EBE3 29C0 948C 75A6 6F1C 3B3A EF4B 030B`; per i computer ARM basta sostituire `x86_64` con `arm64` negli indirizzi.
+
+
+Mountpoint usa le stesse credenziali della AWS-CLI (il file `~/.aws/credentials`, i profili SSO oppure le variabili d'ambiente) e non richiede i permessi di amministratore: il bucket si monta come utente normale in una cartella della propria home. È importante indicare la region in cui si trova il bucket, che si può recuperare con la CLI:
+```bash
+$ aws s3api get-bucket-location --bucket nome-bucket
+$ mkdir -p ~/s3/nome-bucket
+$ mount-s3 nome-bucket ~/s3/nome-bucket --region eu-central-1 --read-only
+$ ls -la ~/s3/nome-bucket
+$ df -h ~/s3/nome-bucket
+$ umount ~/s3/nome-bucket
+```
+il comando `df` mostra una dimensione di 8.0E (exabyte) perché lo spazio di un bucket S3 non ha limiti, mentre le "cartelle" mostrate sono i prefissi delle chiavi degli oggetti del bucket. I principali parametri del comando `mount-s3` sono:
+- `--read-only` monta il bucket in sola lettura, scelta consigliata per le prove e per i bucket usati da altri servizi (per esempio quelli di CloudFormation); senza questo parametro è possibile leggere i file e crearne di nuovi, ma non cancellarli né sovrascriverli
+- `--allow-delete` permette di cancellare i file con il comando `rm`
+- `--allow-overwrite` permette di sovrascrivere un file esistente riscrivendolo completamente da capo
+- `--prefix cartella/` monta solo una sottocartella del bucket, il prefisso deve terminare con il carattere `/`
+- `--profile nomeProfilo` usa un profilo specifico della CLI al posto di quello di default
+- `--cache /percorso/cartella` e `--max-cache-size 1024` salvano in una cache locale (dimensione in MiB) i file letti, utile per rileggere più volte gli stessi file risparmiando tempo e richieste ad S3
+- `--uid`, `--gid`, `--file-mode` e `--dir-mode` impostano proprietario e permessi mostrati per file e cartelle, mentre `--allow-other` permette l'accesso anche agli altri utenti del sistema (richiede la riga `user_allow_other` nel file `/etc/fuse.conf`)
+- `-f` oppure `--foreground` esegue il comando in primo piano mostrando i messaggi nel terminale, utile per capire eventuali errori
+
+Bisogna ricordare che ogni lettura e ogni elenco di una cartella genera delle richieste al servizio S3, che vengono addebitate: conviene quindi evitare che programmi che scansionano tutto il disco (come backup o indicizzatori) entrino nella cartella montata. Inoltre gli editor di testo come vim o gedit, quando si apre un file, creano dei file temporanei (come `.nomefile.swp`) e salvano rinominando o riscrivendo i file: modificare direttamente un file nella cartella montata può quindi fallire oppure lasciare file temporanei nel bucket. Il metodo corretto è copiare il file in locale, modificarlo e poi ricopiarlo nella cartella montata con il parametro `--allow-overwrite` attivo.
+
+
+Per montare il bucket automaticamente ad ogni accesso si può creare un servizio utente di systemd, che non richiede i permessi di amministratore, creando il file `~/.config/systemd/user/mount-s3-nome-bucket.service` con il contenuto:
+```ini
+[Unit]
+Description=Mountpoint S3 nome-bucket
+
+[Service]
+Type=forking
+ExecStartPre=/usr/bin/mkdir -p %h/s3/nome-bucket
+ExecStart=/usr/bin/mount-s3 nome-bucket %h/s3/nome-bucket --region eu-central-1 --read-only
+ExecStop=/usr/bin/fusermount3 -u %h/s3/nome-bucket
+Restart=on-failure
+RestartSec=30
+
+[Install]
+WantedBy=default.target
+```
+il tipo `forking` serve perché il comando `mount-s3` dopo il montaggio si sposta in background, `%h` indica la home dell'utente e il riavvio automatico copre il caso in cui la rete non sia ancora disponibile al momento dell'accesso. Il servizio si attiva e si controlla con i comandi:
+```bash
+$ systemctl --user daemon-reload
+$ systemctl --user enable --now mount-s3-nome-bucket.service
+$ systemctl --user status mount-s3-nome-bucket.service
+$ journalctl --user -u mount-s3-nome-bucket.service
+```
+- nota: se si usa un profilo SSO le credenziali scadono dopo alcune ore e da quel momento le letture dalla cartella montata falliscono; bisogna rifare il login con `aws sso login` e, se l'errore rimane, smontare e rimontare il bucket (oppure riavviare il servizio con `systemctl --user restart`).
+- nota: la [documentazione ufficiale](https://github.com/awslabs/mountpoint-s3) riporta l'elenco completo delle operazioni supportate e la configurazione alternativa tramite il file `/etc/fstab`.
 
 
 
